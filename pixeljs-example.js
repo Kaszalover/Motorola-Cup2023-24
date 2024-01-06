@@ -27,102 +27,99 @@ statek.setTransform(300, 500);
 statek.line.color =  0xFF00FF;
 
 
-let graphics = new PIXI.Graphics();
-graphics.lineStyle(2, 0xFFFFFF, 1);
-graphics.moveTo(27,0);
-graphics.lineTo(47, 0);
-graphics.lineTo(55, 16);
-graphics.lineTo(76,31);
-graphics.lineTo(55,47);
-graphics.lineTo(20, 47);
-graphics.lineTo(0, 31);
-graphics.lineTo(20, 16);
-graphics.lineTo(27,0);
-graphics.moveTo(20, 16);
-graphics.lineTo(55,16);
-graphics.moveTo(0, 31);
-graphics.lineTo(76, 31);
-
-graphics.setTransform(100, 100, 1, 1, 0, 0, 0, 0);
-app.stage.addChild(graphics);
-graphics = new PIXI.Graphics();
-
-graphics.lineStyle(2, 0xFFFFFF, 1);
-graphics.moveTo(35,0);
-graphics.lineTo(85,0);
-graphics.lineTo(136, 33);
-graphics.lineTo(136, 49);
-graphics.lineTo(68,84);
-graphics.lineTo(136,102);
-graphics.lineTo(102,136);
-graphics.lineTo(75, 117);
-graphics.lineTo(27, 136);
-graphics.lineTo(0,84);
-graphics.lineTo(0,33);
-graphics.lineTo(52,33);
-graphics.lineTo(35,0)
-graphics.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
+//ufos
+const ufo = new PIXI.Graphics();
+ufo.lineStyle(2, 0xFFFFFF, 1);
+ufo.moveTo(27, 0);
+ufo.lineTo(47, 0);
+ufo.lineTo(55, 16);
+ufo.lineTo(76, 31);
+ufo.lineTo(55, 47);
+ufo.lineTo(20, 47);
+ufo.lineTo(0, 31);
+ufo.lineTo(20, 16);
+ufo.lineTo(27, 0);
+ufo.moveTo(20, 16);
+ufo.lineTo(55, 16);
+ufo.moveTo(0, 31);
+ufo.lineTo(76, 31);
+app.stage.addChild(ufo);
+ufo.setTransform(370, 200, 1, 1, 0, 0, 0, 0);
 
 
-app.stage.addChild(graphics);
-
-graphics = new PIXI.Graphics();
-graphics.lineStyle(2, 0xFFFFFF, 1);
-graphics.moveTo(22,0);
-graphics.lineTo(34,10);
-graphics.lineTo(52,0);
-graphics.lineTo(69,17);
-graphics.lineTo(49,26);
-graphics.lineTo(69,42);
-graphics.lineTo(48,69);
-graphics.lineTo(25,59);
-graphics.lineTo(18,69);
-graphics.lineTo(0,51);
-graphics.lineTo(10,35);
-graphics.lineTo(0,17);
-graphics.lineTo(22,0);
-
-graphics.setTransform(400, 600, 1, 1, 0, 0, 0, 0);
-app.stage.addChild(graphics);
+const asteroida_one = new PIXI.Graphics();
+//asteroida 1
+asteroida_one.lineStyle(2, 0xFFFFFF, 1);
+asteroida_one.moveTo(35, 0);
+asteroida_one.lineTo(85, 0);
+asteroida_one.lineTo(136, 33);
+asteroida_one.lineTo(136, 49);
+asteroida_one.lineTo(68, 84);
+asteroida_one.lineTo(136, 102);
+asteroida_one.lineTo(102, 136);
+asteroida_one.lineTo(75, 117);
+asteroida_one.lineTo(27, 136);
+asteroida_one.lineTo(0, 84);
+asteroida_one.lineTo(0, 33);
+asteroida_one.lineTo(52, 33);
+asteroida_one.lineTo(35, 0)
+asteroida_one.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
 
 
-graphics = new PIXI.Graphics();
-graphics.lineStyle(2, 0xFFFFFF, 1);
-graphics.moveTo(26,0);
-graphics.lineTo(52,0);
-graphics.lineTo(69,23);
-graphics.lineTo(69,38);
-graphics.lineTo(44,69);
-graphics.lineTo(26,69);
-graphics.lineTo(30,38);
-graphics.lineTo(13,69);
-graphics.lineTo(0,42);
-graphics.lineTo(17,33);
-graphics.lineTo(0,26);
-graphics.lineTo(26,0);
+app.stage.addChild(asteroida_one);
+//asteroida2
+const asteroida_two = new PIXI.Graphics();
+asteroida_two.lineStyle(2, 0xFFFFFF, 1);
+asteroida_two.moveTo(22, 0);
+asteroida_two.lineTo(34, 10);
+asteroida_two.lineTo(52, 0);
+asteroida_two.lineTo(69, 17);
+asteroida_two.lineTo(49, 26);
+asteroida_two.lineTo(69, 42);
+asteroida_two.lineTo(48, 69);
+asteroida_two.lineTo(25, 59);
+asteroida_two.lineTo(18, 69);
+asteroida_two.lineTo(0, 51);
+asteroida_two.lineTo(10, 35);
+asteroida_two.lineTo(0, 17);
+asteroida_two.lineTo(22, 0);
+app.stage.addChild(asteroida_two);
 
-graphics.setTransform(600, 400, 1, 1, 0, 0, 0, 0);
-app.stage.addChild(graphics);
+//asteroida 3
+const asteroida_three = new PIXI.Graphics();
+asteroida_three.lineStyle(2, 0xFFFFFF, 1);
+asteroida_three.moveTo(26, 0);
+asteroida_three.lineTo(52, 0);
+asteroida_three.lineTo(69, 23);
+asteroida_three.lineTo(69, 38);
+asteroida_three.lineTo(44, 69);
+asteroida_three.lineTo(26, 69);
+asteroida_three.lineTo(30, 38);
+asteroida_three.lineTo(13, 69);
+asteroida_three.lineTo(0, 42);
+asteroida_three.lineTo(17, 33);
+asteroida_three.lineTo(0, 26);
+asteroida_three.lineTo(26, 0);
+
+asteroida_three.setTransform(600, 400, 1, 1, 0, 0, 0, 0);
+app.stage.addChild(asteroida_three);
+
+//asteroida 4
+const asteroida_four = new PIXI.Graphics();
+asteroida_four.lineStyle(2, 0xFFFFFF, 1);
+asteroida_four.moveTo(8, 0);
+asteroida_four.lineTo(17, 8);
+asteroida_four.lineTo(26, 0);
+asteroida_four.lineTo(35, 7);
+asteroida_four.lineTo(30, 16);
+asteroida_four.lineTo(34, 26);
+asteroida_four.lineTo(23, 35);
+asteroida_four.lineTo(6, 35);
+asteroida_four.lineTo(0, 30);
+asteroida_four.lineTo(0, 8);
+asteroida_four.lineTo(8, 0);
 
 
-graphics = new PIXI.Graphics();
-graphics.lineStyle(2, 0xFFFFFF, 1);
-graphics.moveTo(8-17,0-17);
-graphics.lineTo(17-17,8-17);
-graphics.lineTo(26-17,0-17);
-graphics.lineTo(35-17,7-17);
-graphics.lineTo(30-17,16-17);
-graphics.lineTo(34-17,26-17);
-graphics.lineTo(23-17,35-17);
-graphics.lineTo(6-17,35-17);
-graphics.lineTo(0-17,30-17);
-graphics.lineTo(0-17,8-17);
-graphics.lineTo(8-17,0-17);
-app.ticker.add(() =>
-{
-    
-    graphics.rotation += 0.1;
-});
-graphics.setTransform(500, 500);
-graphics.scale.set(2, 2);
-app.stage.addChild(graphics);
+asteroida_four.setTransform(500, 500, 1, 1, 0, 0, 0, 0);
+app.stage.addChild(asteroida_four);
+
