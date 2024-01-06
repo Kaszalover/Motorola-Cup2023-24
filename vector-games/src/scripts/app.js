@@ -2,7 +2,10 @@ import * as PIXI from "pixi.js";
 import { Employee } from "./asteroid";
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
-
+const maxHeight = 900 ;
+const minHeight = 0;
+const maxWidth = 900;
+const minWidth = 0;
 document.body.appendChild(app.view);
 
 const statek = new PIXI.Graphics();
@@ -18,11 +21,23 @@ statek.lineTo(19 - 19, -30 - 19);
 statek.lineTo(9 - 19, 0 - 19);
 statek.setTransform(80, 100, 1, 1, 0, 0, 0, 0);
 app.stage.addChild(statek);
+
+/*document.addEventListener('keydown', function(event) {
+  if(event.keyCode == 37) {
+      alert('Left was pressed');
+  }
+  else if(event.keyCode == 39) {
+      alert('Right was pressed');
+  }
+});
+*/
 app.ticker.add(() => {
   statek.rotation += 0.1;
 });
 statek.setTransform(300, 500);
 statek.line.color = 0xff00ff;
+
+
 
 //ufos
 const ufo = new PIXI.Graphics();
@@ -68,9 +83,21 @@ app.ticker.add(() =>
     // asteroida_one.moveTo(100,100);
     // asteroida_one.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
     asteroida_one.x += 1.5;
-    asteroida_one.y += 1.3;
+    asteroida_one.y += 2.3;
     statek.rotation += 0.1;
+
+    if (asteroida_one.x > maxWidth)  {
+      asteroida_one.x = -150;
+      
+    }
+
+    if (asteroida_one.y > maxHeight) {
+      asteroida_one.y = -150;
+    }
 });
+
+
+
 
 //asteroida2
 const asteroida_two = new PIXI.Graphics();
@@ -89,6 +116,26 @@ asteroida_two.lineTo(10, 35);
 asteroida_two.lineTo(0, 17);
 asteroida_two.lineTo(22, 0);
 app.stage.addChild(asteroida_two);
+//asteroida_one.setTransform(350, 900, 1, 1, 0, 0, 0, 0);
+app.ticker.add(() =>
+{
+    // asteroida_one.moveTo(100,100);
+   
+    asteroida_two.x += -1.5;
+    asteroida_two.y += -1.5;
+    statek.rotation += 0.1;
+
+    if (asteroida_two.x < minWidth)  {
+      asteroida_two.x = 900;
+      
+    }
+
+    if (asteroida_two.y < minHeight) {
+      asteroida_two.y = 900;
+    }
+});
+
+
 
 //asteroida 3
 const asteroida_three = new PIXI.Graphics();
@@ -108,6 +155,8 @@ asteroida_three.lineTo(26, 0);
 
 asteroida_three.setTransform(600, 400, 1, 1, 0, 0, 0, 0);
 app.stage.addChild(asteroida_three);
+
+
 
 //asteroida 4
 const asteroida_four = new PIXI.Graphics();
