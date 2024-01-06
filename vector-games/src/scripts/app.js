@@ -1,7 +1,7 @@
 import * as PIXI from "pixi.js";
 import { Employee } from "./asteroid";
 
-const app = new PIXI.Application({ antialias: true, resizeTo: window });
+const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
 
 document.body.appendChild(app.view);
 
@@ -59,9 +59,19 @@ asteroida_one.lineTo(0, 84);
 asteroida_one.lineTo(0, 33);
 asteroida_one.lineTo(52, 33);
 asteroida_one.lineTo(35, 0);
-asteroida_one.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
 
 app.stage.addChild(asteroida_one);
+asteroida_one.setTransform(-50, -50, 1, 1, 0, 0, 0, 0);
+
+app.ticker.add(() =>
+{
+    // asteroida_one.moveTo(100,100);
+    // asteroida_one.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
+    asteroida_one.x += 1.5;
+    asteroida_one.y += 1.3;
+    statek.rotation += 0.1;
+});
+
 //asteroida2
 const asteroida_two = new PIXI.Graphics();
 asteroida_two.lineStyle(2, 0xffffff, 1);
