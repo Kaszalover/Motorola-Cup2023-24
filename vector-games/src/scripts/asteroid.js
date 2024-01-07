@@ -10,7 +10,21 @@ export class Asteroida {
     this.direction = direction;
     this.arena = arena;
 
-    this.buildGraphics();
+    const variant = Math.floor(Math.random() * 4);
+    switch (variant) {
+      case 0:
+        this.buildGraphicsA();
+        break;
+      case 1:
+        this.buildGraphicsB();
+        break;
+      case 2:
+        this.buildGraphicsC();
+        break;
+      case 3:
+        this.buildGraphicsD();
+        break;
+    }
   }
 
   buildGraphicsA() {
