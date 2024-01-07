@@ -8,6 +8,23 @@ export class Asteroida {
 
   buildGraphics() {
     // tu przenies tworzenie wektora
+     //asteroida 1
+    const graphics = new PIXI.Graphics();
+  
+    graphics.lineStyle(2, 0xffffff, 1);
+    graphics.moveTo(35, 0);
+    graphics.lineTo(85, 0);
+    graphics.lineTo(136, 33);
+    graphics.lineTo(136, 49);
+    graphics.lineTo(68, 84);
+    graphics.lineTo(136, 102);
+    graphics.lineTo(102, 136);
+    graphics.lineTo(75, 117);
+    graphics.lineTo(27, 136);
+    graphics.lineTo(0, 84);
+    graphics.lineTo(0, 33);
+    graphics.lineTo(52, 33);
+    graphics.lineTo(35, 0);
   }
 
   get position() {
