@@ -13,7 +13,7 @@ export class Asteroida {
     this.buildGraphics();
   }
 
-  buildGraphics() {
+  buildGraphicsA() {
     // tu przenies tworzenie wektora
     //asteroida 1
     const graphics = new PIXI.Graphics();
@@ -32,6 +32,69 @@ export class Asteroida {
     graphics.lineTo(0, 33);
     graphics.lineTo(52, 33);
     graphics.lineTo(35, 0);
+
+    this.graphic = graphics;
+  }
+
+  buildGraphicsB() {
+    // tu przenies tworzenie wektora
+    //asteroida 2
+    const graphics = new PIXI.Graphics();
+    graphics.lineStyle(2, 0xffffff, 1);
+    graphics.moveTo(22, 0);
+    graphics.lineTo(34, 10);
+    graphics.lineTo(52, 0);
+    graphics.lineTo(69, 17);
+    graphics.lineTo(49, 26);
+    graphics.lineTo(69, 42);
+    graphics.lineTo(48, 69);
+    graphics.lineTo(25, 59);
+    graphics.lineTo(18, 69);
+    graphics.lineTo(0, 51);
+    graphics.lineTo(10, 35);
+    graphics.lineTo(0, 17);
+    graphics.lineTo(22, 0);
+
+    this.graphic = graphics;
+  }
+
+  buildGraphicsC() {
+    // tu przenies tworzenie wektora
+    //asteroida 3
+    const graphics = new PIXI.Graphics();
+    graphics.lineStyle(2, 0xffffff, 1);
+    graphics.moveTo(26, 0);
+    graphics.lineTo(52, 0);
+    graphics.lineTo(69, 23);
+    graphics.lineTo(69, 38);
+    graphics.lineTo(44, 69);
+    graphics.lineTo(26, 69);
+    graphics.lineTo(30, 38);
+    graphics.lineTo(13, 69);
+    graphics.lineTo(0, 42);
+    graphics.lineTo(17, 33);
+    graphics.lineTo(0, 26);
+    graphics.lineTo(26, 0);
+
+    this.graphic = graphics;
+  }
+
+  buildGraphicsD() {
+    // tu przenies tworzenie wektora
+    //asteroida 4
+    const graphics = new PIXI.Graphics();
+    graphics.lineStyle(2, 0xffffff, 1);
+    graphics.moveTo(8, 0);
+    graphics.lineTo(17, 8);
+    graphics.lineTo(26, 0);
+    graphics.lineTo(35, 7);
+    graphics.lineTo(30, 16);
+    graphics.lineTo(34, 26);
+    graphics.lineTo(23, 35);
+    graphics.lineTo(6, 35);
+    graphics.lineTo(0, 30);
+    graphics.lineTo(0, 8);
+    graphics.lineTo(8, 0);
 
     this.graphic = graphics;
   }
