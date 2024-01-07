@@ -1,15 +1,21 @@
 import * as PIXI from "pixi.js";
 import { Asteroida } from "./asteroid";
+import { Gracz } from "./gracz";
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
-const maxHeight = 900;
+const maxHeight = 800;
 const minHeight = -50;
-const maxWidth = 900;
+const maxWidth = 800;
 const minWidth = -50;
 document.body.appendChild(app.view);
 
+let gracz = new Gracz(
+  { width: maxWidth, height: maxHeight }
+);
+app.stage.addChild(gracz.graphic);
+
 let asteroidy = [];
-for (let index = 0; index < 20; index++) {
+for (let index = 0; index < 5; index++) {
   let startX = Math.floor(Math.random() * maxWidth);
   let startY = Math.floor(Math.random() * maxHeight);
 
@@ -18,8 +24,9 @@ for (let index = 0; index < 20; index++) {
   speedX += speedX > 0 ? 0.5 : -0.5;
   speedY += speedY > 0 ? 0.5 : -0.5;
 
+  let size = 1 + Math.floor(Math.random() * 4);
   let a1 = new Asteroida(
-    4,
+    size,
     { x: startX, y: startY },
     { x: speedX, y: speedY },
     { width: maxWidth, height: maxHeight }
@@ -32,39 +39,46 @@ app.ticker.add(() => {
   asteroidy.forEach((item, index) => {
     item.move();
   });
+  gracz.move();
   //a2.move();
   //a3.move();
   //a4.move();
 });
 
-const statek = new PIXI.Graphics();
+// const statek = new PIXI.Graphics();
 
-statek.lineStyle(2, 0xffffff, 1);
-statek.moveTo(0 - 19, 0 - 29);
-statek.lineTo(19 - 19, 58 - 29);
-statek.lineTo(39 - 19, 0 - 29);
-statek.moveTo(5 - 19, 12 - 29);
-statek.lineTo(35 - 19, 12 - 29);
-statek.moveTo(30 - 19, 0 - 19);
-statek.lineTo(19 - 19, -30 - 19);
-statek.lineTo(9 - 19, 0 - 19);
-statek.setTransform(80, 100, 1, 1, 0, 0, 0, 0);
-app.stage.addChild(statek);
+// statek.lineStyle(2, 0xffffff, 1);
+// statek.moveTo(0 - 19, 0 - 29);
+// statek.lineTo(19 - 19, 58 - 29);
+// statek.lineTo(39 - 19, 0 - 29);
+// statek.moveTo(5 - 19, 12 - 29);
+// statek.lineTo(35 - 19, 12 - 29);
+// statek.moveTo(30 - 19, 0 - 19);
+// statek.lineTo(19 - 19, -30 - 19);
+// statek.lineTo(9 - 19, 0 - 19);
+// statek.setTransform(80, 100, 1, 1, 0, 0, 0, 0);
+// app.stage.addChild(statek);
 
-/*document.addEventListener('keydown', function(event) {
-  if(event.keyCode == 37) {
-      statek.x += -5;
-  }
-  else if(event.keyCode == 39) {
-    statek.x += 5;
-  }
-});
-*/
-app.ticker.add(() => {
-  statek.rotation += 0.1;
-});
-statek.setTransform(300, 500);
-statek.line.color = 0xff00ff;
+// document.addEventListener('keydown', function (event) {
+//   //   if(event.keyCode == 37) {
+//   //       statek.x += -5;
+//   if (event.keyCode == 38) {
+//     statek.y += 5;
+//   }
+
+//   //   else if(event.keyCode == 39) {
+//   //     statek.x += 5;
+//   //   }
+// });
+
+
+
+//obracanie rakieta
+// app.ticker.add(() => {
+//   statek.rotation += 0.1;
+// });
+// statek.setTransform(300, 500);
+// statek.line.color = 0xff00ff;
 
 //ufos
 const ufo = new PIXI.Graphics();
