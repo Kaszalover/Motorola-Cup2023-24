@@ -63,8 +63,16 @@ asteroida_one.lineTo(0, 84);
 asteroida_one.lineTo(0, 33);
 asteroida_one.lineTo(52, 33);
 asteroida_one.lineTo(35, 0)
-asteroida_one.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
+asteroida_one.setTransform(-10, -10, 1, 1, 0, 0, 0, 0);
 
+app.ticker.add(() =>
+{
+    // asteroida_one.moveTo(100,100);
+    // asteroida_one.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
+    asteroida_one.x += 1.5;
+    asteroida_one.y += 1.3;
+    
+});
 
 app.stage.addChild(asteroida_one);
 //asteroida2

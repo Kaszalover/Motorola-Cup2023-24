@@ -3,9 +3,9 @@ import { Employee } from "./asteroid";
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
 const maxHeight = 900 ;
-const minHeight = 0;
+const minHeight = -50;
 const maxWidth = 900;
-const minWidth = 0;
+const minWidth = -50;
 document.body.appendChild(app.view);
 
 const statek = new PIXI.Graphics();
@@ -24,10 +24,10 @@ app.stage.addChild(statek);
 
 /*document.addEventListener('keydown', function(event) {
   if(event.keyCode == 37) {
-      alert('Left was pressed');
+      statek.x += -5;
   }
   else if(event.keyCode == 39) {
-      alert('Right was pressed');
+    statek.x += 5;
   }
 });
 */
@@ -56,7 +56,33 @@ ufo.lineTo(55, 16);
 ufo.moveTo(0, 31);
 ufo.lineTo(76, 31);
 app.stage.addChild(ufo);
-ufo.setTransform(370, 200, 1, 1, 0, 0, 0, 0);
+ufo.setTransform(899, 800, 1, 1, 0, 0, 0, 0);
+
+app.ticker.add(() => {
+  ufo.x += -2;
+  ufo.y += -2;
+  if (ufo.x <= 700) {
+    ufo.x += -2;
+    ufo.y += 2.5;
+    if (ufo.x <= 400) {
+      ufo.x += -1.2;
+      ufo.y += -4;
+      if (ufo.x <= 50) {
+         ufo.x += -1.2;
+         ufo.y += 8;
+      }
+    }
+  }
+  if (ufo.x < minWidth)  {
+    ufo.x = 900;
+    
+  }
+
+  if (ufo.y < minHeight) {
+    ufo.y = 900;
+  }
+})
+
 
 const asteroida_one = new PIXI.Graphics();
 //asteroida 1
