@@ -1,12 +1,48 @@
 import * as PIXI from "pixi.js";
-import { Employee } from "./asteroid";
+import { Asteroida } from "./asteroid";
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
-const maxHeight = 900 ;
+const maxHeight = 900;
 const minHeight = -50;
 const maxWidth = 900;
 const minWidth = -50;
 document.body.appendChild(app.view);
+
+let a1 = new Asteroida(
+  4,
+  { x: 0, y: 0 },
+  { x: 1, y: 1 },
+  { width: maxWidth, height: maxHeight }
+);
+app.stage.addChild(a1.graphic);
+let a2 = new Asteroida(
+  4,
+  { x: 0, y: 0 },
+  { x: -1, y: 1 },
+  { width: maxWidth, height: maxHeight }
+);
+app.stage.addChild(a2.graphic);
+let a3 = new Asteroida(
+  4,
+  { x: 0, y: 0 },
+  { x: 1, y: 2 },
+  { width: maxWidth, height: maxHeight }
+);
+app.stage.addChild(a3.graphic);
+let a4 = new Asteroida(
+  4,
+  { x: 0, y: 0 },
+  { x: 1, y: -1 },
+  { width: maxWidth, height: maxHeight }
+);
+app.stage.addChild(a4.graphic);
+
+app.ticker.add(() => {
+  a1.move();
+  a2.move();
+  a3.move();
+  a4.move();
+});
 
 const statek = new PIXI.Graphics();
 
@@ -37,8 +73,6 @@ app.ticker.add(() => {
 statek.setTransform(300, 500);
 statek.line.color = 0xff00ff;
 
-
-
 //ufos
 const ufo = new PIXI.Graphics();
 ufo.lineStyle(2, 0xffffff, 1);
@@ -68,21 +102,19 @@ app.ticker.add(() => {
       ufo.x += -1.2;
       ufo.y += -4;
       if (ufo.x <= 50) {
-         ufo.x += -1.2;
-         ufo.y += 8;
+        ufo.x += -1.2;
+        ufo.y += 8;
       }
     }
   }
-  if (ufo.x < minWidth)  {
+  if (ufo.x < minWidth) {
     ufo.x = 900;
-    
   }
 
   if (ufo.y < minHeight) {
     ufo.y = 900;
   }
-})
-
+});
 
 const asteroida_one = new PIXI.Graphics();
 //asteroida 1
@@ -104,26 +136,21 @@ asteroida_one.lineTo(35, 0);
 app.stage.addChild(asteroida_one);
 asteroida_one.setTransform(-50, -50, 1, 1, 0, 0, 0, 0);
 
-app.ticker.add(() =>
-{
-    // asteroida_one.moveTo(100,100);
-    // asteroida_one.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
-    asteroida_one.x += 1.5;
-    asteroida_one.y += 2.3;
-    statek.rotation += 0.1;
+app.ticker.add(() => {
+  // asteroida_one.moveTo(100,100);
+  // asteroida_one.setTransform(200, 200, 1, 1, 0, 0, 0, 0);
+  asteroida_one.x += 1.5;
+  asteroida_one.y += 2.3;
+  statek.rotation += 0.1;
 
-    if (asteroida_one.x > maxWidth)  {
-      asteroida_one.x = -150;
-      
-    }
+  if (asteroida_one.x > maxWidth) {
+    asteroida_one.x = -150;
+  }
 
-    if (asteroida_one.y > maxHeight) {
-      asteroida_one.y = -150;
-    }
+  if (asteroida_one.y > maxHeight) {
+    asteroida_one.y = -150;
+  }
 });
-
-
-
 
 //asteroida2
 const asteroida_two = new PIXI.Graphics();
@@ -143,25 +170,21 @@ asteroida_two.lineTo(0, 17);
 asteroida_two.lineTo(22, 0);
 app.stage.addChild(asteroida_two);
 //asteroida_one.setTransform(350, 900, 1, 1, 0, 0, 0, 0);
-app.ticker.add(() =>
-{
-    // asteroida_one.moveTo(100,100);
-   
-    asteroida_two.x += -1.5;
-    asteroida_two.y += -1.5;
-    statek.rotation += 0.1;
+app.ticker.add(() => {
+  // asteroida_one.moveTo(100,100);
 
-    if (asteroida_two.x < minWidth)  {
-      asteroida_two.x = 900;
-      
-    }
+  asteroida_two.x += -1.5;
+  asteroida_two.y += -1.5;
+  statek.rotation += 0.1;
 
-    if (asteroida_two.y < minHeight) {
-      asteroida_two.y = 900;
-    }
+  if (asteroida_two.x < minWidth) {
+    asteroida_two.x = 900;
+  }
+
+  if (asteroida_two.y < minHeight) {
+    asteroida_two.y = 900;
+  }
 });
-
-
 
 //asteroida 3
 const asteroida_three = new PIXI.Graphics();
@@ -181,8 +204,6 @@ asteroida_three.lineTo(26, 0);
 
 asteroida_three.setTransform(600, 400, 1, 1, 0, 0, 0, 0);
 app.stage.addChild(asteroida_three);
-
-
 
 //asteroida 4
 const asteroida_four = new PIXI.Graphics();
