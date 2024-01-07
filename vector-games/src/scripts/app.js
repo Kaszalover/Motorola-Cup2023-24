@@ -8,40 +8,33 @@ const maxWidth = 900;
 const minWidth = -50;
 document.body.appendChild(app.view);
 
-let a1 = new Asteroida(
-  4,
-  { x: 0, y: 0 },
-  { x: 1, y: 1 },
-  { width: maxWidth, height: maxHeight }
-);
-app.stage.addChild(a1.graphic);
-let a2 = new Asteroida(
-  4,
-  { x: 0, y: 0 },
-  { x: -1, y: 1 },
-  { width: maxWidth, height: maxHeight }
-);
-app.stage.addChild(a2.graphic);
-let a3 = new Asteroida(
-  4,
-  { x: 0, y: 0 },
-  { x: 1, y: 2 },
-  { width: maxWidth, height: maxHeight }
-);
-app.stage.addChild(a3.graphic);
-let a4 = new Asteroida(
-  4,
-  { x: 0, y: 0 },
-  { x: 1, y: -1 },
-  { width: maxWidth, height: maxHeight }
-);
-app.stage.addChild(a4.graphic);
+let asteroidy = [];
+for (let index = 0; index < 20; index++) {
+  let startX = Math.floor(Math.random() * maxWidth);
+  let startY = Math.floor(Math.random() * maxHeight);
+
+  let speedX = Math.random() - 0.5;
+  let speedY = Math.random() - 0.5;
+  speedX += speedX > 0 ? 0.5 : -0.5;
+  speedY += speedY > 0 ? 0.5 : -0.5;
+
+  let a1 = new Asteroida(
+    4,
+    { x: startX, y: startY },
+    { x: speedX, y: speedY },
+    { width: maxWidth, height: maxHeight }
+  );
+  asteroidy.push(a1);
+  app.stage.addChild(a1.graphic);
+}
 
 app.ticker.add(() => {
-  a1.move();
-  a2.move();
-  a3.move();
-  a4.move();
+  asteroidy.forEach((item, index) => {
+    item.move();
+  });
+  //a2.move();
+  //a3.move();
+  //a4.move();
 });
 
 const statek = new PIXI.Graphics();
@@ -115,4 +108,3 @@ app.ticker.add(() => {
     ufo.y = 900;
   }
 });
-
