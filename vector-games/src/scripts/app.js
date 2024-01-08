@@ -51,26 +51,3 @@ app.ticker.add(() => {
   //a3.move();
   //a4.move();
 });
-
-
-// document.addEventListener('keydown', function (event) {
-//   //   if(event.keyCode == 37) {
-//   //       statek.x += -5;
-//   if (event.keyCode == 38) {
-//     statek.y += 5;
-//   }
-
-//   //   else if(event.keyCode == 39) {
-//   //     statek.x += 5;
-//   //   }
-// });
-
-
-
-//obracanie rakieta
-// app.ticker.add(() => {
-//   statek.rotation += 0.1;
-// });
-// statek.setTransform(300, 500);
-// statek.line.color = 0xff00ff;
-

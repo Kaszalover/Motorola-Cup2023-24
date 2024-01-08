@@ -3,17 +3,35 @@ import * as PIXI from "pixi.js";
 export class Gracz {
     #graphic;
     #position;
-
+    #speed
     constructor(arena) {
         this.#position = {
             x: arena.width / 2, y: arena.height / 2
         };
         this.arena = arena;
         this.buildGraphics();
+        let mojaGrafika = this.#graphic;
+        let me = this;
+        document.addEventListener('keydown', function (event) {
+            if (event.keyCode == 37) {
+                mojaGrafika.rotation += -0.2;
+            }
+
+            if (event.keyCode == 38) {
+                me.go();
+            }
+
+            if (event.keyCode == 39) {
+                mojaGrafika.rotation += 0.2;
+            }
+        });
+        this.#speed = 0;
     }
 
+    go() { this.#speed = 6; }
+
     buildGraphics() {
-        
+
         const graphics = new PIXI.Graphics();
 
         graphics.lineStyle(2, 0xffffff, 1);
@@ -25,12 +43,13 @@ export class Gracz {
         graphics.moveTo(30 - 19, 0 - 19);
         graphics.lineTo(19 - 19, -30 - 19);
         graphics.lineTo(9 - 19, 0 - 19);
-       
+
 
         this.#graphic = graphics;
+        graphics.rotation = Math.PI;
     }
 
-   
+
 
     get position() {
         return this.#position;
@@ -41,7 +60,9 @@ export class Gracz {
     }
 
     move() {
-        // this.#position.x += this.direction.x;
+        this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
+        this.#position.y += Math.cos(this.#graphic.rotation) * this.#speed;
+        this.#speed = this.#speed * 0.95;
         // this.#position.y += this.direction.y;
 
         // if (this.#position.x < -50) {
@@ -69,3 +90,17 @@ export class Gracz {
         this.#graphic = newGraphics;
     }
 }
+
+
+
+
+
+
+
+
+//obracanie rakieta
+// app.ticker.add(() => {
+//   statek.rotation += 0.1;
+// });
+// statek.setTransform(300, 500);
+// statek.line.color = 0xff00ff;
