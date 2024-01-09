@@ -4,6 +4,7 @@ export class Gracz {
     #graphic;
     #graphicsOgen;
     #position;
+    #pokazOgien;
     #speed;
     #keyMap = {};
     constructor(arena) {
@@ -16,6 +17,7 @@ export class Gracz {
         this.buildGraphicsOgen();
         let mojaGrafika = this.#graphic;
         let me = this;
+        this.#pokazOgien = false;
 
         let localKeyMap = this.#keyMap;
 
@@ -70,7 +72,7 @@ export class Gracz {
 
     buildGraphicsOgen() {
         const graphics = new PIXI.Graphics();
-        graphics.lineStyle(2, 0x0000FF, 1);
+        graphics.lineStyle(2, 0xFF0000, 1);
         graphics.moveTo(-12, -19);
         graphics.lineTo(0, -50);
         graphics.lineTo(12, -19);
@@ -90,12 +92,16 @@ export class Gracz {
     move() {
         if (this.readKeyPress("ArrowUp")) {
             this.go();
+            this.#pokazOgien = !this.#pokazOgien;
         }
+        else (this.#pokazOgien = false)
         if (this.readKeyPress("ArrowLeft")) {
             this.#graphic.rotation += -0.2;
+            this.#graphicsOgen.rotation += -0.2;
         }
         if (this.readKeyPress("ArrowRight")) {
             this.#graphic.rotation += 0.2;
+            this.#graphicsOgen.rotation += 0.2;
         }
 
         this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
@@ -120,6 +126,7 @@ export class Gracz {
 
         this.#graphicsOgen.x = this.#position.x;
         this.#graphicsOgen.y = this.#position.y;
+        this.#graphicsOgen.visible = this.#pokazOgien;
     }
 
     get graphic() {
