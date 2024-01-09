@@ -2,6 +2,7 @@ import * as PIXI from "pixi.js";
 
 export class Gracz {
   #graphic;
+  #graphicsOgen;
   #position;
   #speed;
   #keyMap = {};
@@ -12,6 +13,7 @@ export class Gracz {
     };
     this.arena = arena;
     this.buildGraphics();
+    this.buildGraphicsOgen();
     let mojaGrafika = this.#graphic;
     let me = this;
 
@@ -50,11 +52,28 @@ export class Gracz {
     graphics.moveTo(5 - 19, 12 - 29);
     graphics.lineTo(35 - 19, 12 - 29);
     graphics.moveTo(30 - 19, 0 - 19);
-    graphics.lineTo(19 - 19, -30 - 19);
-    graphics.lineTo(9 - 19, 0 - 19);
+    // graphics.lineTo(19 - 19, -30 - 19);
+    // graphics.lineTo(9 - 19, 0 - 19);
+    // graphics.line.color =  0xFF00FF;
 
     this.#graphic = graphics;
     graphics.rotation = Math.PI;
+  }
+
+  get position() {
+    return this.#position;
+  }
+
+  set position(newPosition) {
+    this.#position = newPosition;
+  }
+
+  buildGraphicsOgen() {
+    const graphics = new PIXI.Graphics();
+    graphics.lineStyle(2, 0x0000ff, 1);
+    graphics.lineTo(19 - 19, -30 - 19);
+    graphics.lineTo(9 - 19, 0 - 19);
+    this.#graphicsOgen = graphics;
   }
 
   get position() {
@@ -79,7 +98,6 @@ export class Gracz {
     this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
     this.#position.y += Math.cos(this.#graphic.rotation) * this.#speed;
     this.#speed = this.#speed * 0.95;
-    // this.#position.y += this.direction.y;
 
     if (this.#position.x < -50) {
       this.#position.x = this.arena.width;
@@ -96,6 +114,25 @@ export class Gracz {
 
     this.#graphic.x = this.#position.x;
     this.#graphic.y = this.#position.y;
+
+    this.#graphicsOgen.x = this.#position.x;
+    this.#graphicsOgen.y = this.#position.y;
+  }
+
+  get graphic() {
+    return this.#graphic;
+  }
+
+  get graphicOgien() {
+    return this.#graphicsOgen;
+  }
+
+  set graphicOgien(newGraphics) {
+    this.#graphicsOgen = newGraphics;
+  }
+
+  set graphic(newGraphics) {
+    this.#graphic = newGraphics;
   }
 
   get graphic() {
