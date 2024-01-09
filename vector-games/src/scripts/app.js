@@ -14,6 +14,7 @@ let gracz = new Gracz(
   { width: maxWidth, height: maxHeight }
 );
 app.stage.addChild(gracz.graphic);
+app.stage.addChild(gracz.graphicOgien);
 
 let ufo = new Ufo(
   { width: maxWidth, height: maxHeight }
