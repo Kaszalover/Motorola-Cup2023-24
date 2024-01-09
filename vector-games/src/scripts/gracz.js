@@ -1,102 +1,111 @@
 import * as PIXI from "pixi.js";
 
 export class Gracz {
-    #graphic;
-    #position;
-    #speed
-    constructor(arena) {
-        this.#position = {
-            x: arena.width / 2, y: arena.height / 2
-        };
-        this.arena = arena;
-        this.buildGraphics();
-        let mojaGrafika = this.#graphic;
-        let me = this;
-        document.addEventListener('keydown', function (event) {
-            if (event.keyCode == 37) {
-                mojaGrafika.rotation += -0.2;
-            }
+  #graphic;
+  #position;
+  #speed;
+  #keyMap = {};
+  constructor(arena) {
+    this.#position = {
+      x: arena.width / 2,
+      y: arena.height / 2,
+    };
+    this.arena = arena;
+    this.buildGraphics();
+    let mojaGrafika = this.#graphic;
+    let me = this;
 
-            if (event.keyCode == 38) {
-                me.go();
-            }
+    let localKeyMap = this.#keyMap;
 
-            if (event.keyCode == 39) {
-                mojaGrafika.rotation += 0.2;
-            }
-        });
-        this.#speed = 0;
+    document.addEventListener("keydown", (e) => {
+      localKeyMap[e.key] = true;
+    });
+
+    document.addEventListener("keyup", (e) => {
+      localKeyMap[e.key] = false;
+    });
+
+    this.#speed = 0;
+  }
+
+  readKeyPress(key) {
+    if (this.#keyMap[key]) {
+      //this.#keyMap[key] = false;
+      return true;
+    }
+    return false;
+  }
+
+  go() {
+    this.#speed = 6;
+  }
+
+  buildGraphics() {
+    const graphics = new PIXI.Graphics();
+
+    graphics.lineStyle(2, 0xffffff, 1);
+    graphics.moveTo(0 - 19, 0 - 29);
+    graphics.lineTo(19 - 19, 58 - 29);
+    graphics.lineTo(39 - 19, 0 - 29);
+    graphics.moveTo(5 - 19, 12 - 29);
+    graphics.lineTo(35 - 19, 12 - 29);
+    graphics.moveTo(30 - 19, 0 - 19);
+    graphics.lineTo(19 - 19, -30 - 19);
+    graphics.lineTo(9 - 19, 0 - 19);
+
+    this.#graphic = graphics;
+    graphics.rotation = Math.PI;
+  }
+
+  get position() {
+    return this.#position;
+  }
+
+  set position(newPosition) {
+    this.#position = newPosition;
+  }
+
+  move() {
+    if (this.readKeyPress("ArrowUp")) {
+      this.go();
+    }
+    if (this.readKeyPress("ArrowLeft")) {
+      this.#graphic.rotation += -0.2;
+    }
+    if (this.readKeyPress("ArrowRight")) {
+      this.#graphic.rotation += 0.2;
     }
 
-    go() { this.#speed = 6; }
+    this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
+    this.#position.y += Math.cos(this.#graphic.rotation) * this.#speed;
+    this.#speed = this.#speed * 0.95;
+    // this.#position.y += this.direction.y;
 
-    buildGraphics() {
-
-        const graphics = new PIXI.Graphics();
-
-        graphics.lineStyle(2, 0xffffff, 1);
-        graphics.moveTo(0 - 19, 0 - 29);
-        graphics.lineTo(19 - 19, 58 - 29);
-        graphics.lineTo(39 - 19, 0 - 29);
-        graphics.moveTo(5 - 19, 12 - 29);
-        graphics.lineTo(35 - 19, 12 - 29);
-        graphics.moveTo(30 - 19, 0 - 19);
-        graphics.lineTo(19 - 19, -30 - 19);
-        graphics.lineTo(9 - 19, 0 - 19);
-
-
-        this.#graphic = graphics;
-        graphics.rotation = Math.PI;
+    if (this.#position.x < -50) {
+      this.#position.x = this.arena.width;
+    }
+    if (this.#position.y < -50) {
+      this.#position.y = this.arena.height;
+    }
+    if (this.#position.x > this.arena.width) {
+      this.#position.x = -50;
+    }
+    if (this.#position.y > this.arena.height) {
+      this.#position.y = -50;
     }
 
+    this.#graphic.x = this.#position.x;
+    this.#graphic.y = this.#position.y;
+  }
 
+  get graphic() {
+    return this.#graphic;
+  }
 
-    get position() {
-        return this.#position;
-    }
-
-    set position(newPosition) {
-        this.#position = newPosition;
-    }
-
-    move() {
-        this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
-        this.#position.y += Math.cos(this.#graphic.rotation) * this.#speed;
-        this.#speed = this.#speed * 0.95;
-        // this.#position.y += this.direction.y;
-
-        // if (this.#position.x < -50) {
-        //     this.#position.x = this.arena.width;
-        // }
-        // if (this.#position.y < -50) {
-        //     this.#position.y = this.arena.height;
-        // }
-        // if (this.#position.x > this.arena.width) {
-        //     this.#position.x = -50;
-        // }
-        // if (this.#position.y > this.arena.height) {
-        //     this.#position.y = -50;
-        // }
-
-        this.#graphic.x = this.#position.x;
-        this.#graphic.y = this.#position.y;
-    }
-
-    get graphic() {
-        return this.#graphic;
-    }
-
-    set graphic(newGraphics) {
-        this.#graphic = newGraphics;
-    }
+  set graphic(newGraphics) {
+    this.#graphic = newGraphics;
+  }
 }
-
-
-
-
-
-
-
 
 //obracanie rakieta
 // app.ticker.add(() => {
