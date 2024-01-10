@@ -10,15 +10,11 @@ const maxWidth = 800;
 const minWidth = -50;
 document.body.appendChild(app.view);
 
-let gracz = new Gracz(
-  { width: maxWidth, height: maxHeight }
-);
+let gracz = new Gracz({ width: maxWidth, height: maxHeight });
 app.stage.addChild(gracz.graphic);
 app.stage.addChild(gracz.graphicOgien);
 
-let ufo = new Ufo(
-  { width: maxWidth, height: maxHeight }
-);
+let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
 
 let asteroidy = [];
@@ -51,4 +47,24 @@ app.ticker.add(() => {
   //a2.move();
   //a3.move();
   //a4.move();
+  sprawdzKolizjeGracza();
 });
+
+function sprawdzKolizjeGracza() {
+  let graczBounds = gracz.graphic.getBounds(false);
+  asteroidy.forEach((item, index) => {
+    let astroBounds = item.graphic.getBounds(false);
+    if (testForAABB(graczBounds, astroBounds)) {
+      gracz.wybuch();
+    }
+  });
+}
+
+function testForAABB(bounds1, bounds2) {
+  return (
+    bounds1.x < bounds2.x + bounds2.width &&
+    bounds1.x + bounds1.width > bounds2.x &&
+    bounds1.y < bounds2.y + bounds2.height &&
+    bounds1.y + bounds1.height > bounds2.y
+  );
+}
