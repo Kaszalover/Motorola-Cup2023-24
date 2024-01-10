@@ -9,6 +9,7 @@ export class Gracz {
     #keyMap = {};
     #jestWybych;
     #licznikWybuchu;
+   
 
     constructor(arena) {
         this.#position = {
@@ -19,6 +20,7 @@ export class Gracz {
         this.arena = arena;
         this.buildGraphics(new PIXI.Graphics());
         this.buildGraphicsOgen();
+        
         let mojaGrafika = this.#graphic;
         let me = this;
         this.#pokazOgien = false;
@@ -87,6 +89,8 @@ export class Gracz {
         graphics.rotation = Math.PI;
     }
 
+   
+
     get position() {
         return this.#position;
     }
@@ -101,16 +105,16 @@ export class Gracz {
            this.#licznikWybuchu++;
            this.#graphic.lineStyle(2, 0xFEEB77, 1);
            
-           this.#graphic.moveTo(35 - this.#licznikWybuchu ,-3 - this.#licznikWybuchu);
-           this.#graphic.lineTo(30 - this.#licznikWybuchu, 40 - this.#licznikWybuchu);
-           this.#graphic.moveTo(41 + this.#licznikWybuchu , 5 - this.#licznikWybuchu);
-           this.#graphic.lineTo(90 + this.#licznikWybuchu, 37 - this.#licznikWybuchu);
-           this.#graphic.moveTo(55 + this.#licznikWybuchu , 20 + this.#licznikWybuchu);
-           this.#graphic.lineTo(25 + this.#licznikWybuchu , 55 + this.#licznikWybuchu);
+           this.#graphic.moveTo(-5 - this.#licznikWybuchu ,-23 - this.#licznikWybuchu);
+           this.#graphic.lineTo(-10 - this.#licznikWybuchu, 20 - this.#licznikWybuchu);
+           this.#graphic.moveTo(-9 + this.#licznikWybuchu , -15 - this.#licznikWybuchu);
+           this.#graphic.lineTo(50 + this.#licznikWybuchu, 17 - this.#licznikWybuchu);
+           this.#graphic.moveTo(15 + this.#licznikWybuchu , 0 + this.#licznikWybuchu);
+           this.#graphic.lineTo(-30 + this.#licznikWybuchu , -15 + this.#licznikWybuchu);
            this.#graphic.lineStyle(3, 0xFEEB77, 1);
-           this.#graphic.drawCircle(10 + this.#licznikWybuchu  , 5 + this.#licznikWybuchu , 1);
-           this.#graphic.drawCircle(65 - this.#licznikWybuchu , 10 + this.#licznikWybuchu , 1);
-           this.#graphic.drawCircle(45 - this.#licznikWybuchu , 40 - this.#licznikWybuchu , 1);
+           this.#graphic.drawCircle(-30 + this.#licznikWybuchu  , -25 + this.#licznikWybuchu , 1);
+           this.#graphic.drawCircle(25 - this.#licznikWybuchu , -10 + this.#licznikWybuchu , 1);
+           this.#graphic.drawCircle(5 - this.#licznikWybuchu , 20 - this.#licznikWybuchu , 1);
            if(this.#licznikWybuchu > 50) {
             this.#jestWybych = false;
             this.buildGraphics(this.#graphic);
