@@ -17,7 +17,7 @@ app.stage.addChild(gracz.graphicOgien);
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
 
-let asteroidy = [];
+let asteroidy = new Set();
 for (let index = 0; index < 5; index++) {
   let startX = Math.floor(Math.random() * maxWidth);
   let startY = Math.floor(Math.random() * maxHeight);
@@ -34,7 +34,7 @@ for (let index = 0; index < 5; index++) {
     { x: speedX, y: speedY },
     { width: maxWidth, height: maxHeight }
   );
-  asteroidy.push(a1);
+  asteroidy.add(a1);
   app.stage.addChild(a1.graphic);
 }
 
@@ -51,12 +51,27 @@ app.ticker.add(() => {
 });
 
 function sprawdzKolizjeGracza() {
+  if (gracz.wybucha) {
+    return;
+  }
   let graczBounds = gracz.graphic.getBounds(false);
+  let asteroidyKolizyjne = [];
   asteroidy.forEach((item, index) => {
     let astroBounds = item.graphic.getBounds(false);
     if (testForAABB(graczBounds, astroBounds)) {
       gracz.wybuch();
+      asteroidyKolizyjne.push(item);
     }
+  });
+
+  asteroidyKolizyjne.forEach((item) => {
+    asteroidy.delete(item);
+    app.stage.removeChild(item.graphic);
+
+    item.wybuch().forEach((astero) => {
+      app.stage.addChild(astero.graphic);
+      asteroidy.add(astero);
+    });
   });
 }
 

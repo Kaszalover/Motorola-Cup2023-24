@@ -211,6 +211,10 @@ export class Gracz {
     this.#graphic = newGraphics;
   }
 
+  get wybucha() {
+    return this.#jestWybych;
+  }
+
   wybuch() {
     this.#jestWybych = true;
   }

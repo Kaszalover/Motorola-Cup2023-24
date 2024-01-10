@@ -5,7 +5,7 @@ export class Asteroida {
   #position;
 
   constructor(size, position, direction, arena) {
-    this.scale = size / 4;
+    this.size = size;
     this.#position = position;
     this.direction = direction;
     this.arena = arena;
@@ -25,8 +25,8 @@ export class Asteroida {
         this.buildGraphicsD();
         break;
     }
-    this.#graphic.scale.x = this.#graphic.scale.x * this.scale;
-    this.#graphic.scale.y = this.#graphic.scale.y * this.scale;
+    this.#graphic.scale.x = this.#graphic.scale.x * (this.size / 4);
+    this.#graphic.scale.y = this.#graphic.scale.y * (this.size / 4);
   }
 
   buildGraphicsA() {
@@ -153,5 +153,43 @@ export class Asteroida {
 
   set graphic(newGraphics) {
     this.#graphic = newGraphics;
+  }
+
+  wybuch() {
+    let asteroidy = [];
+    if (this.size == 1) {
+      return asteroidy;
+    }
+
+    this.size--;
+
+    let a = new Asteroida(
+      this.size,
+      {
+        x: this.#position.x,
+        y: this.#position.y,
+      },
+      {
+        x: this.direction.y,
+        y: this.direction.x,
+      },
+      this.arena
+    );
+    asteroidy.push(a);
+    a = new Asteroida(
+      this.size,
+      {
+        x: this.#position.x,
+        y: this.#position.y,
+      },
+
+      {
+        x: -this.direction.y,
+        y: -this.direction.x,
+      },
+      this.arena
+    );
+    asteroidy.push(a);
+    return asteroidy;
   }
 }
