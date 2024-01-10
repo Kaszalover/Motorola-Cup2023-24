@@ -48,7 +48,7 @@ export class Asteroida {
     graphics.lineTo(0, 33);
     graphics.lineTo(52, 33);
     graphics.lineTo(35, 0);
-    
+
     this.#graphic = graphics;
   }
 
@@ -72,7 +72,7 @@ export class Asteroida {
     graphics.lineTo(22, 0);
     graphics.scale.x = 2;
     graphics.scale.y = 2;
-    this.graphic = graphics;
+    this.#graphic = graphics;
   }
 
   buildGraphicsC() {
@@ -94,7 +94,7 @@ export class Asteroida {
     graphics.lineTo(26, 0);
     graphics.scale.x = 2;
     graphics.scale.y = 2;
-    this.graphic = graphics;
+    this.#graphic = graphics;
   }
 
   buildGraphicsD() {
@@ -115,7 +115,7 @@ export class Asteroida {
     graphics.lineTo(8, 0);
     graphics.scale.x = 4;
     graphics.scale.y = 4;
-    this.graphic = graphics;
+    this.#graphic = graphics;
   }
 
   get position() {
