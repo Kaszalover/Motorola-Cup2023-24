@@ -53,7 +53,7 @@ app.ticker.add(() => {
   asteroidy.forEach((item, index) => {
     item.move();
   });
-  gracz.move();
+  gracz.move(app.stage);
   ufo.move();
   pocisk.move();
   //a2.move();

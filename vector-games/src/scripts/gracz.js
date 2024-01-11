@@ -1,4 +1,5 @@
 import * as PIXI from "pixi.js";
+import { Pocisk } from "./pocisk";
 
 export class Gracz {
   #graphic;
@@ -9,13 +10,14 @@ export class Gracz {
   #keyMap = {};
   #jestWybych;
   #licznikWybuchu;
-
+  pocisk;
 
   constructor(arena) {
     this.#position = {
       x: arena.width / 2,
       y: arena.height / 2,
     };
+
     this.#jestWybych = false;
     this.arena = arena;
     this.buildGraphics(new PIXI.Graphics());
@@ -156,7 +158,7 @@ export class Gracz {
 
 
 
-  move() {
+  move(stage) {
     console.log('move 1');
     if (this.#jestWybych) {
       this.#graphic.clear();
@@ -196,10 +198,25 @@ export class Gracz {
         this.#graphic.rotation += 0.2;
         this.#graphicsOgen.rotation += 0.2;
       }
-      if (this.readKeyPress(" ")) {
-        this.#jestWybych = true;
-      }
 
+      if (this.readKeyPress(" ")) {
+        this.pocisk = new Pocisk(
+          {
+            x: this.#position.x,
+            y: this.#position.y,
+          },
+          {
+            x: -Math.sin(this.#graphic.rotation) * 10,
+            y: Math.cos(this.#graphic.rotation) * 10
+          },
+          { width: this.arena.width, height: this.arena.height }
+        );
+        stage.addChild(this.pocisk.graphic);
+
+      }
+      if (this.pocisk) {
+        this.pocisk.move();
+      }
       this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
       this.#position.y += Math.cos(this.#graphic.rotation) * this.#speed;
       this.#speed = this.#speed * 0.95;
@@ -244,6 +261,10 @@ export class Gracz {
 
   get graphic() {
     return this.#graphic;
+  }
+
+  get currentPosition() {
+    return { x: this.#position.x, y: this.#position.y };
   }
 
   set graphic(newGraphics) {

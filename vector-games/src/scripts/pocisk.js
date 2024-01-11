@@ -21,6 +21,7 @@ export class Pocisk {
         graphics.drawCircle(10, 5, 1);
 
         this.#graphic = graphics;
+        //this.move();
     }
     get position() {
         return this.#position;

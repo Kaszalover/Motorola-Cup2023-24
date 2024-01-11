@@ -1,5 +1,7 @@
 import * as PIXI from "pixi.js";
 
+
+
 export class Asteroida {
   #graphic;
   #position;
