@@ -4,6 +4,11 @@ import { Gracz } from "./gracz";
 import { Ufo } from "./ufo";
 import { Pocisk } from "./pocisk";
 
+PIXI.Assets.addBundle("fonts", {
+  "Dotrice Regular":
+    "https://pixijs.com/assets/webfont-loader/Dotrice-Regular.woff",
+});
+
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
 const maxHeight = 800;
 const minHeight = -50;
@@ -48,6 +53,22 @@ for (let index = 0; index < 5; index++) {
   asteroidy.add(a1);
   app.stage.addChild(a1.graphic);
 }
+let score = 0;
+let scoreText;
+PIXI.Assets.loadBundle("fonts").then(() => {
+  scoreText = new PIXI.Text(
+    "0000000",
+    new PIXI.TextStyle({
+      fontFamily: "Dotrice Regular",
+      fontSize: 50,
+      fill: "#ffffff",
+    })
+  );
+  scoreText.y = 0;
+  scoreText.x = maxWidth - scoreText.getBounds().width;
+
+  app.stage.addChild(scoreText);
+});
 
 app.ticker.add(() => {
   asteroidy.forEach((item, index) => {
@@ -60,6 +81,11 @@ app.ticker.add(() => {
   //a3.move();
   //a4.move();
   sprawdzKolizjeGracza();
+
+  score++;
+
+  scoreText.Text = "" + score;
+  scoreText.updateText(true);
 });
 
 function sprawdzKolizjeGracza() {
