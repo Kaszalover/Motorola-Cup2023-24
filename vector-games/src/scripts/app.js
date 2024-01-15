@@ -64,7 +64,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       fill: "#ffffff",
     })
   );
-  scoreText.y = 0;
+  scoreText.y = 1;
   scoreText.x = maxWidth - scoreText.getBounds().width;
 
   app.stage.addChild(scoreText);
@@ -80,15 +80,13 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     //a3.move();
     //a4.move();
     sprawdzKolizjeGracza();
-  
-    score++;
-  
-    scoreText.Text = "" + score;
-    scoreText.updateText(true);
-  });
-  
-});
 
+    score++;
+
+    scoreText.text = score.toString().padStart(8, "0").slice(-8);
+    //scoreText.updateText(true);
+  });
+});
 
 function sprawdzKolizjeGracza() {
   if (gracz.wybucha) {
