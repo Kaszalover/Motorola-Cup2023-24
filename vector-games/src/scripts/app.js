@@ -87,6 +87,7 @@ function sprawdzKolizjeGracza() {
     let astroBounds = item.graphic.getBounds(false);
     if (testForAABB(graczBounds, astroBounds)) {
       gracz.wybuch();
+      score += 10;
       asteroidyKolizyjne.push(item);
     }
   });
