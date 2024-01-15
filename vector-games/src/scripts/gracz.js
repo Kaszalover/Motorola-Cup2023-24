@@ -158,7 +158,9 @@ export class Gracz {
     this.#position = newPosition;
   }
 
-
+  get wystrzelonePociski() {
+    return this.#pociski;
+  }
 
   move(stage) {
     if (this.#jestWybych) {
@@ -216,13 +218,7 @@ export class Gracz {
         stage.addChild(pocisk.graphic);
         this.#pociski.add(pocisk);
       }
-      this.#pociski.forEach(element => {
-        element.move();
-        if (!element.czyMamEnergie) {
-          stage.removeChild(element.graphic);
-          this.#pociski.delete(element);  
-        }
-      });
+     
       this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
       this.#position.y += Math.cos(this.#graphic.rotation) * this.#speed;
       this.#speed = this.#speed * 0.95;
@@ -247,6 +243,22 @@ export class Gracz {
       this.#graphicsOgen.y = this.#position.y;
       this.#graphicsOgen.visible = this.#pokazOgien;
     }
+    this.#pociski.forEach(element => {
+      element.move();
+      if (!element.czyMamEnergie) {
+        stage.removeChild(element.graphic);
+        this.#pociski.delete(element);
+      }
+    });
+  }
+
+  usunPocisk(pocisk, stage) {
+    if (!this.#pociski.has(pocisk)) {
+      return;
+    }
+
+    stage.removeChild(pocisk.graphic);
+    this.#pociski.delete(pocisk);
   }
 
   get graphic() {

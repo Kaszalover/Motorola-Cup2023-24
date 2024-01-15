@@ -71,10 +71,8 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     //a3.move();
     //a4.move();
     sprawdzKolizjeGracza();
-
-    score++;
-
-    scoreText.text = score.toString().padStart(8, "0").slice(-8);
+    sprawdzKolizjePociski(app.stage);
+    scoreText.text = score.toString().padStart(7, "0").slice(-7);
     //scoreText.updateText(true);
   });
 });
@@ -100,6 +98,34 @@ function sprawdzKolizjeGracza() {
     item.wybuch().forEach((astero) => {
       app.stage.addChild(astero.graphic);
       asteroidy.add(astero);
+    });
+  });
+}
+
+
+function sprawdzKolizjePociski(stage) {
+
+  gracz.wystrzelonePociski.forEach((pocisk) => {
+
+    let graczBounds = pocisk.graphic.getBounds(false);
+    let asteroidyKolizyjne = [];
+    asteroidy.forEach((item, index) => {
+      let astroBounds = item.graphic.getBounds(false);
+      if (testForAABB(graczBounds, astroBounds)) {
+        asteroidyKolizyjne.push(item);
+        gracz.usunPocisk(pocisk, stage);
+        score += 10;
+      }
+    });
+
+    asteroidyKolizyjne.forEach((item) => {
+      asteroidy.delete(item);
+      app.stage.removeChild(item.graphic);
+
+      item.wybuch().forEach((astero) => {
+        app.stage.addChild(astero.graphic);
+        asteroidy.add(astero);
+      });
     });
   });
 }
