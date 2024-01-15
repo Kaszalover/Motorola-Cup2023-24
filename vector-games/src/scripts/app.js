@@ -68,25 +68,27 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText.x = maxWidth - scoreText.getBounds().width;
 
   app.stage.addChild(scoreText);
-});
 
-app.ticker.add(() => {
-  asteroidy.forEach((item, index) => {
-    item.move();
+  app.ticker.add(() => {
+    asteroidy.forEach((item, index) => {
+      item.move();
+    });
+    gracz.move(app.stage);
+    ufo.move();
+    pocisk.move();
+    //a2.move();
+    //a3.move();
+    //a4.move();
+    sprawdzKolizjeGracza();
+  
+    score++;
+  
+    scoreText.Text = "" + score;
+    scoreText.updateText(true);
   });
-  gracz.move(app.stage);
-  ufo.move();
-  pocisk.move();
-  //a2.move();
-  //a3.move();
-  //a4.move();
-  sprawdzKolizjeGracza();
-
-  score++;
-
-  scoreText.Text = "" + score;
-  scoreText.updateText(true);
+  
 });
+
 
 function sprawdzKolizjeGracza() {
   if (gracz.wybucha) {
