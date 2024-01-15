@@ -10,7 +10,8 @@ export class Gracz {
   #keyMap = {};
   #jestWybych;
   #licznikWybuchu;
-  pocisk;
+  #czasNaladowania
+  #pociski = new Set();
 
   constructor(arena) {
     this.#position = {
@@ -22,6 +23,7 @@ export class Gracz {
     this.arena = arena;
     this.buildGraphics(new PIXI.Graphics());
     this.buildGraphicsOgen();
+    this.#czasNaladowania = 0;
     let mojaGrafika = this.#graphic;
     let me = this;
     this.#pokazOgien = false;
@@ -159,7 +161,6 @@ export class Gracz {
 
 
   move(stage) {
-    console.log('move 1');
     if (this.#jestWybych) {
       this.#graphic.clear();
       this.#pokazOgien = false;
@@ -198,9 +199,10 @@ export class Gracz {
         this.#graphic.rotation += 0.2;
         this.#graphicsOgen.rotation += 0.2;
       }
-
-      if (this.readKeyPress(" ")) {
-        this.pocisk = new Pocisk(
+      this.#czasNaladowania--;
+      if (this.readKeyPress(" ") && this.#czasNaladowania < 0) {
+        this.#czasNaladowania = 10;
+        let pocisk = new Pocisk(
           {
             x: this.#position.x,
             y: this.#position.y,
@@ -211,12 +213,16 @@ export class Gracz {
           },
           { width: this.arena.width, height: this.arena.height }
         );
-        stage.addChild(this.pocisk.graphic);
-
+        stage.addChild(pocisk.graphic);
+        this.#pociski.add(pocisk);
       }
-      if (this.pocisk) {
-        this.pocisk.move();
-      }
+      this.#pociski.forEach(element => {
+        element.move();
+        if (!element.czyMamEnergie) {
+          stage.removeChild(element.graphic);
+          this.#pociski.delete(element);  
+        }
+      });
       this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
       this.#position.y += Math.cos(this.#graphic.rotation) * this.#speed;
       this.#speed = this.#speed * 0.95;

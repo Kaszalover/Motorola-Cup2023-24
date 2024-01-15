@@ -23,15 +23,7 @@ app.stage.addChild(gracz.graphicOgien);
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
 
-let pocisk = new Pocisk(
-  {
-    x: maxWidth / 2,
-    y: maxHeight / 2,
-  },
-  { x: 0, y: 0 },
-  { width: maxWidth, height: maxHeight }
-);
-app.stage.addChild(pocisk.graphic);
+
 
 let asteroidy = new Set();
 for (let index = 0; index < 5; index++) {
@@ -75,7 +67,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     });
     gracz.move(app.stage);
     ufo.move();
-    pocisk.move();
     //a2.move();
     //a3.move();
     //a4.move();
