@@ -72,6 +72,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     //a4.move();
     sprawdzKolizjeGracza();
     sprawdzKolizjePociski(app.stage);
+    sprawdzKolizjeUfo();
     scoreText.text = score.toString().padStart(7, "0").slice(-7);
     //scoreText.updateText(true);
   });
@@ -131,6 +132,40 @@ function sprawdzKolizjePociski(stage) {
   });
 }
 
+
+function sprawdzKolizjeUfo() {
+  
+  let ufoBounds = ufo.graphic.getBounds(false);
+  let asteroidyKolizyjne = [];
+  asteroidy.forEach((item, index) => {
+    let astroBounds = item.graphic.getBounds(false);
+    if (testForAABB(ufoBounds, astroBounds)) {
+      ufo.graphic.clear();
+      
+      asteroidyKolizyjne.push(item);
+    }
+  });
+
+  let graczBounds = gracz.graphic.getBounds(false);
+  if (testForAABB(ufoBounds, graczBounds)) {
+    ufo.graphic.clear();
+    gracz.wybuch();
+    
+  }
+
+
+  asteroidyKolizyjne.forEach((item) => {
+    asteroidy.delete(item);
+    app.stage.removeChild(item.graphic);
+
+    item.wybuch().forEach((astero) => {
+      app.stage.addChild(astero.graphic);
+      asteroidy.add(astero);
+    });
+  });
+
+}
+
 function testForAABB(bounds1, bounds2) {
   return (
     bounds1.x < bounds2.x + bounds2.width &&
@@ -139,3 +174,4 @@ function testForAABB(bounds1, bounds2) {
     bounds1.y + bounds1.height > bounds2.y
   );
 }
+
