@@ -12,6 +12,7 @@ export class Gracz {
   #licznikWybuchu;
   #czasNaladowania
   #pociski = new Set();
+  
 
   constructor(arena) {
     this.#position = {
@@ -117,6 +118,13 @@ export class Gracz {
     this.#graphic = newGraphics;
   }
 
+  get jestNaScenie() {
+    if (this.#jestWybych) {
+      return false;
+    } 
+    return true;
+  }
+
   get graphic() {
     return this.#graphic;
   }
@@ -183,6 +191,7 @@ export class Gracz {
       if (this.#licznikWybuchu > 50) {
         
         this.#graphic.clear();
+        
         } 
         if (this.#licznikWybuchu > 100) {
           this.#jestWybych = false;
@@ -193,6 +202,13 @@ export class Gracz {
             x: this.arena.width / 2,
             y: this.arena.height / 2,
           };
+          this.#graphic.x = this.#position.x;
+          this.#graphic.y = this.#position.y;
+    
+          this.#graphicsOgen.x = this.#position.x;
+          this.#graphicsOgen.y = this.#position.y;
+          this.#speed = 0;
+    
         }
 
 

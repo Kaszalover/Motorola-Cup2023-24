@@ -78,7 +78,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
 });
 
 function sprawdzKolizjeGracza() {
-  if (gracz.wybucha) {
+  if (!gracz.jestNaScenie) {
     return;
   }
   let graczBounds = gracz.graphic.getBounds(false);
