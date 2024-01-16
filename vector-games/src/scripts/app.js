@@ -109,6 +109,7 @@ function sprawdzKolizjePociski(stage) {
 
   gracz.wystrzelonePociski.forEach((pocisk) => {
 
+    let ufoBounds = ufo.graphic.getBounds(false);
     let graczBounds = pocisk.graphic.getBounds(false);
     let asteroidyKolizyjne = [];
     asteroidy.forEach((item, index) => {
@@ -119,6 +120,14 @@ function sprawdzKolizjePociski(stage) {
         score += 10;
       }
     });
+    if (testForAABB(graczBounds, ufoBounds)) {
+      
+      gracz.usunPocisk(pocisk, stage);
+      score += 100;
+      ufo.graphic.clear();
+
+    }
+
 
     asteroidyKolizyjne.forEach((item) => {
       asteroidy.delete(item);
