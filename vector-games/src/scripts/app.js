@@ -14,6 +14,9 @@ const maxHeight = 800;
 const minHeight = -50;
 const maxWidth = 800;
 const minWidth = -50;
+
+let stanGry = "menu";
+
 document.body.appendChild(app.view);
 
 let gracz = new Gracz({ width: maxWidth, height: maxHeight });
@@ -22,8 +25,6 @@ app.stage.addChild(gracz.graphicOgien);
 
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
-
-
 
 let asteroidy = new Set();
 for (let index = 0; index < 5; index++) {
@@ -46,7 +47,7 @@ for (let index = 0; index < 5; index++) {
   app.stage.addChild(a1.graphic);
 }
 let score = 0;
-let scoreText;
+let scoreText, mainTitleText, gameOverText, playGameText;
 PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText = new PIXI.Text(
     "0000000",
@@ -59,20 +60,73 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText.y = 1;
   scoreText.x = maxWidth - scoreText.getBounds().width;
 
+  mainTitleText = new PIXI.Text(
+    "ASTEROIDS",
+    new PIXI.TextStyle({
+      fontFamily: "Dotrice Regular",
+      fontSize: 110,
+      fill: "#aaffff",
+    })
+  );
+  mainTitleText.y = 200;
+  mainTitleText.x = (maxWidth - mainTitleText.getBounds().width) / 2;
+
+  gameOverText = new PIXI.Text(
+    "GAME OVER",
+    new PIXI.TextStyle({
+      fontFamily: "Dotrice Regular",
+      fontSize: 50,
+      fill: "#ff1111",
+    })
+  );
+  gameOverText.y = (maxHeight - gameOverText.getBounds().height) / 2;
+  gameOverText.x = (maxWidth - gameOverText.getBounds().width) / 2;
+
+  playGameText = new PIXI.Text(
+    "PLAY GAME",
+    new PIXI.TextStyle({
+      fontFamily: "Dotrice Regular",
+      fontSize: 50,
+      fill: "#aaffaa",
+    })
+  );
+  playGameText.y = (maxHeight - playGameText.getBounds().height) / 2 + 50;
+  playGameText.x = (maxWidth - playGameText.getBounds().width) / 2;
+
+  playGameText.visible = false;
+  gameOverText.visible = false;
+  mainTitleText.visible = false;
+
+  app.stage.addChild(playGameText);
+  app.stage.addChild(gameOverText);
+  app.stage.addChild(mainTitleText);
   app.stage.addChild(scoreText);
 
   app.ticker.add(() => {
-    asteroidy.forEach((item, index) => {
-      item.move();
-    });
-    gracz.move(app.stage);
-    ufo.move();
-    //a2.move();
-    //a3.move();
-    //a4.move();
-    sprawdzKolizjeGracza();
-    sprawdzKolizjePociski(app.stage);
-    scoreText.text = score.toString().padStart(7, "0").slice(-7);
+    if (stanGry === "menu") {
+      mainTitleText.visible = true;
+      playGameText.visible = true;
+      asteroidy.forEach((item) => {
+        item.move();
+      });
+      gracz.visible = false;
+      ufo.visible = false;
+    }
+
+    if (stanGry === "gra") {
+      asteroidy.forEach((item) => {
+        item.move();
+      });
+      gracz.move(app.stage);
+      ufo.move();
+      //a2.move();
+      //a3.move();
+      //a4.move();
+      sprawdzKolizjeGracza();
+      sprawdzKolizjePociski(app.stage);
+      scoreText.text = score.toString().padStart(7, "0").slice(-7);
+    }
+
     //scoreText.updateText(true);
   });
 });
@@ -103,11 +157,8 @@ function sprawdzKolizjeGracza() {
   });
 }
 
-
 function sprawdzKolizjePociski(stage) {
-
   gracz.wystrzelonePociski.forEach((pocisk) => {
-
     let graczBounds = pocisk.graphic.getBounds(false);
     let asteroidyKolizyjne = [];
     asteroidy.forEach((item, index) => {

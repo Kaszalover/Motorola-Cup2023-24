@@ -1,89 +1,91 @@
 import * as PIXI from "pixi.js";
 
 export class Ufo {
-    #graphic;
-    #position;
+  #graphic;
+  #position;
 
-    constructor( arena) {
-        this.#position = {
-            x: 800 + Math.floor(Math.random() * 50), y: Math.floor(Math.random() * 800)
+  constructor(arena) {
+    this.#position = {
+      x: 800 + Math.floor(Math.random() * 50),
+      y: Math.floor(Math.random() * 800),
+    };
+    this.arena = arena;
+    this.buildGraphics();
+  }
+
+  buildGraphics() {
+    // tu przenies tworzenie wektora
+    //asteroida 1
+    const graphics = new PIXI.Graphics();
+    graphics.lineStyle(2, 0xffffff, 1);
+    graphics.moveTo(27, 0);
+    graphics.lineTo(47, 0);
+    graphics.lineTo(55, 16);
+    graphics.lineTo(76, 31);
+    graphics.lineTo(55, 47);
+    graphics.lineTo(20, 47);
+    graphics.lineTo(0, 31);
+    graphics.lineTo(20, 16);
+    graphics.lineTo(27, 0);
+    graphics.moveTo(20, 16);
+    graphics.lineTo(55, 16);
+    graphics.moveTo(0, 31);
+    graphics.lineTo(76, 31);
+
+    // graphics.visible = false;
+    this.#graphic = graphics;
+  }
+
+  get position() {
+    return this.#position;
+  }
+
+  set position(newPosition) {
+    this.#position = newPosition;
+  }
+
+  move() {
+    this.#position.x += -2;
+    this.#position.y += -2;
+
+    if (this.#position.x <= 700) {
+      this.#position.x += -2;
+      this.#position.y += 2.5;
+      if (this.#position.x <= 400) {
+        this.#position.x += -1.2;
+        this.#position.y += -4;
+        if (this.#position.x <= 50) {
+          this.#position.x += -1.2;
+          this.#position.y += 8;
         }
-        this.arena = arena;
-        this.buildGraphics();
+      }
+    }
+    if (this.#position.x < -50) {
+      this.#position.x = this.arena.width;
+    }
+    if (this.#position.y < -50) {
+      this.#position.y = this.arena.height;
+    }
+    if (this.#position.x > this.arena.width) {
+      this.#position.x = -50;
+    }
+    if (this.#position.y > this.arena.height) {
+      this.#position.y = -50;
     }
 
-    buildGraphics() {
-        // tu przenies tworzenie wektora
-        //asteroida 1
-        const graphics = new PIXI.Graphics();
-        graphics.lineStyle(2, 0xffffff, 1);
-        graphics.moveTo(27, 0);
-        graphics.lineTo(47, 0);
-        graphics.lineTo(55, 16);
-        graphics.lineTo(76, 31);
-        graphics.lineTo(55, 47);
-        graphics.lineTo(20, 47);
-        graphics.lineTo(0, 31);
-        graphics.lineTo(20, 16);
-        graphics.lineTo(27, 0);
-        graphics.moveTo(20, 16);
-        graphics.lineTo(55, 16);
-        graphics.moveTo(0, 31);
-        graphics.lineTo(76, 31);
+    this.#graphic.x = this.#position.x;
+    this.#graphic.y = this.#position.y;
+  }
 
-       // graphics.visible = false;
-        this.#graphic = graphics;
-    }
+  get graphic() {
+    return this.#graphic;
+  }
 
+  set graphic(newGraphics) {
+    this.#graphic = newGraphics;
+  }
 
-    get position() {
-        return this.#position;
-    }
-
-    set position(newPosition) {
-        this.#position = newPosition;
-    }
-
-    move() {
-        this.#position.x += -2;
-        this.#position.y += -2;
-
-        if (this.#position.x <= 700) {
-            this.#position.x += -2;
-            this.#position.y += 2.5;
-            if (this.#position.x <= 400) {
-                this.#position.x += -1.2;
-                this.#position.y += -4;
-                if (this.#position.x <= 50) {
-                    this.#position.x += -1.2;
-                    this.#position.y += 8;
-                }
-            }
-        }
-        if (this.#position.x < -50) {
-            this.#position.x = this.arena.width;
-          }
-          if (this.#position.y < -50) {
-            this.#position.y = this.arena.height;
-          }
-          if (this.#position.x > this.arena.width) {
-            this.#position.x = -50;
-          }
-          if (this.#position.y > this.arena.height) {
-            this.#position.y = -50;
-          }
-      
-        this.#graphic.x = this.#position.x;
-        this.#graphic.y = this.#position.y;
-        
-
-    }
-
-    get graphic() {
-        return this.#graphic;
-    }
-
-    set graphic(newGraphics) {
-        this.#graphic = newGraphics;
-    }
+  set visible(isVisible) {
+    this.graphic.visible = isVisible;
+  }
 }
