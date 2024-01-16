@@ -19,15 +19,10 @@ export class Gracz {
       y: arena.height / 2,
     };
 
-    this.#jestWybych = false;
     this.arena = arena;
-    this.buildGraphics(new PIXI.Graphics());
-    this.buildGraphicsOgen();
-    this.#czasNaladowania = 0;
-    let mojaGrafika = this.#graphic;
-    let me = this;
-    this.#pokazOgien = false;
-    this.#licznikWybuchu = 0;
+    this.#graphic = new PIXI.Graphics();
+
+    this.restart();
 
     let localKeyMap = this.#keyMap;
 
@@ -50,6 +45,17 @@ export class Gracz {
     return false;
   }
 
+  restart() {
+    this.#jestWybych = false;
+    this.#pokazOgien = false;
+    this.#czasNaladowania = 0;
+    this.#licznikWybuchu = 0;
+    this.buildGraphics(this.#graphic);
+    this.buildGraphicsOgen();
+
+    this.visible = true;
+  }
+
   go() {
     this.#speed = 6;
   }
@@ -65,11 +71,6 @@ export class Gracz {
     graphics.moveTo(5 - 19, 12 - 29);
     graphics.lineTo(35 - 19, 12 - 29);
     graphics.moveTo(30 - 19, 0 - 19);
-    // graphics.lineTo(19 - 19, -30 - 19);
-    // graphics.lineTo(9 - 19, 0 - 19);
-    // graphics.line.color =  0xFF00FF;
-
-    this.#graphic = graphics;
     graphics.rotation = Math.PI;
   }
 

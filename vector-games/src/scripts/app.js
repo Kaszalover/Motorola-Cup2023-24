@@ -16,6 +16,20 @@ const maxWidth = 800;
 const minWidth = -50;
 
 let stanGry = "menu";
+document.addEventListener("keyup", (e) => {
+  if (stanGry !== "menu") {
+    return;
+  }
+  if (e.key === " ") {
+    e.stopPropagation();
+    gracz.restart();
+    asteroidyRestart(asteroidy, app.stage);
+
+    mainTitleText.visible = false;
+    playGameText.visible = false;
+    stanGry = "gra";
+  }
+});
 
 document.body.appendChild(app.view);
 
@@ -27,25 +41,8 @@ let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
 
 let asteroidy = new Set();
-for (let index = 0; index < 5; index++) {
-  let startX = Math.floor(Math.random() * maxWidth);
-  let startY = Math.floor(Math.random() * maxHeight);
+asteroidyRestart(asteroidy, app.stage);
 
-  let speedX = Math.random() - 0.5;
-  let speedY = Math.random() - 0.5;
-  speedX += speedX > 0 ? 0.5 : -0.5;
-  speedY += speedY > 0 ? 0.5 : -0.5;
-
-  let size = 1 + Math.floor(Math.random() * 4);
-  let a1 = new Asteroida(
-    size,
-    { x: startX, y: startY },
-    { x: speedX, y: speedY },
-    { width: maxWidth, height: maxHeight }
-  );
-  asteroidy.add(a1);
-  app.stage.addChild(a1.graphic);
-}
 let score = 0;
 let scoreText, mainTitleText, gameOverText, playGameText;
 PIXI.Assets.loadBundle("fonts").then(() => {
@@ -159,7 +156,6 @@ function sprawdzKolizjeGracza() {
 
 function sprawdzKolizjePociski(stage) {
   gracz.wystrzelonePociski.forEach((pocisk) => {
-
     let ufoBounds = ufo.graphic.getBounds(false);
     let graczBounds = pocisk.graphic.getBounds(false);
     let asteroidyKolizyjne = [];
@@ -172,13 +168,10 @@ function sprawdzKolizjePociski(stage) {
       }
     });
     if (testForAABB(graczBounds, ufoBounds)) {
-      
       gracz.usunPocisk(pocisk, stage);
       score += 100;
       ufo.graphic.clear();
-
     }
-
 
     asteroidyKolizyjne.forEach((item) => {
       asteroidy.delete(item);
@@ -192,16 +185,14 @@ function sprawdzKolizjePociski(stage) {
   });
 }
 
-
 function sprawdzKolizjeUfo() {
-  
   let ufoBounds = ufo.graphic.getBounds(false);
   let asteroidyKolizyjne = [];
   asteroidy.forEach((item, index) => {
     let astroBounds = item.graphic.getBounds(false);
     if (testForAABB(ufoBounds, astroBounds)) {
       ufo.graphic.clear();
-      
+
       asteroidyKolizyjne.push(item);
     }
   });
@@ -210,9 +201,7 @@ function sprawdzKolizjeUfo() {
   if (testForAABB(ufoBounds, graczBounds)) {
     ufo.graphic.clear();
     gracz.wybuch();
-    
   }
-
 
   asteroidyKolizyjne.forEach((item) => {
     asteroidy.delete(item);
@@ -223,7 +212,6 @@ function sprawdzKolizjeUfo() {
       asteroidy.add(astero);
     });
   });
-
 }
 
 function testForAABB(bounds1, bounds2) {
@@ -235,3 +223,28 @@ function testForAABB(bounds1, bounds2) {
   );
 }
 
+function asteroidyRestart(asteroidsSet, stage) {
+  asteroidsSet.forEach((a) => {
+    stage.removeChild(a.graphic);
+  });
+
+  for (let index = 0; index < 5; index++) {
+    let startX = Math.floor(Math.random() * maxWidth);
+    let startY = Math.floor(Math.random() * maxHeight);
+
+    let speedX = Math.random() - 0.5;
+    let speedY = Math.random() - 0.5;
+    speedX += speedX > 0 ? 0.5 : -0.5;
+    speedY += speedY > 0 ? 0.5 : -0.5;
+
+    let size = 1 + Math.floor(Math.random() * 4);
+    let a1 = new Asteroida(
+      size,
+      { x: startX, y: startY },
+      { x: speedX, y: speedY },
+      { width: maxWidth, height: maxHeight }
+    );
+    asteroidsSet.add(a1);
+    stage.addChild(a1.graphic);
+  }
+}
