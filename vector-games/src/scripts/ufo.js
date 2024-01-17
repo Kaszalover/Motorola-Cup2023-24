@@ -3,6 +3,9 @@ import * as PIXI from "pixi.js";
 export class Ufo {
     #graphic;
     #position;
+    #czasDoUruchomieniaUfo = 100;
+    #zmianaPolorzenia = 1;
+   
 
     constructor( arena) {
         this.#position = {
@@ -10,7 +13,12 @@ export class Ufo {
         }
         this.arena = arena;
         this.buildGraphics();
+        this.wybuch();        
+        // this.#licznikWybuchu = 0;
+      
     }
+
+
 
     buildGraphics() {
         // tu przenies tworzenie wektora
@@ -44,7 +52,28 @@ export class Ufo {
         this.#position = newPosition;
     }
 
+    wybuch() {
+        this.#graphic.visible = false;
+
+        
+
+        this.#czasDoUruchomieniaUfo = 500;
+        this.#zmianaPolorzenia++;
+        this.#position.x = 800 + Math.floor(Math.random() * 50) + this.#zmianaPolorzenia;
+        this.#position.y = Math.floor(Math.random() * 800) + this.#zmianaPolorzenia;
+
+    }
+
+    get jestWidoczne() {
+        return this.#graphic.visible;
+    }
+
     move() {
+        if(this.#czasDoUruchomieniaUfo > 0){
+            this.#czasDoUruchomieniaUfo--;
+            return;
+        }
+        this.#graphic.visible = true;
         this.#position.x += -2;
         this.#position.y += -2;
 

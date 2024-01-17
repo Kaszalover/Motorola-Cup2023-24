@@ -3,6 +3,7 @@ import { Asteroida } from "./asteroid";
 import { Gracz } from "./gracz";
 import { Ufo } from "./ufo";
 import { Pocisk } from "./pocisk";
+import { Wybuch } from "./wybuch";
 
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
@@ -23,9 +24,13 @@ app.stage.addChild(gracz.graphicOgien);
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
 
+let wybuch = new Wybuch({ x: maxWidth / 2, y: maxHeight / 2 });
+app.stage.addChild(wybuch.graphic);
+
 
 
 let asteroidy = new Set();
+let wybuchy = new Set();
 for (let index = 0; index < 5; index++) {
   let startX = Math.floor(Math.random() * maxWidth);
   let startY = Math.floor(Math.random() * maxHeight);
@@ -65,8 +70,12 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     asteroidy.forEach((item, index) => {
       item.move();
     });
+    wybuchy.forEach((item, index) => {
+      item.move();
+    });
     gracz.move(app.stage);
     ufo.move();
+    wybuch.move();
     //a2.move();
     //a3.move();
     //a4.move();
@@ -120,11 +129,11 @@ function sprawdzKolizjePociski(stage) {
         score += 10;
       }
     });
-    if (testForAABB(graczBounds, ufoBounds)) {
-      
+    if (ufo.jestWidoczne && testForAABB(graczBounds, ufoBounds)) {
+
       gracz.usunPocisk(pocisk, stage);
       score += 100;
-      ufo.graphic.clear();
+      ufoWybuch();
 
     }
 
@@ -141,25 +150,35 @@ function sprawdzKolizjePociski(stage) {
   });
 }
 
+function ufoWybuch() {
+  const w = new Wybuch({x :ufo.position.x, y : ufo.position.y})
+  app.stage.addChild(w.graphic)
+  wybuchy.add(w);
+  ufo.wybuch();
+
+}
 
 function sprawdzKolizjeUfo() {
-  
+  if (!ufo.jestWidoczne) {
+    return;
+  }
   let ufoBounds = ufo.graphic.getBounds(false);
   let asteroidyKolizyjne = [];
   asteroidy.forEach((item, index) => {
     let astroBounds = item.graphic.getBounds(false);
     if (testForAABB(ufoBounds, astroBounds)) {
-      ufo.graphic.clear();
-      
+      ufoWybuch();
+
+
       asteroidyKolizyjne.push(item);
     }
   });
 
   let graczBounds = gracz.graphic.getBounds(false);
   if (testForAABB(ufoBounds, graczBounds)) {
-    ufo.graphic.clear();
+    ufoWybuch();
     gracz.wybuch();
-    
+
   }
 
 
