@@ -12,7 +12,7 @@ export class Gracz {
   #licznikWybuchu;
   #czasNaladowania
   #pociski = new Set();
-  
+  #reakcjaNaGaz = 0;
 
   constructor(arena) {
     this.#position = {
@@ -40,7 +40,7 @@ export class Gracz {
       localKeyMap[e.key] = false;
     });
 
-    this.#speed = 0;
+    this.#speed = { x: 0, y: 0 };
   }
 
   readKeyPress(key) {
@@ -52,7 +52,13 @@ export class Gracz {
   }
 
   go() {
-    this.#speed = 6;
+    const maxSpeed = 6.0;
+    this.#speed.x += -Math.sin(this.#graphic.rotation) * maxSpeed;
+    this.#speed.y += Math.cos(this.#graphic.rotation) * maxSpeed;
+
+    let aktualnaDlugosc = Math.sqrt(this.#speed.x * this.#speed.x + this.#speed.y * this.#speed.y);
+    this.#speed.x = (maxSpeed / aktualnaDlugosc) * this.#speed.x;
+    this.#speed.y = (maxSpeed / aktualnaDlugosc) * this.#speed.y;
   }
 
   buildGraphics(pixiGraphics) {
@@ -121,7 +127,7 @@ export class Gracz {
   get jestNaScenie() {
     if (this.#jestWybych) {
       return false;
-    } 
+    }
     return true;
   }
 
@@ -189,34 +195,35 @@ export class Gracz {
       this.#graphic.drawCircle(25 - this.#licznikWybuchu, -10 + this.#licznikWybuchu, 1);
       this.#graphic.drawCircle(5 - this.#licznikWybuchu, 20 - this.#licznikWybuchu, 1);
       if (this.#licznikWybuchu > 50) {
-        
+
         this.#graphic.clear();
-        
-        } 
-        if (this.#licznikWybuchu > 100) {
-          this.#jestWybych = false;
-          this.buildGraphics(this.#graphic);
-          this.#licznikWybuchu = 0;
-          this.#graphicsOgen.rotation = Math.PI;
-          this.#position = {
-            x: this.arena.width / 2,
-            y: this.arena.height / 2,
-          };
-          this.#graphic.x = this.#position.x;
-          this.#graphic.y = this.#position.y;
-    
-          this.#graphicsOgen.x = this.#position.x;
-          this.#graphicsOgen.y = this.#position.y;
-          this.#speed = 0;
-    
-        }
+
+      }
+      if (this.#licznikWybuchu > 100) {
+        this.#jestWybych = false;
+        this.buildGraphics(this.#graphic);
+        this.#licznikWybuchu = 0;
+        this.#graphicsOgen.rotation = Math.PI;
+        this.#position = {
+          x: this.arena.width / 2,
+          y: this.arena.height / 2,
+        };
+        this.#graphic.x = this.#position.x;
+        this.#graphic.y = this.#position.y;
+
+        this.#graphicsOgen.x = this.#position.x;
+        this.#graphicsOgen.y = this.#position.y;
+        this.#speed = { x: 0, y: 0 };
+
+      }
 
 
-     
+
 
 
     } else {
-      if (this.readKeyPress("ArrowUp")) {
+      this.#reakcjaNaGaz++;
+      if (this.readKeyPress("ArrowUp") && (this.#reakcjaNaGaz % 4 === 0)) {
         this.go();
         this.#pokazOgien = !this.#pokazOgien;
       } else this.#pokazOgien = false;
@@ -245,10 +252,11 @@ export class Gracz {
         stage.addChild(pocisk.graphic);
         this.#pociski.add(pocisk);
       }
+      this.#speed.x = this.#speed.x * 0.99;
+      this.#speed.y = this.#speed.y * 0.99;
+      this.#position.x += this.#speed.x;
+      this.#position.y += this.#speed.y;
 
-      this.#position.x -= Math.sin(this.#graphic.rotation) * this.#speed;
-      this.#position.y += Math.cos(this.#graphic.rotation) * this.#speed;
-      this.#speed = this.#speed * 0.95;
 
       if (this.#position.x < -50) {
         this.#position.x = this.arena.width;
