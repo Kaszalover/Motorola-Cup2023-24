@@ -16,6 +16,9 @@ const maxWidth = 800;
 const minWidth = -50;
 
 let stanGry = "menu";
+let liczaZyc = 3;
+let gameOverTimeout = 100;
+
 document.addEventListener("keyup", (e) => {
   if (stanGry !== "menu") {
     return;
@@ -116,15 +119,29 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       });
       gracz.move(app.stage);
       ufo.move();
-      //a2.move();
-      //a3.move();
-      //a4.move();
       sprawdzKolizjeGracza();
       sprawdzKolizjePociski(app.stage);
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
-    }
 
-    //scoreText.updateText(true);
+      if (!gracz.mamyZycia) {
+        stanGry = "over";
+        gameOverTimeout = 100;
+      }
+    }
+    if (stanGry == "over") {
+      gameOverText.visible = true;
+      asteroidy.forEach((item) => {
+        item.move();
+      });
+      gracz.move(app.stage);
+      ufo.move();
+      gameOverTimeout--;
+      if (gameOverTimeout < 0) {
+        gameOverText.visible = false;
+        stanGry = "menu";
+        score = 0;  
+      }
+    }
   });
 });
 

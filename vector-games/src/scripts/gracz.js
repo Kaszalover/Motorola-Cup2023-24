@@ -12,6 +12,7 @@ export class Gracz {
   #licznikWybuchu;
   #czasNaladowania;
   #pociski = new Set();
+  #liczbaZyc = 3;
 
   constructor(arena) {
     this.#position = {
@@ -52,7 +53,7 @@ export class Gracz {
     this.#licznikWybuchu = 0;
     this.buildGraphics(this.#graphic);
     this.buildGraphicsOgen();
-
+    this.#liczbaZyc = 3;
     this.visible = true;
   }
 
@@ -134,12 +135,16 @@ export class Gracz {
 
   wybuch() {
     this.#jestWybych = true;
+    this.#liczbaZyc--;
   }
 
   get wybucha() {
     return this.#jestWybych;
   }
 
+  get mamyZycia() {
+    return this.#liczbaZyc > 0;
+  }
   set position(newPosition) {
     this.#position = newPosition;
   }
@@ -216,6 +221,9 @@ export class Gracz {
         this.#graphic.clear();
       }
       if (this.#licznikWybuchu > 100) {
+        if (this.#liczbaZyc <= 0) {
+          return;
+        }
         this.#jestWybych = false;
         this.buildGraphics(this.#graphic);
         this.#licznikWybuchu = 0;
@@ -232,6 +240,9 @@ export class Gracz {
         this.#speed = 0;
       }
     } else {
+      if (this.#liczbaZyc <= 0) {
+        return;
+      }
       if (this.readKeyPress("ArrowUp")) {
         this.go();
         this.#pokazOgien = !this.#pokazOgien;
