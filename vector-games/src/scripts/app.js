@@ -74,7 +74,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       item.move();
     });
     gracz.move(app.stage);
-    ufo.move();
+    ufo.move(app.stage);
     wybuch.move();
     //a2.move();
     //a3.move();
