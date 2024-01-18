@@ -26,7 +26,7 @@ export class Wybuch {
     move() {
         this.#graphic.clear();
         this.#energia++
-        this.#graphic.lineStyle(3, 0xFEEB77, 1);
+        this.#graphic.lineStyle(3, 0xFFFFFF, 1);
         this.#graphic.drawCircle(-30 + this.#energia, -25 + this.#energia, 1);
         this.#graphic.drawCircle(25 - this.#energia, -10 + this.#energia, 1);
         this.#graphic.drawCircle(5 - this.#energia, 20 - this.#energia, 1);
