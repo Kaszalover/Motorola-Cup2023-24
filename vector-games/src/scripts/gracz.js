@@ -10,9 +10,10 @@ export class Gracz {
   #keyMap = {};
   #jestWybych;
   #licznikWybuchu;
-  #czasNaladowania
+  #czasNaladowania;
   #pociski = new Set();
   #reakcjaNaGaz = 0;
+  #liczbaZyc = 3;
 
   constructor(arena) {
     this.#position = {
@@ -20,15 +21,10 @@ export class Gracz {
       y: arena.height / 2,
     };
 
-    this.#jestWybych = false;
     this.arena = arena;
-    this.buildGraphics(new PIXI.Graphics());
-    this.buildGraphicsOgen();
-    this.#czasNaladowania = 0;
-    let mojaGrafika = this.#graphic;
-    let me = this;
-    this.#pokazOgien = false;
-    this.#licznikWybuchu = 0;
+    this.#graphic = new PIXI.Graphics();
+
+    this.restart();
 
     let localKeyMap = this.#keyMap;
 
@@ -49,6 +45,17 @@ export class Gracz {
       return true;
     }
     return false;
+  }
+
+  restart() {
+    this.#jestWybych = false;
+    this.#pokazOgien = false;
+    this.#czasNaladowania = 0;
+    this.#licznikWybuchu = 0;
+    this.buildGraphics(this.#graphic);
+    this.buildGraphicsOgen();
+    this.#liczbaZyc = 3;
+    this.visible = true;
   }
 
   go() {
@@ -72,11 +79,6 @@ export class Gracz {
     graphics.moveTo(5 - 19, 12 - 29);
     graphics.lineTo(35 - 19, 12 - 29);
     graphics.moveTo(30 - 19, 0 - 19);
-    // graphics.lineTo(19 - 19, -30 - 19);
-    // graphics.lineTo(9 - 19, 0 - 19);
-    // graphics.line.color =  0xFF00FF;
-
-    this.#graphic = graphics;
     graphics.rotation = Math.PI;
   }
 
@@ -106,7 +108,6 @@ export class Gracz {
   set position(newPosition) {
     this.#position = newPosition;
   }
-
 
   get graphic() {
     return this.#graphic;
@@ -141,19 +142,23 @@ export class Gracz {
 
   wybuch() {
     this.#jestWybych = true;
+    this.#liczbaZyc--;
   }
 
   get wybucha() {
     return this.#jestWybych;
   }
 
+  get mamyZycia() {
+    return this.#liczbaZyc > 0;
+  }
   set position(newPosition) {
     this.#position = newPosition;
   }
 
   buildGraphicsOgen() {
     const graphics = new PIXI.Graphics();
-    graphics.lineStyle(2, 0xFF0000, 1);
+    graphics.lineStyle(2, 0xff0000, 1);
     graphics.moveTo(-12, -19);
     graphics.lineTo(0, -50);
     graphics.lineTo(12, -19);
@@ -161,8 +166,6 @@ export class Gracz {
 
     graphics.rotation = Math.PI;
   }
-
-
 
   get position() {
     return this.#position;
@@ -184,16 +187,43 @@ export class Gracz {
       this.#licznikWybuchu++;
       this.#graphic.lineStyle(2, 0xfeeb77, 1);
 
-      this.#graphic.moveTo(-5 - this.#licznikWybuchu, -23 - this.#licznikWybuchu);
-      this.#graphic.lineTo(-10 - this.#licznikWybuchu, 20 - this.#licznikWybuchu);
-      this.#graphic.moveTo(-9 + this.#licznikWybuchu, -15 - this.#licznikWybuchu);
-      this.#graphic.lineTo(50 + this.#licznikWybuchu, 17 - this.#licznikWybuchu);
+      this.#graphic.moveTo(
+        -5 - this.#licznikWybuchu,
+        -23 - this.#licznikWybuchu
+      );
+      this.#graphic.lineTo(
+        -10 - this.#licznikWybuchu,
+        20 - this.#licznikWybuchu
+      );
+      this.#graphic.moveTo(
+        -9 + this.#licznikWybuchu,
+        -15 - this.#licznikWybuchu
+      );
+      this.#graphic.lineTo(
+        50 + this.#licznikWybuchu,
+        17 - this.#licznikWybuchu
+      );
       this.#graphic.moveTo(15 + this.#licznikWybuchu, 0 + this.#licznikWybuchu);
-      this.#graphic.lineTo(-30 + this.#licznikWybuchu, -15 + this.#licznikWybuchu);
-      this.#graphic.lineStyle(3, 0xFEEB77, 1);
-      this.#graphic.drawCircle(-30 + this.#licznikWybuchu, -25 + this.#licznikWybuchu, 1);
-      this.#graphic.drawCircle(25 - this.#licznikWybuchu, -10 + this.#licznikWybuchu, 1);
-      this.#graphic.drawCircle(5 - this.#licznikWybuchu, 20 - this.#licznikWybuchu, 1);
+      this.#graphic.lineTo(
+        -30 + this.#licznikWybuchu,
+        -15 + this.#licznikWybuchu
+      );
+      this.#graphic.lineStyle(3, 0xfeeb77, 1);
+      this.#graphic.drawCircle(
+        -30 + this.#licznikWybuchu,
+        -25 + this.#licznikWybuchu,
+        1
+      );
+      this.#graphic.drawCircle(
+        25 - this.#licznikWybuchu,
+        -10 + this.#licznikWybuchu,
+        1
+      );
+      this.#graphic.drawCircle(
+        5 - this.#licznikWybuchu,
+        20 - this.#licznikWybuchu,
+        1
+      );
       if (this.#licznikWybuchu > 50) {
 
         this.#graphic.clear();
@@ -245,7 +275,7 @@ export class Gracz {
           },
           {
             x: -Math.sin(this.#graphic.rotation) * 10,
-            y: Math.cos(this.#graphic.rotation) * 10
+            y: Math.cos(this.#graphic.rotation) * 10,
           },
           { width: this.arena.width, height: this.arena.height }
         );
@@ -278,7 +308,7 @@ export class Gracz {
       this.#graphicsOgen.y = this.#position.y;
       this.#graphicsOgen.visible = this.#pokazOgien;
     }
-    this.#pociski.forEach(element => {
+    this.#pociski.forEach((element) => {
       element.move();
       if (!element.czyMamEnergie) {
         stage.removeChild(element.graphic);
@@ -323,5 +353,9 @@ export class Gracz {
   set graphic(newGraphics) {
     this.#graphic = newGraphics;
   }
-}
 
+  set visible(isVisible) {
+    this.#graphic.visible = isVisible;
+    this.#graphicsOgen.visible = isVisible;
+  }
+}

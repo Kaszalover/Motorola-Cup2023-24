@@ -15,6 +15,26 @@ const maxHeight = 800;
 const minHeight = -50;
 const maxWidth = 800;
 const minWidth = -50;
+
+let stanGry = "menu";
+let liczaZyc = 3;
+let gameOverTimeout = 100;
+
+document.addEventListener("keyup", (e) => {
+  if (stanGry !== "menu") {
+    return;
+  }
+  if (e.key === " ") {
+    e.stopPropagation();
+    gracz.restart();
+    asteroidyRestart(asteroidy, app.stage);
+
+    mainTitleText.visible = false;
+    playGameText.visible = false;
+    stanGry = "gra";
+  }
+});
+
 document.body.appendChild(app.view);
 
 let gracz = new Gracz({ width: maxWidth, height: maxHeight });
@@ -24,34 +44,12 @@ app.stage.addChild(gracz.graphicOgien);
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
 
-let wybuch = new Wybuch({ x: maxWidth / 2, y: maxHeight / 2 });
-
-
-
-
 let asteroidy = new Set();
 let wybuchy = new Set();
-for (let index = 0; index < 5; index++) {
-  let startX = Math.floor(Math.random() * maxWidth);
-  let startY = Math.floor(Math.random() * maxHeight);
+asteroidyRestart(asteroidy, app.stage);
 
-  let speedX = Math.random() - 0.5;
-  let speedY = Math.random() - 0.5;
-  speedX += speedX > 0 ? 0.5 : -0.5;
-  speedY += speedY > 0 ? 0.5 : -0.5;
-
-  let size = 1 + Math.floor(Math.random() * 4);
-  let a1 = new Asteroida(
-    size,
-    { x: startX, y: startY },
-    { x: speedX, y: speedY },
-    { width: maxWidth, height: maxHeight }
-  );
-  asteroidy.add(a1);
-  app.stage.addChild(a1.graphic);
-}
 let score = 0;
-let scoreText;
+let scoreText, mainTitleText, gameOverText, playGameText;
 PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText = new PIXI.Text(
     "0000000",
@@ -64,27 +62,99 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText.y = 1;
   scoreText.x = maxWidth - scoreText.getBounds().width;
 
+  mainTitleText = new PIXI.Text(
+    "ASTEROIDS♡",
+    new PIXI.TextStyle({
+      fontFamily: "Dotrice Regular",
+      fontSize: 110,
+      fill: "#aaffff",
+    })
+  );
+  mainTitleText.y = 200;
+  mainTitleText.x = (maxWidth - mainTitleText.getBounds().width) / 2;
+
+  gameOverText = new PIXI.Text(
+    "GAME OVER",
+    new PIXI.TextStyle({
+      fontFamily: "Dotrice Regular",
+      fontSize: 50,
+      fill: "#ff1111",
+    })
+  );
+  gameOverText.y = (maxHeight - gameOverText.getBounds().height) / 2;
+  gameOverText.x = (maxWidth - gameOverText.getBounds().width) / 2;
+
+  playGameText = new PIXI.Text(
+    "PLAY GAME",
+    new PIXI.TextStyle({
+      fontFamily: "Dotrice Regular",
+      fontSize: 50,
+      fill: "#aaffaa",
+    })
+  );
+  playGameText.y = (maxHeight - playGameText.getBounds().height) / 2 + 50;
+  playGameText.x = (maxWidth - playGameText.getBounds().width) / 2;
+
+  playGameText.visible = false;
+  gameOverText.visible = false;
+  mainTitleText.visible = false;
+
+  app.stage.addChild(playGameText);
+  app.stage.addChild(gameOverText);
+  app.stage.addChild(mainTitleText);
   app.stage.addChild(scoreText);
 
   app.ticker.add(() => {
-    asteroidy.forEach((item, index) => {
-      item.move();
-    });
-    wybuchy.forEach((item, index) => {
-      item.move();
-    });
-    gracz.move(app.stage);
-    ufo.move(app.stage);
-    wybuch.move();
-    //a2.move();
-    //a3.move();
-    //a4.move();
-    sprawdzKolizjeGracza();
-    sprawdzKolizjePociski(app.stage);
-    sprawdzKolizjeUfo();
-    sprawdzKolizjeUfoPocisk(app.stage);
-    scoreText.text = score.toString().padStart(7, "0").slice(-7);
-    //scoreText.updateText(true);
+    if (stanGry === "menu") {
+      mainTitleText.visible = true;
+      playGameText.visible = true;
+      asteroidy.forEach((item) => {
+        item.move();
+      });
+      ufo.move(app.stage);
+      gracz.visible = false;
+      ufo.visible = false;
+    }
+
+    if (stanGry === "gra") {
+      asteroidy.forEach((item) => {
+        item.move();
+      });
+      wybuchy.forEach((item) => {
+        item.move();
+      });
+      gracz.move(app.stage);
+      ufo.move(app.stage);
+
+      sprawdzKolizjeGracza();
+      sprawdzKolizjeUfo();
+      sprawdzKolizjeUfoPocisk(app.stage);  
+      sprawdzKolizjePociski(app.stage);
+      scoreText.text = score.toString().padStart(7, "0").slice(-7);
+
+      if (!gracz.mamyZycia) {
+        stanGry = "over";
+        gameOverTimeout = 100;
+      }
+    }
+    if (stanGry == "over") {
+      gameOverText.visible = true;
+      asteroidy.forEach((item) => {
+        item.move();
+      });
+      wybuchy.forEach((item) => {
+        item.move();
+      });
+
+      gracz.move(app.stage);
+      ufo.move(app.stage);
+      gameOverTimeout--;
+      if (gameOverTimeout < 0) {
+        gameOverText.visible = false;
+        stanGry = "menu";
+        score = 0;  
+      }
+    }
   });
 });
 
@@ -114,11 +184,8 @@ function sprawdzKolizjeGracza() {
   });
 }
 
-
 function sprawdzKolizjePociski(stage) {
-
   gracz.wystrzelonePociski.forEach((pocisk) => {
-
     let ufoBounds = ufo.graphic.getBounds(false);
     let pociskBounds = pocisk.graphic.getBounds(false);
     let asteroidyKolizyjne = [];
@@ -230,7 +297,6 @@ function sprawdzKolizjeUfoPocisk(stage) {
 
     }
 
-
     asteroidyKolizyjne.forEach((item) => {
       asteroidy.delete(item);
       app.stage.removeChild(item.graphic);
@@ -251,5 +317,31 @@ function testForAABB(bounds1, bounds2) {
     bounds1.y < bounds2.y + bounds2.height &&
     bounds1.y + bounds1.height > bounds2.y
   );
+}
+
+function asteroidyRestart(asteroidsSet, stage) {
+  asteroidsSet.forEach((a) => {
+    stage.removeChild(a.graphic);
+  });
+
+  for (let index = 0; index < 5; index++) {
+    let startX = Math.floor(Math.random() * maxWidth);
+    let startY = Math.floor(Math.random() * maxHeight);
+
+    let speedX = Math.random() - 0.5;
+    let speedY = Math.random() - 0.5;
+    speedX += speedX > 0 ? 0.5 : -0.5;
+    speedY += speedY > 0 ? 0.5 : -0.5;
+
+    let size = 1 + Math.floor(Math.random() * 4);
+    let a1 = new Asteroida(
+      size,
+      { x: startX, y: startY },
+      { x: speedX, y: speedY },
+      { width: maxWidth, height: maxHeight }
+    );
+    asteroidsSet.add(a1);
+    stage.addChild(a1.graphic);
+  }
 }
 
