@@ -325,8 +325,14 @@ function asteroidyRestart(asteroidsSet, stage) {
   });
 
   for (let index = 0; index < 5; index++) {
-    let startX = Math.floor(Math.random() * maxWidth);
-    let startY = Math.floor(Math.random() * maxHeight);
+    let startX = Math.floor(Math.random() * (maxWidth)/2 - (maxWidth)/4);
+    if(startX < 0) {
+      startX = startX + maxWidth;
+    }
+    let startY = Math.floor(Math.random() * (maxHeight)/2 - (maxHeight)/4);
+    if(startY < 0) {
+      startY = startY + maxHeight;
+    }
 
     let speedX = Math.random() - 0.5;
     let speedY = Math.random() - 0.5;
