@@ -40,6 +40,18 @@ document.body.appendChild(app.view);
 let gracz = new Gracz({ width: maxWidth, height: maxHeight });
 app.stage.addChild(gracz.graphic);
 app.stage.addChild(gracz.graphicOgien);
+let zyciaText;
+zyciaText = new PIXI.Text(
+  "♡♡♡",
+  new PIXI.TextStyle({
+    fontFamily: "Dotrice Regular",
+    fontSize: 50,
+    fill: "#ffffff",
+  })
+)
+zyciaText.y = 50;
+zyciaText.x = maxWidth - zyciaText.getBounds().width - 10;
+gracz.zyciaText = zyciaText;
 
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
@@ -63,7 +75,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText.x = maxWidth - scoreText.getBounds().width;
 
   mainTitleText = new PIXI.Text(
-    "ASTEROIDS♡",
+    "ASTEROIDS",
     new PIXI.TextStyle({
       fontFamily: "Dotrice Regular",
       fontSize: 110,
@@ -103,6 +115,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(gameOverText);
   app.stage.addChild(mainTitleText);
   app.stage.addChild(scoreText);
+  app.stage.addChild(zyciaText);
 
   app.ticker.add(() => {
     if (stanGry === "menu") {
@@ -128,11 +141,12 @@ PIXI.Assets.loadBundle("fonts").then(() => {
 
       sprawdzKolizjeGracza();
       sprawdzKolizjeUfo();
-      sprawdzKolizjeUfoPocisk(app.stage);  
+      sprawdzKolizjeUfoPocisk(app.stage);
       sprawdzKolizjePociski(app.stage);
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
-      if (!gracz.mamyZycia) {
+      if (gracz.mamyZycia === false) {
+        console.log('czemu over');
         stanGry = "over";
         gameOverTimeout = 100;
       }
@@ -152,7 +166,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       if (gameOverTimeout < 0) {
         gameOverText.visible = false;
         stanGry = "menu";
-        score = 0;  
+        score = 0;
       }
     }
   });
@@ -230,8 +244,8 @@ function ufoWybuch() {
 
 function asteroidaWybuch(asteroid) {
   const wastWyb = new Wybuch({ x: asteroid.position.x, y: asteroid.position.y })
-  app.stage.addChild(wastWyb .graphic)
-  wybuchy.add(wastWyb );
+  app.stage.addChild(wastWyb.graphic)
+  wybuchy.add(wastWyb);
 
 }
 
@@ -326,12 +340,12 @@ function asteroidyRestart(asteroidsSet, stage) {
   asteroidsSet.clear();
 
   for (let index = 0; index < 5; index++) {
-    let startX = Math.floor(Math.random() * (maxWidth)/2 - (maxWidth)/4);
-    if(startX < 0) {
+    let startX = Math.floor(Math.random() * (maxWidth) / 2 - (maxWidth) / 4);
+    if (startX < 0) {
       startX = startX + maxWidth;
     }
-    let startY = Math.floor(Math.random() * (maxHeight)/2 - (maxHeight)/4);
-    if(startY < 0) {
+    let startY = Math.floor(Math.random() * (maxHeight) / 2 - (maxHeight) / 4);
+    if (startY < 0) {
       startY = startY + maxHeight;
     }
 

@@ -14,6 +14,7 @@ export class Gracz {
   #pociski = new Set();
   #reakcjaNaGaz = 0;
   #liczbaZyc = 3;
+  #mojeZycia;
 
   constructor(arena) {
     this.#position = {
@@ -55,6 +56,9 @@ export class Gracz {
     this.buildGraphics(this.#graphic);
     this.buildGraphicsOgen();
     this.#liczbaZyc = 3;
+    if (this.#mojeZycia) {
+      this.#mojeZycia.text = "♡♡♡";
+    }
     this.visible = true;
   }
 
@@ -136,6 +140,10 @@ export class Gracz {
     return this.#graphic;
   }
 
+  set zyciaText(text) {
+    this.#mojeZycia = text;
+  }
+
   set graphic(newGraphics) {
     this.#graphic = newGraphics;
   }
@@ -143,6 +151,21 @@ export class Gracz {
   wybuch() {
     this.#jestWybych = true;
     this.#liczbaZyc--;
+    console.trace();
+    console.log(`zycia: ${this.#liczbaZyc}`);
+    if (this.#liczbaZyc === 2) {
+      this.#mojeZycia.text = "♡♡";
+
+    }
+    if (this.#liczbaZyc === 1) {
+      this.#mojeZycia.text = "♡";
+
+    }
+    if (this.#liczbaZyc === 0) {
+      this.#mojeZycia.text = " ";
+
+    }
+
   }
 
   get wybucha() {
