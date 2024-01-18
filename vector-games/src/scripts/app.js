@@ -128,6 +128,7 @@ function sprawdzKolizjePociski(stage) {
         asteroidyKolizyjne.push(item);
         gracz.usunPocisk(pocisk, stage);
         score += 10;
+        asteroidaWybuch(item);
       }
     });
 
@@ -160,6 +161,13 @@ function ufoWybuch() {
 
 }
 
+function asteroidaWybuch(asteroid) {
+  const wastWyb = new Wybuch({ x: asteroid.position.x, y: asteroid.position.y })
+  app.stage.addChild(wastWyb .graphic)
+  wybuchy.add(wastWyb );
+
+}
+
 function sprawdzKolizjeUfo() {
   if (!ufo.jestWidoczne) {
     return;
@@ -170,9 +178,8 @@ function sprawdzKolizjeUfo() {
     let astroBounds = item.graphic.getBounds(false);
     if (testForAABB(ufoBounds, astroBounds)) {
       ufoWybuch();
-
-
       asteroidyKolizyjne.push(item);
+      asteroidaWybuch(item);
     }
   });
 
@@ -212,6 +219,7 @@ function sprawdzKolizjeUfoPocisk(stage) {
         asteroidyKolizyjne.push(item);
         gracz.usunPocisk(pocisk, stage);
         score += 10;
+        asteroidaWybuch(item);
       }
     });
     if (ufo.jestWidoczne && testForAABB(graczBounds, ufoPociskBounds)) {
