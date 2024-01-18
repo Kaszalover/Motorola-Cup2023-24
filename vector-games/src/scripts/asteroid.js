@@ -132,17 +132,17 @@ export class Asteroida {
     this.#position.x += this.direction.x;
     this.#position.y += this.direction.y;
 
-    if (this.#position.x < -50) {
+    if (this.#position.x < -100) {
       this.#position.x = this.arena.width;
     }
-    if (this.#position.y < -50) {
+    if (this.#position.y < -100) {
       this.#position.y = this.arena.height;
     }
     if (this.#position.x > this.arena.width) {
-      this.#position.x = -50;
+      this.#position.x = -100;
     }
     if (this.#position.y > this.arena.height) {
-      this.#position.y = -50;
+      this.#position.y = -100;
     }
 
     this.#graphic.x = this.#position.x;
