@@ -14,13 +14,12 @@ export class Pocisk {
 
         this.buildGraphicsPocisk();
         console.log("gdzie pocisk");
-        console.trace();
     }
 
     buildGraphicsPocisk() {
         const graphics = new PIXI.Graphics();
         graphics.lineStyle(2, 0xFEEB77, 1);
-        graphics.drawCircle(10, 5, 1);
+        graphics.drawCircle(0, 0, 1);
 
         this.#graphic = graphics;
         //this.move();
@@ -47,7 +46,7 @@ export class Pocisk {
         }
         if (this.#position.x < -50) {
             this.#position.x = this.arena.width;
-            
+
         }
         if (this.#position.y < -50) {
             this.#position.y = this.arena.height;

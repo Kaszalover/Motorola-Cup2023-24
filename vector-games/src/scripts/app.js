@@ -3,6 +3,7 @@ import { Asteroida } from "./asteroid";
 import { Gracz } from "./gracz";
 import { Ufo } from "./ufo";
 import { Pocisk } from "./pocisk";
+import { Wybuch } from "./wybuch";
 
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
@@ -44,6 +45,7 @@ let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
 
 let asteroidy = new Set();
+let wybuchy = new Set();
 asteroidyRestart(asteroidy, app.stage);
 
 let score = 0;
@@ -61,7 +63,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText.x = maxWidth - scoreText.getBounds().width;
 
   mainTitleText = new PIXI.Text(
-    "ASTEROIDS",
+    "ASTEROIDS♡",
     new PIXI.TextStyle({
       fontFamily: "Dotrice Regular",
       fontSize: 110,
@@ -109,6 +111,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       asteroidy.forEach((item) => {
         item.move();
       });
+      ufo.move(app.stage);
       gracz.visible = false;
       ufo.visible = false;
     }
@@ -117,9 +120,15 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       asteroidy.forEach((item) => {
         item.move();
       });
+      wybuchy.forEach((item) => {
+        item.move();
+      });
       gracz.move(app.stage);
-      ufo.move();
+      ufo.move(app.stage);
+
       sprawdzKolizjeGracza();
+      sprawdzKolizjeUfo();
+      sprawdzKolizjeUfoPocisk(app.stage);  
       sprawdzKolizjePociski(app.stage);
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
@@ -133,8 +142,12 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       asteroidy.forEach((item) => {
         item.move();
       });
+      wybuchy.forEach((item) => {
+        item.move();
+      });
+
       gracz.move(app.stage);
-      ufo.move();
+      ufo.move(app.stage);
       gameOverTimeout--;
       if (gameOverTimeout < 0) {
         gameOverText.visible = false;
@@ -174,20 +187,114 @@ function sprawdzKolizjeGracza() {
 function sprawdzKolizjePociski(stage) {
   gracz.wystrzelonePociski.forEach((pocisk) => {
     let ufoBounds = ufo.graphic.getBounds(false);
-    let graczBounds = pocisk.graphic.getBounds(false);
+    let pociskBounds = pocisk.graphic.getBounds(false);
     let asteroidyKolizyjne = [];
     asteroidy.forEach((item, index) => {
       let astroBounds = item.graphic.getBounds(false);
-      if (testForAABB(graczBounds, astroBounds)) {
+      if (testForAABB(pociskBounds, astroBounds)) {
         asteroidyKolizyjne.push(item);
         gracz.usunPocisk(pocisk, stage);
         score += 10;
+        asteroidaWybuch(item);
       }
     });
-    if (testForAABB(graczBounds, ufoBounds)) {
+
+    if (ufo.jestWidoczne && testForAABB(pociskBounds, ufoBounds)) {
+
       gracz.usunPocisk(pocisk, stage);
       score += 100;
-      ufo.graphic.clear();
+      ufoWybuch();
+
+    }
+
+
+    asteroidyKolizyjne.forEach((item) => {
+      asteroidy.delete(item);
+      app.stage.removeChild(item.graphic);
+
+      item.wybuch().forEach((astero) => {
+        app.stage.addChild(astero.graphic);
+        asteroidy.add(astero);
+      });
+    });
+  });
+}
+
+function ufoWybuch() {
+  const w = new Wybuch({ x: ufo.position.x, y: ufo.position.y })
+  app.stage.addChild(w.graphic)
+  wybuchy.add(w);
+  ufo.wybuch();
+
+}
+
+function asteroidaWybuch(asteroid) {
+  const wastWyb = new Wybuch({ x: asteroid.position.x, y: asteroid.position.y })
+  app.stage.addChild(wastWyb .graphic)
+  wybuchy.add(wastWyb );
+
+}
+
+function sprawdzKolizjeUfo() {
+  if (!ufo.jestWidoczne) {
+    return;
+  }
+  let ufoBounds = ufo.graphic.getBounds(false);
+  let asteroidyKolizyjne = [];
+  asteroidy.forEach((item, index) => {
+    let astroBounds = item.graphic.getBounds(false);
+    if (testForAABB(ufoBounds, astroBounds)) {
+      ufoWybuch();
+      asteroidyKolizyjne.push(item);
+      asteroidaWybuch(item);
+    }
+  });
+
+  if (!gracz.jestNaScenie) {
+    return;
+  }
+
+  let graczBounds = gracz.graphic.getBounds(false);
+  if (testForAABB(ufoBounds, graczBounds)) {
+    ufoWybuch();
+    gracz.wybuch();
+
+  }
+
+
+  asteroidyKolizyjne.forEach((item) => {
+    asteroidy.delete(item);
+    app.stage.removeChild(item.graphic);
+
+    item.wybuch().forEach((astero) => {
+      app.stage.addChild(astero.graphic);
+      asteroidy.add(astero);
+    });
+  });
+
+}
+function sprawdzKolizjeUfoPocisk(stage) {
+
+  ufo.wystrzelonePociski.forEach((pocisk) => {
+
+    let ufoPociskBounds = pocisk.graphic.getBounds(false);
+    let graczBounds = gracz.graphic.getBounds(false);
+    let asteroidyKolizyjne = [];
+    asteroidy.forEach((item, index) => {
+      let astroBounds = item.graphic.getBounds(false);
+      if (testForAABB(ufoPociskBounds, astroBounds)) {
+        asteroidyKolizyjne.push(item);
+        gracz.usunPocisk(pocisk, stage);
+        score += 10;
+        asteroidaWybuch(item);
+      }
+    });
+    if (ufo.jestWidoczne && testForAABB(graczBounds, ufoPociskBounds)) {
+      gracz.wybuch();
+      ufo.usunPocisk(pocisk, stage);
+
+
+
     }
 
     asteroidyKolizyjne.forEach((item) => {
@@ -202,34 +309,6 @@ function sprawdzKolizjePociski(stage) {
   });
 }
 
-function sprawdzKolizjeUfo() {
-  let ufoBounds = ufo.graphic.getBounds(false);
-  let asteroidyKolizyjne = [];
-  asteroidy.forEach((item, index) => {
-    let astroBounds = item.graphic.getBounds(false);
-    if (testForAABB(ufoBounds, astroBounds)) {
-      ufo.graphic.clear();
-
-      asteroidyKolizyjne.push(item);
-    }
-  });
-
-  let graczBounds = gracz.graphic.getBounds(false);
-  if (testForAABB(ufoBounds, graczBounds)) {
-    ufo.graphic.clear();
-    gracz.wybuch();
-  }
-
-  asteroidyKolizyjne.forEach((item) => {
-    asteroidy.delete(item);
-    app.stage.removeChild(item.graphic);
-
-    item.wybuch().forEach((astero) => {
-      app.stage.addChild(astero.graphic);
-      asteroidy.add(astero);
-    });
-  });
-}
 
 function testForAABB(bounds1, bounds2) {
   return (
@@ -265,3 +344,4 @@ function asteroidyRestart(asteroidsSet, stage) {
     stage.addChild(a1.graphic);
   }
 }
+
