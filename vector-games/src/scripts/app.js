@@ -12,9 +12,9 @@ PIXI.Assets.addBundle("fonts", {
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
 const maxHeight = 800;
-const minHeight = -100;
+const minHeight = -50;
 const maxWidth = 800;
-const minWidth = -100;
+const minWidth = -50;
 document.body.appendChild(app.view);
 
 let gracz = new Gracz({ width: maxWidth, height: maxHeight });
