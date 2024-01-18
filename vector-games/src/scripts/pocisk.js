@@ -13,7 +13,7 @@ export class Pocisk {
         this.#energia = 50;
 
         this.buildGraphicsPocisk();
-        console.log("gdzie pocisk");
+        
     }
 
     buildGraphicsPocisk() {
