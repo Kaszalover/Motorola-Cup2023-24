@@ -29,6 +29,9 @@ export class Asteroida {
     }
     this.#graphic.scale.x = this.#graphic.scale.x * (this.size / 4);
     this.#graphic.scale.y = this.#graphic.scale.y * (this.size / 4);
+
+    this.#graphic.x = this.#position.x;
+    this.#graphic.y = this.#position.y;
   }
 
   buildGraphicsA() {

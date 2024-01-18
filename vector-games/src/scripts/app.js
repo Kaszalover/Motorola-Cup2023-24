@@ -323,6 +323,7 @@ function asteroidyRestart(asteroidsSet, stage) {
   asteroidsSet.forEach((a) => {
     stage.removeChild(a.graphic);
   });
+  asteroidsSet.clear();
 
   for (let index = 0; index < 5; index++) {
     let startX = Math.floor(Math.random() * (maxWidth)/2 - (maxWidth)/4);
