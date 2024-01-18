@@ -8,4 +8,5 @@ link do strony : http://localhost:8080/
 
 linki do wiadomosci o Tempest :
 	1) https://www.mobygames.com/game/23846/tempest/screenshots/
+
 	2) https://strategywiki.org/wiki/Tempest/Gameplay
