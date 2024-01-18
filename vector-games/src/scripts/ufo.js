@@ -140,6 +140,15 @@ export class Ufo {
 
     }
 
+    usunPocisk(pocisk, stage) {
+        if (!this.#pociski.has(pocisk)) {
+          return;
+        }
+    
+        stage.removeChild(pocisk.graphic);
+        this.#pociski.delete(pocisk);
+      }
+
     get graphic() {
         return this.#graphic;
     }
