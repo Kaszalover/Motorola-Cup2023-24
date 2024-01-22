@@ -58,6 +58,7 @@ app.stage.addChild(ufo.graphic);
 
 let asteroidy = new Set();
 let wybuchy = new Set();
+let liczbaAsteroid = 5;
 asteroidyRestart(asteroidy, app.stage);
 
 let score = 0;
@@ -146,9 +147,13 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
       if (gracz.mamyZycia === false) {
-        console.log('czemu over');
         stanGry = "over";
         gameOverTimeout = 100;
+        liczbaAsteroid = 5;
+      }
+
+      if (asteroidy.size === 0) {
+        levelUp();
       }
     }
     if (stanGry == "over") {
@@ -172,6 +177,18 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   });
 });
 
+function levelUp() {
+  liczbaAsteroid++;
+  asteroidyRestart(asteroidy, app.stage);
+  gracz.chwilowoNiesmiertelny(50);
+}
+function graczWybuch() {
+  if (gracz.jestNiesmiertelny) {
+    return;
+  }
+  gracz.wybuch();
+}
+
 function sprawdzKolizjeGracza() {
   if (!gracz.jestNaScenie) {
     return;
@@ -181,7 +198,7 @@ function sprawdzKolizjeGracza() {
   asteroidy.forEach((item, index) => {
     let astroBounds = item.graphic.getBounds(false);
     if (testForAABB(graczBounds, astroBounds)) {
-      gracz.wybuch();
+      graczWybuch();
       score += 10;
       asteroidyKolizyjne.push(item);
     }
@@ -271,7 +288,7 @@ function sprawdzKolizjeUfo() {
   let graczBounds = gracz.graphic.getBounds(false);
   if (testForAABB(ufoBounds, graczBounds)) {
     ufoWybuch();
-    gracz.wybuch();
+    graczWybuch();
 
   }
 
@@ -304,7 +321,7 @@ function sprawdzKolizjeUfoPocisk(stage) {
       }
     });
     if (ufo.jestWidoczne && testForAABB(graczBounds, ufoPociskBounds)) {
-      gracz.wybuch();
+      graczWybuch();
       ufo.usunPocisk(pocisk, stage);
 
 
@@ -339,7 +356,7 @@ function asteroidyRestart(asteroidsSet, stage) {
   });
   asteroidsSet.clear();
 
-  for (let index = 0; index < 5; index++) {
+  for (let index = 0; index < liczbaAsteroid; index++) {
     let startX = Math.floor(Math.random() * (maxWidth) / 2 - (maxWidth) / 4);
     if (startX < 0) {
       startX = startX + maxWidth;
@@ -353,6 +370,8 @@ function asteroidyRestart(asteroidsSet, stage) {
     let speedY = Math.random() - 0.5;
     speedX += speedX > 0 ? 0.5 : -0.5;
     speedY += speedY > 0 ? 0.5 : -0.5;
+    speedX = speedX * (liczbaAsteroid / 7);
+    speedY = speedY * (liczbaAsteroid / 7);
 
     let size = 1 + Math.floor(Math.random() * 4);
     let a1 = new Asteroida(

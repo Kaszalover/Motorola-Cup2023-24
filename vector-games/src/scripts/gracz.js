@@ -15,6 +15,7 @@ export class Gracz {
   #reakcjaNaGaz = 0;
   #liczbaZyc = 3;
   #mojeZycia;
+  #licznikNiesmiertelnosci = 0;
 
   constructor(arena) {
     this.#position = {
@@ -40,9 +41,16 @@ export class Gracz {
     this.#speed = { x: 0, y: 0 };
   }
 
+  chwilowoNiesmiertelny(czas) {
+    this.#licznikNiesmiertelnosci = czas;
+  }
+
+  get jestNiesmiertelny() {
+    return this.#licznikNiesmiertelnosci > 0;
+  }
+
   readKeyPress(key) {
     if (this.#keyMap[key]) {
-      //this.#keyMap[key] = false;
       return true;
     }
     return false;
@@ -60,6 +68,8 @@ export class Gracz {
       this.#mojeZycia.text = "♡♡♡";
     }
     this.visible = true;
+    this.chwilowoNiesmiertelny(50);
+
   }
 
   go() {
@@ -272,9 +282,13 @@ export class Gracz {
 
 
 
-
+      this.chwilowoNiesmiertelny(50);
 
     } else {
+      if (this.jestNiesmiertelny) {
+        this.#licznikNiesmiertelnosci--;
+        this.#graphic.visible = (this.#licznikNiesmiertelnosci % 4) < 2;
+      }
       this.#reakcjaNaGaz++;
       if (this.readKeyPress("ArrowUp") && (this.#reakcjaNaGaz % 4 === 0)) {
         this.go();
