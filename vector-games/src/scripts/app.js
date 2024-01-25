@@ -19,6 +19,8 @@ const minWidth = -50;
 let stanGry = "menu";
 let liczaZyc = 3;
 let gameOverTimeout = 100;
+let bonusZycia = 0;
+
 
 document.addEventListener("keyup", (e) => {
   if (stanGry !== "menu") {
@@ -49,8 +51,9 @@ zyciaText = new PIXI.Text(
     fill: "#ffffff",
   })
 )
+
 zyciaText.y = 50;
-zyciaText.x = maxWidth - zyciaText.getBounds().width - 10;
+zyciaText.x = maxWidth - zyciaText.getBounds().width - 20;
 gracz.zyciaText = zyciaText;
 
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
@@ -60,6 +63,7 @@ let asteroidy = new Set();
 let wybuchy = new Set();
 let liczbaAsteroid = 5;
 asteroidyRestart(asteroidy, app.stage);
+
 
 let score = 0;
 let scoreText, mainTitleText, gameOverText, playGameText;
@@ -146,6 +150,12 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       sprawdzKolizjePociski(app.stage);
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
+      if (bonusZycia + 10000 < score) {
+        bonusZycia +=10000;
+        gracz.dodajZycie();
+      
+      }
+
       if (gracz.mamyZycia === false) {
         stanGry = "over";
         gameOverTimeout = 100;
@@ -172,10 +182,13 @@ PIXI.Assets.loadBundle("fonts").then(() => {
         gameOverText.visible = false;
         stanGry = "menu";
         score = 0;
+        
       }
     }
   });
 });
+
+
 
 function levelUp() {
   liczbaAsteroid++;
@@ -225,7 +238,7 @@ function sprawdzKolizjePociski(stage) {
       if (testForAABB(pociskBounds, astroBounds)) {
         asteroidyKolizyjne.push(item);
         gracz.usunPocisk(pocisk, stage);
-        score += 10;
+        score += 1000;
         asteroidaWybuch(item);
       }
     });

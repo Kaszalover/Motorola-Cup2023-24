@@ -1,6 +1,7 @@
 import * as PIXI from "pixi.js";
 import { Pocisk } from "./pocisk";
 
+
 export class Gracz {
   #graphic;
   #graphicsOgen;
@@ -16,6 +17,7 @@ export class Gracz {
   #liczbaZyc = 3;
   #mojeZycia;
   #licznikNiesmiertelnosci = 0;
+  
 
   constructor(arena) {
     this.#position = {
@@ -43,6 +45,11 @@ export class Gracz {
 
   chwilowoNiesmiertelny(czas) {
     this.#licznikNiesmiertelnosci = czas;
+  }
+
+  dodajZycie() {
+    this.#liczbaZyc++;
+    this.aktualizacjaSerduszek();
   }
 
   get jestNiesmiertelny() {
@@ -96,13 +103,7 @@ export class Gracz {
     graphics.rotation = Math.PI;
   }
 
-  get position() {
-    return this.#position;
-  }
 
-  set position(newPosition) {
-    this.#position = newPosition;
-  }
 
   buildGraphicsOgen() {
     const graphics = new PIXI.Graphics();
@@ -158,11 +159,34 @@ export class Gracz {
     this.#graphic = newGraphics;
   }
 
+  
+
   wybuch() {
     this.#jestWybych = true;
     this.#liczbaZyc--;
     console.trace();
     console.log(`zycia: ${this.#liczbaZyc}`);
+    this.aktualizacjaSerduszek();
+   
+  }
+
+  aktualizacjaSerduszek() {
+    if (this.#liczbaZyc === 6) {
+      this.#mojeZycia.text = "MAX LIFE";
+  
+    }
+    if (this.#liczbaZyc === 5) {
+      this.#mojeZycia.text = "♡♡♡♡♡";
+  
+    }
+    if (this.#mojeZycia) {
+      this.#mojeZycia.text = "♡♡♡";
+    }
+    if (this.#liczbaZyc === 4) {
+      this.#mojeZycia.text = "♡♡♡♡";
+  
+    }
+   
     if (this.#liczbaZyc === 2) {
       this.#mojeZycia.text = "♡♡";
 
@@ -175,8 +199,11 @@ export class Gracz {
       this.#mojeZycia.text = " ";
 
     }
+    this.#mojeZycia.x = this.arena.width- this.#mojeZycia.getBounds().width - 10;
 
   }
+
+  
 
   get wybucha() {
     return this.#jestWybych;
@@ -189,24 +216,12 @@ export class Gracz {
     this.#position = newPosition;
   }
 
-  buildGraphicsOgen() {
-    const graphics = new PIXI.Graphics();
-    graphics.lineStyle(2, 0xff0000, 1);
-    graphics.moveTo(-12, -19);
-    graphics.lineTo(0, -50);
-    graphics.lineTo(12, -19);
-    this.#graphicsOgen = graphics;
-
-    graphics.rotation = Math.PI;
-  }
-
+ 
   get position() {
     return this.#position;
   }
 
-  set position(newPosition) {
-    this.#position = newPosition;
-  }
+ 
 
   get wystrzelonePociski() {
     return this.#pociski;
