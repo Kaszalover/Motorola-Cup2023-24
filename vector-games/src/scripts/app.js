@@ -5,11 +5,18 @@ import { Ufo } from "./ufo";
 import { Pocisk } from "./pocisk";
 import { Wybuch } from "./wybuch";
 
+import { AdvancedBloomFilter } from '@pixi/filter-advanced-bloom';
+import { Container } from 'pixi.js';
+
+// const container = new Container();
+
+
 
 import { sound } from '@pixi/sound';
-sound.add('crash' , 'assets/crash.mp3');
+sound.add('crash', 'assets/crash.mp3');
 sound.add('podklad', 'assets/podklad.mp3');
 sound.add('levelUp', 'assets/levelUp.mp3');
+
 
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
@@ -26,6 +33,11 @@ let stanGry = "menu";
 let liczaZyc = 3;
 let gameOverTimeout = 100;
 let bonusZycia = 0;
+
+let filter = new AdvancedBloomFilter();
+//filter.blur = 200;
+filter.bloomScale = 1.4;
+app.stage.filters = [filter];
 
 
 document.addEventListener("keyup", (e) => {
@@ -50,7 +62,7 @@ app.stage.addChild(gracz.graphic);
 app.stage.addChild(gracz.graphicOgien);
 let zyciaText;
 zyciaText = new PIXI.Text(
-  "♡♡♡",
+  "♡♡♡  ",
   new PIXI.TextStyle({
     fontFamily: "Dotrice Regular",
     fontSize: 50,
@@ -59,7 +71,7 @@ zyciaText = new PIXI.Text(
 )
 
 zyciaText.y = 50;
-zyciaText.x = maxWidth - zyciaText.getBounds().width - 20;
+zyciaText.x = maxWidth - zyciaText.getBounds().width - 30;
 gracz.zyciaText = zyciaText;
 
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
@@ -131,6 +143,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   sound.play('podklad', { loop: true, volume: 0.2, speed: 0.5 });
 
   app.ticker.add(() => {
+    zyciaText.x = maxWidth - zyciaText.getBounds().width - 30;
     if (stanGry === "menu") {
       mainTitleText.visible = true;
       playGameText.visible = true;
@@ -159,17 +172,17 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       sprawdzKolizjePociski(app.stage);
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
-      if (bonusZycia + 10000 < score) {
-        bonusZycia += 10000;
-        gracz.dodajZycie();
-
+      if (bonusZycia + 10000 < score && gracz.liczbaZyc <= 6) {
+       
+       bonusZycia += 10000;
+       gracz.dodajZycie();
       }
 
       if (gracz.mamyZycia === false) {
         stanGry = "over";
         gameOverTimeout = 100;
         liczbaAsteroid = 5;
-        sound.play('crash' , {speed:0.5 , end: 1 , volume:2})
+        sound.play('crash', { speed: 0.5, end: 1, volume: 2 })
       }
 
       if (asteroidy.size === 0) {
@@ -204,7 +217,7 @@ function levelUp() {
   liczbaAsteroid++;
   asteroidyRestart(asteroidy, app.stage);
   gracz.chwilowoNiesmiertelny(50);
-  sound.play('levelUp' ,{end: 3});
+  sound.play('levelUp', { end: 3 });
 }
 function graczWybuch() {
   if (gracz.jestNiesmiertelny) {
@@ -250,7 +263,7 @@ function sprawdzKolizjePociski(stage) {
       if (testForAABB(pociskBounds, astroBounds)) {
         asteroidyKolizyjne.push(item);
         gracz.usunPocisk(pocisk, stage);
-        score += 1000;
+        score += 10000;
         asteroidaWybuch(item);
         sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
 
@@ -415,4 +428,5 @@ function asteroidyRestart(asteroidsSet, stage) {
     stage.addChild(a1.graphic);
   }
 }
+
 

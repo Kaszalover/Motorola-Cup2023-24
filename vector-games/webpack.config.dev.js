@@ -12,12 +12,14 @@ module.exports = {
   },
   devtool: "inline-source-map",
   plugins: [
+    /*
     new CopyWebpackPlugin([
       {
         from: "src/assets",
         to: "assets",
       },
     ]),
+    */
     new HTMLWebpackPlugin({
       template: "src/index.html",
       filename: "index.html",
