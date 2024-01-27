@@ -1,5 +1,8 @@
 import * as PIXI from "pixi.js";
 import { Pocisk } from "./pocisk";
+import { sound } from '@pixi/sound';
+
+sound.add('sound', 'assets/strzal.mp3');
 
 
 export class Gracz {
@@ -321,6 +324,7 @@ export class Gracz {
       }
       this.#czasNaladowania--;
       if (this.readKeyPress(" ") && this.#czasNaladowania < 0) {
+        sound.play('sound');
         this.#czasNaladowania = 10;
         let pocisk = new Pocisk(
           {

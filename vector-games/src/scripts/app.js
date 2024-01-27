@@ -5,6 +5,12 @@ import { Ufo } from "./ufo";
 import { Pocisk } from "./pocisk";
 import { Wybuch } from "./wybuch";
 
+
+import { sound } from '@pixi/sound';
+sound.add('crash' , 'assets/crash.mp3');
+sound.add('podklad', 'assets/podklad.mp3');
+sound.add('levelUp', 'assets/levelUp.mp3');
+
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
     "https://pixijs.com/assets/webfont-loader/Dotrice-Regular.woff",
@@ -122,6 +128,8 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(scoreText);
   app.stage.addChild(zyciaText);
 
+  sound.play('podklad', { loop: true, volume: 0.2, speed: 0.5 });
+
   app.ticker.add(() => {
     if (stanGry === "menu") {
       mainTitleText.visible = true;
@@ -144,6 +152,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       gracz.move(app.stage);
       ufo.move(app.stage);
 
+
       sprawdzKolizjeGracza();
       sprawdzKolizjeUfo();
       sprawdzKolizjeUfoPocisk(app.stage);
@@ -151,15 +160,16 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
       if (bonusZycia + 10000 < score) {
-        bonusZycia +=10000;
+        bonusZycia += 10000;
         gracz.dodajZycie();
-      
+
       }
 
       if (gracz.mamyZycia === false) {
         stanGry = "over";
         gameOverTimeout = 100;
         liczbaAsteroid = 5;
+        sound.play('crash' , {speed:0.5 , end: 1 , volume:2})
       }
 
       if (asteroidy.size === 0) {
@@ -182,7 +192,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
         gameOverText.visible = false;
         stanGry = "menu";
         score = 0;
-        
+
       }
     }
   });
@@ -194,6 +204,7 @@ function levelUp() {
   liczbaAsteroid++;
   asteroidyRestart(asteroidy, app.stage);
   gracz.chwilowoNiesmiertelny(50);
+  sound.play('levelUp' ,{end: 3});
 }
 function graczWybuch() {
   if (gracz.jestNiesmiertelny) {
@@ -214,6 +225,7 @@ function sprawdzKolizjeGracza() {
       graczWybuch();
       score += 10;
       asteroidyKolizyjne.push(item);
+      sound.play('crash', { volume: 0.9, speed: 2 });
     }
   });
 
@@ -240,6 +252,8 @@ function sprawdzKolizjePociski(stage) {
         gracz.usunPocisk(pocisk, stage);
         score += 1000;
         asteroidaWybuch(item);
+        sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
+
       }
     });
 
@@ -248,6 +262,7 @@ function sprawdzKolizjePociski(stage) {
       gracz.usunPocisk(pocisk, stage);
       score += 100;
       ufoWybuch();
+      sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
 
     }
 
@@ -291,6 +306,7 @@ function sprawdzKolizjeUfo() {
       ufoWybuch();
       asteroidyKolizyjne.push(item);
       asteroidaWybuch(item);
+      sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
     }
   });
 
@@ -302,6 +318,7 @@ function sprawdzKolizjeUfo() {
   if (testForAABB(ufoBounds, graczBounds)) {
     ufoWybuch();
     graczWybuch();
+    sound.play('crash', { volume: 0.9, speed: 2 });
 
   }
 
@@ -331,12 +348,13 @@ function sprawdzKolizjeUfoPocisk(stage) {
         gracz.usunPocisk(pocisk, stage);
         score += 10;
         asteroidaWybuch(item);
+        sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
       }
     });
     if (ufo.jestWidoczne && testForAABB(graczBounds, ufoPociskBounds)) {
       graczWybuch();
       ufo.usunPocisk(pocisk, stage);
-
+      sound.play('crash', { volume: 0.9, speed: 2 });
 
 
     }
