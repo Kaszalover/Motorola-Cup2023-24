@@ -36,6 +36,7 @@ export class Gracz {
 
     let localKeyMap = this.#keyMap;
 
+
     document.addEventListener("keydown", (e) => {
       localKeyMap[e.key] = true;
     });
@@ -77,6 +78,7 @@ export class Gracz {
     this.#liczbaZyc = 3;
     if (this.#mojeZycia) {
       this.#mojeZycia.text = "♡♡♡";
+
     }
     this.visible = true;
     this.chwilowoNiesmiertelny(50);
@@ -174,33 +176,45 @@ export class Gracz {
 
   }
 
+  // if (liczaZyc <= 6) {
+  //   aktualizacjaSerduszek();
+  // }
   aktualizacjaSerduszek() {
+    sound.play('sound', { volume: 0.6, speed: 0.5, end: 0.5 });
     if (this.#liczbaZyc === 6) {
       this.#mojeZycia.text = "MAX LIFE";
+
 
     }
     if (this.#liczbaZyc === 5) {
       this.#mojeZycia.text = "♡♡♡♡♡";
 
-    }
-    if (this.#mojeZycia) {
-      this.#mojeZycia.text = "♡♡♡";
+
     }
     if (this.#liczbaZyc === 4) {
       this.#mojeZycia.text = "♡♡♡♡";
 
+
     }
+    if (this.#mojeZycia === 3) {
+      this.#mojeZycia.text = "♡♡♡";
+
+    }
+
 
     if (this.#liczbaZyc === 2) {
       this.#mojeZycia.text = "♡♡";
+
 
     }
     if (this.#liczbaZyc === 1) {
       this.#mojeZycia.text = "♡";
 
+
     }
     if (this.#liczbaZyc === 0) {
       this.#mojeZycia.text = " ";
+
 
     }
     this.#mojeZycia.x = this.arena.width - this.#mojeZycia.getBounds().width - 10;
@@ -388,6 +402,9 @@ export class Gracz {
     return this.#graphic;
   }
 
+  get liczbaZyc() {
+    return this.#liczbaZyc;
+  }
 
   get graphic() {
     return this.#graphic;

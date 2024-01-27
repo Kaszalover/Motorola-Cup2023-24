@@ -173,9 +173,9 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
       if (bonusZycia + 10000 < score && gracz.liczbaZyc <= 6) {
-       
-       bonusZycia += 10000;
-       gracz.dodajZycie();
+
+        bonusZycia += 10000;
+        gracz.dodajZycie();
       }
 
       if (gracz.mamyZycia === false) {
@@ -263,7 +263,7 @@ function sprawdzKolizjePociski(stage) {
       if (testForAABB(pociskBounds, astroBounds)) {
         asteroidyKolizyjne.push(item);
         gracz.usunPocisk(pocisk, stage);
-        score += 10000;
+        score += 10;
         asteroidaWybuch(item);
         sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
 
