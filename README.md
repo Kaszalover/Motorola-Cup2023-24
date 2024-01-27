@@ -12,6 +12,8 @@ linki do wiadomosci o Tempest :
 
 	2) https://strategywiki.org/wiki/Tempest/Gameplay
 
+ 	3)  https://youtu.be/AiTgA3ZOoSo?feature=shared
+
 
 link do dysku z muzyką i grafiką :
 
