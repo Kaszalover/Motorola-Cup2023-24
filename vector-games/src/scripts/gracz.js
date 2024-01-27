@@ -17,7 +17,7 @@ export class Gracz {
   #liczbaZyc = 3;
   #mojeZycia;
   #licznikNiesmiertelnosci = 0;
-  
+
 
   constructor(arena) {
     this.#position = {
@@ -27,6 +27,7 @@ export class Gracz {
 
     this.arena = arena;
     this.#graphic = new PIXI.Graphics();
+    this.#graphicsOgen = new PIXI.Graphics();
 
     this.restart();
 
@@ -69,7 +70,7 @@ export class Gracz {
     this.#czasNaladowania = 0;
     this.#licznikWybuchu = 0;
     this.buildGraphics(this.#graphic);
-    this.buildGraphicsOgen();
+    this.buildGraphicsOgen(this.#graphicsOgen);
     this.#liczbaZyc = 3;
     if (this.#mojeZycia) {
       this.#mojeZycia.text = "♡♡♡";
@@ -105,8 +106,8 @@ export class Gracz {
 
 
 
-  buildGraphicsOgen() {
-    const graphics = new PIXI.Graphics();
+  buildGraphicsOgen(graphics) {
+    graphics.clear();
     graphics.lineStyle(2, 0xff0000, 1);
     graphics.moveTo(-12, -19);
     graphics.lineTo(0, -50);
@@ -114,6 +115,14 @@ export class Gracz {
     this.#graphicsOgen = graphics;
 
     graphics.rotation = Math.PI;
+  }
+
+  get graphicOgien() {
+    return this.#graphicsOgen;
+  }
+
+  set graphicOgien(newGraphics) {
+    this.#graphicsOgen = newGraphics;
   }
 
   get position() {
@@ -126,14 +135,6 @@ export class Gracz {
 
   get graphic() {
     return this.#graphic;
-  }
-
-  get graphicOgien() {
-    return this.#graphicsOgen;
-  }
-
-  set graphicOgien(newGraphics) {
-    this.#graphicsOgen = newGraphics;
   }
 
   set graphic(newGraphics) {
@@ -159,7 +160,7 @@ export class Gracz {
     this.#graphic = newGraphics;
   }
 
-  
+
 
   wybuch() {
     this.#jestWybych = true;
@@ -167,26 +168,26 @@ export class Gracz {
     console.trace();
     console.log(`zycia: ${this.#liczbaZyc}`);
     this.aktualizacjaSerduszek();
-   
+
   }
 
   aktualizacjaSerduszek() {
     if (this.#liczbaZyc === 6) {
       this.#mojeZycia.text = "MAX LIFE";
-  
+
     }
     if (this.#liczbaZyc === 5) {
       this.#mojeZycia.text = "♡♡♡♡♡";
-  
+
     }
     if (this.#mojeZycia) {
       this.#mojeZycia.text = "♡♡♡";
     }
     if (this.#liczbaZyc === 4) {
       this.#mojeZycia.text = "♡♡♡♡";
-  
+
     }
-   
+
     if (this.#liczbaZyc === 2) {
       this.#mojeZycia.text = "♡♡";
 
@@ -199,11 +200,11 @@ export class Gracz {
       this.#mojeZycia.text = " ";
 
     }
-    this.#mojeZycia.x = this.arena.width- this.#mojeZycia.getBounds().width - 10;
+    this.#mojeZycia.x = this.arena.width - this.#mojeZycia.getBounds().width - 10;
 
   }
 
-  
+
 
   get wybucha() {
     return this.#jestWybych;
@@ -216,12 +217,12 @@ export class Gracz {
     this.#position = newPosition;
   }
 
- 
+
   get position() {
     return this.#position;
   }
 
- 
+
 
   get wystrzelonePociski() {
     return this.#pociski;
@@ -300,6 +301,7 @@ export class Gracz {
       this.chwilowoNiesmiertelny(50);
 
     } else {
+
       if (this.jestNiesmiertelny) {
         this.#licznikNiesmiertelnosci--;
         this.#graphic.visible = (this.#licznikNiesmiertelnosci % 4) < 2;
@@ -382,17 +384,6 @@ export class Gracz {
     return this.#graphic;
   }
 
-  get graphicOgien() {
-    return this.#graphicsOgen;
-  }
-
-  set graphicOgien(newGraphics) {
-    this.#graphicsOgen = newGraphics;
-  }
-
-  set graphic(newGraphics) {
-    this.#graphic = newGraphics;
-  }
 
   get graphic() {
     return this.#graphic;
