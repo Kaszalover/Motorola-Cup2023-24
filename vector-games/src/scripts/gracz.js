@@ -53,6 +53,9 @@ export class Gracz {
   }
 
   dodajZycie() {
+    if (this.#liczbaZyc >= 6) {
+      return;
+    }
     this.#liczbaZyc++;
     this.aktualizacjaSerduszek();
   }
@@ -170,8 +173,7 @@ export class Gracz {
   wybuch() {
     this.#jestWybych = true;
     this.#liczbaZyc--;
-    console.trace();
-    console.log(`zycia: ${this.#liczbaZyc}`);
+    //console.log(`zycia: ${this.#liczbaZyc}`);
     this.aktualizacjaSerduszek();
 
   }
@@ -196,7 +198,7 @@ export class Gracz {
 
 
     }
-    if (this.#mojeZycia === 3) {
+    if (this.#liczbaZyc === 3) {
       this.#mojeZycia.text = "♡♡♡";
 
     }

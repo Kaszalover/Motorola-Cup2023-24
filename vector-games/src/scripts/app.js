@@ -25,12 +25,10 @@ PIXI.Assets.addBundle("fonts", {
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
 const maxHeight = 800;
-const minHeight = -50;
 const maxWidth = 800;
-const minWidth = -50;
+const punktyZaTrafienie = 10;
 
 let stanGry = "menu";
-let liczaZyc = 3;
 let gameOverTimeout = 100;
 let bonusZycia = 0;
 
@@ -172,10 +170,11 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       sprawdzKolizjePociski(app.stage);
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
-      if (bonusZycia + 10000 < score && gracz.liczbaZyc <= 6) {
+      if (bonusZycia + 10000 < score) {
 
         bonusZycia += 10000;
         gracz.dodajZycie();
+
       }
 
       if (gracz.mamyZycia === false) {
@@ -236,7 +235,7 @@ function sprawdzKolizjeGracza() {
     let astroBounds = item.graphic.getBounds(false);
     if (testForAABB(graczBounds, astroBounds)) {
       graczWybuch();
-      score += 10;
+      score += punktyZaTrafienie;
       asteroidyKolizyjne.push(item);
       sound.play('crash', { volume: 0.9, speed: 2 });
     }
