@@ -6,6 +6,8 @@ export class Tor {
   #graphics;
   #position;
   #cameraRotation = 0;
+  #highlightSegment = 1;
+  #far = 0;
 
   constructor(workingArea) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
@@ -15,7 +17,8 @@ export class Tor {
 
   buildTrack(graphics) {
     graphics.clear();
-    graphics.lineStyle(2, 0xfeeb77, 1);
+    graphics.lineStyle(2, 0xffffff, 0.5);
+    //graphics.lineStyle(2, 0xfeeb77, 1);
     graphics.drawCircle(0, 0, 1);
 
     let pattern = [
@@ -34,11 +37,28 @@ export class Tor {
 
     MathCalc.initProjectionMatrix(-90, 0.1, 0.4, cameraView);
 
+    this.#far -= 0.1;
+    if (this.#far < -8) {
+      this.#far = 30;
+    }
     for (let index = 0; index < pattern.length - 1; index++) {
-      const v1 = new Vec3(pattern[index].x, pattern[index].y, 0.5);
-      const v2 = new Vec3(pattern[index + 1].x, pattern[index + 1].y, 0.5);
-      const v3 = new Vec3(pattern[index + 1].x, pattern[index + 1].y, 10);
-      const v4 = new Vec3(pattern[index].x, pattern[index].y, 10);
+      let farFront = 0.5 + this.#far;
+      let farBack = 8 + this.#far;
+      if (farFront < 0) {
+        farFront = 0.1;
+      }
+      if (farBack < 0) {
+        farBack = 0.1;
+      }
+
+      graphics.lineStyle(2, 0xffffff, 0.5);
+      if (index == this.#highlightSegment) {
+        graphics.lineStyle(2, 0xfeeb77, 1);
+      }
+      const v1 = new Vec3(pattern[index].x, pattern[index].y, farFront);
+      const v2 = new Vec3(pattern[index + 1].x, pattern[index + 1].y, farFront);
+      const v3 = new Vec3(pattern[index + 1].x, pattern[index + 1].y, farBack);
+      const v4 = new Vec3(pattern[index].x, pattern[index].y, farBack);
 
       let p1 = MathCalc.multPointMatrix(v1, cameraView);
       let p2 = MathCalc.multPointMatrix(v2, cameraView);
