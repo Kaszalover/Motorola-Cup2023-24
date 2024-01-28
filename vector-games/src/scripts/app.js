@@ -141,6 +141,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   sound.play('podklad', { loop: true, volume: 0.2, speed: 0.5 });
 
   app.ticker.add(() => {
+
     zyciaText.x = maxWidth - zyciaText.getBounds().width - 30;
     if (stanGry === "menu") {
       mainTitleText.visible = true;
@@ -265,7 +266,6 @@ function sprawdzKolizjePociski(stage) {
         score += 10;
         asteroidaWybuch(item);
         sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
-
       }
     });
 
@@ -385,11 +385,24 @@ function sprawdzKolizjeUfoPocisk(stage) {
 
 
 function testForAABB(bounds1, bounds2) {
+  if (bounds1.width > 6) {
+    bounds1.pad(-2, 0);
+  }
+  if (bounds1.height > 6) {
+    bounds1.pad(0, -2);
+  }
+  if (bounds2.width > 6) {
+    bounds1.pad(-2, 0);
+  }
+  if (bounds2.height > 6) {
+    bounds1.pad(0, -2);
+  }
   return (
     bounds1.x < bounds2.x + bounds2.width &&
     bounds1.x + bounds1.width > bounds2.x &&
     bounds1.y < bounds2.y + bounds2.height &&
     bounds1.y + bounds1.height > bounds2.y
+
   );
 }
 
