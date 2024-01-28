@@ -1,6 +1,7 @@
 import * as PIXI from "pixi.js";
 import * as MathCalc from "./mathCalculations.js";
 import { Vec3, Matrix4 } from "@jingwood/graphics-math";
+import { forEach } from "mathjs";
 
 export class Tor {
   #graphics;
@@ -21,12 +22,82 @@ export class Tor {
     //graphics.lineStyle(2, 0xfeeb77, 1);
     graphics.drawCircle(0, 0, 1);
 
-    let pattern = [
-      { x: -20, y: -20 },
-      { x: -20, y: 20 },
-      { x: 20, y: 20 },
-      { x: 20, y: -20 },
-    ];
+
+
+    // let pattern = [
+    //   { x: -20, y: -20 },
+    //   { x: -20, y: 20 },
+    //   { x: 20, y: 20 },
+    //   { x: 20, y: -20 },
+    // ];
+    // let pattern = [
+    //   { x: 770, y: 472 },
+    //   { x: 1089, y: 472 },
+    //   { x: 1374, y: 472 },
+    //   { x: 1667, y: 472 },
+    //   { x: 1946, y: 472 },
+    //   { x: 1946, y: 806 },
+    //   { x: 1943, y: 1131 },
+    //   { x: 1946, y: 1437 },
+    //   { x: 1946, y: 1798 },
+    //   { x: 1652, y: 1798 },
+    //   { x: 1366, y: 1798 },
+    //   { x: 1078, y: 1789 },
+    //   { x: 770, y: 1798 },
+    //   { x: 770, y: 1463 },
+    //   { x: 770, y: 1117 },
+    //   { x: 770, y: 806 },
+    //   { x: 770, y: 472 },
+    // ];
+
+    // let pattern = [
+    //   { x: 1370, y: 295 },
+    //   { x: 1120, y: 360 },
+    //   { x: 900, y: 515 },
+    //   { x: 765, y: 755 },
+    //   { x: 710, y: 1035 },
+    //   { x: 760, y: 1305 },
+    //   { x: 905, y: 1540 },
+    //   { x: 1125, y: 1700 },
+    //   { x: 1370, y: 1760 },
+    //   { x: 1605, y: 1700 },
+    //   { x: 1820, y: 1540 },
+    //   { x: 1970, y: 1305 },
+    //   { x: 2025, y: 1035 },
+    //   { x: 1970, y: 755 },
+    //   { x: 1820, y: 515 },
+    //   { x: 1605, y: 360 },
+    //   { x: 1370, y: 295 },
+    // ]
+
+    //let pattern =
+
+    let minX = pattern[0].x;
+    let maxX = pattern[0].x;
+    let minY = pattern[0].y;
+    let maxY = pattern[0].y;
+
+    pattern.forEach(element => {
+      if (minX > element.x) {
+        minX = element.x;
+      }
+      if (maxX < element.x) {
+        maxX = element.x;
+      }
+      if (minY > element.y) {
+        minY = element.y;
+      }
+      if (maxY < element.y) {
+        maxY = element.y;
+      }
+    });
+
+    pattern.forEach(element => {
+      element.x = element.x - ((maxX + minX) / 2);
+      element.y = element.y - ((maxY + minY) / 2);
+      element.x = element.x / 10;
+      element.y = element.y / 10;
+    });
 
     let cameraView = new Matrix4(Matrix4.Identity);
 
