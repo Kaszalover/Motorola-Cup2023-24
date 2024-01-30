@@ -10,9 +10,14 @@ export class Tor {
   #highlightSegment = 1;
   #far = 0;
   #trackIndex = 0;
+  #tracks;
+
   constructor(workingArea) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
     this.#graphics = new PIXI.Graphics();
+
+    this.#tracks = this.initTracks();
+
     this.buildTrack(this.#graphics);
 
     document.addEventListener("keydown", (e) => {
@@ -28,11 +33,113 @@ export class Tor {
   }
 
   buildTrack(graphics) {
+    let currentTrack = this.#tracks[this.#trackIndex];
     graphics.clear();
     graphics.lineStyle(2, 0xffffff, 0.5);
     //graphics.lineStyle(2, 0xfeeb77, 1);
     graphics.drawCircle(0, 0, 1);
+    this.#cameraRotation += 0.01;
 
+    let cameraView = new Matrix4(Matrix4.Identity);
+    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
+    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
+
+    MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
+
+    this.#far -= 0.1;
+    if (this.#far < -8) {
+      this.#far = 30;
+    }
+    this.#far = 1;
+    for (let index = 0; index < currentTrack.length - 1; index++) {
+      let farFront = 0.5 + this.#far;
+      let farBack = 8 + this.#far;
+      if (farFront < 0) {
+        farFront = 0.1;
+      }
+      if (farBack < 0) {
+        farBack = 0.1;
+      }
+
+      graphics.lineStyle(2, 0xffffff, 0.5);
+      if (index == this.#highlightSegment) {
+        graphics.lineStyle(2, 0xfeeb77, 1);
+      }
+      const v1 = new Vec3(
+        currentTrack[index].x,
+        currentTrack[index].y,
+        farFront
+      );
+      const v2 = new Vec3(
+        currentTrack[index + 1].x,
+        currentTrack[index + 1].y,
+        farFront
+      );
+      const v3 = new Vec3(
+        currentTrack[index + 1].x,
+        currentTrack[index + 1].y,
+        farBack
+      );
+      const v4 = new Vec3(
+        currentTrack[index].x,
+        currentTrack[index].y,
+        farBack
+      );
+
+      let p1 = MathCalc.multPointMatrix(v1, cameraView);
+      let p2 = MathCalc.multPointMatrix(v2, cameraView);
+      let p3 = MathCalc.multPointMatrix(v3, cameraView);
+      let p4 = MathCalc.multPointMatrix(v4, cameraView);
+
+      graphics.moveTo(p1.x, p1.y);
+      graphics.lineTo(p2.x, p2.y);
+      graphics.lineTo(p3.x, p3.y);
+      graphics.lineTo(p4.x, p4.y);
+      graphics.lineTo(p1.x, p1.y);
+    }
+  }
+
+  get position() {
+    return this.#position;
+  }
+
+  set position(newPosition) {
+    this.#position = newPosition;
+  }
+
+  move() {
+    this.buildTrack(this.#graphics);
+    this.#graphics.x = this.#position.x;
+    this.#graphics.y = this.#position.y;
+  }
+
+  get graphics() {
+    return this.#graphics;
+  }
+
+  getPosition(trackIndex) {
+    let cameraView = new Matrix4(Matrix4.Identity);
+    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
+    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
+
+    MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
+    let farFront = 0.5 + this.#far;
+
+    let currentTrack = this.#tracks[this.#trackIndex];
+    const v1 = new Vec3(
+      currentTrack[trackIndex].x,
+      currentTrack[trackIndex].y,
+      farFront
+    );
+
+
+    let p1 = MathCalc.multPointMatrix(v1, cameraView);
+    p1.x += this.#position.x;
+    p1.y += this.#position.y;
+    return p1;
+  }
+
+  initTracks() {
     //1
     let pattern = [
       [
@@ -373,116 +480,41 @@ export class Tor {
       ],
     ];
 
-    let currentTrack = pattern[this.#trackIndex];
-    let minX = currentTrack[0].x;
-    let maxX = currentTrack[0].x;
-    let minY = currentTrack[0].y;
-    let maxY = currentTrack[0].y;
+    pattern.forEach((singleTrack) => {
+      let currentTrack = singleTrack;
+      let minX = currentTrack[0].x;
+      let maxX = currentTrack[0].x;
+      let minY = currentTrack[0].y;
+      let maxY = currentTrack[0].y;
 
-    currentTrack.forEach((element) => {
-      if (minX > element.x) {
-        minX = element.x;
+      currentTrack.forEach((element) => {
+        if (minX > element.x) {
+          minX = element.x;
+        }
+        if (maxX < element.x) {
+          maxX = element.x;
+        }
+        if (minY > element.y) {
+          minY = element.y;
+        }
+        if (maxY < element.y) {
+          maxY = element.y;
+        }
+      });
+
+      if (maxY - minY < 10) {
+        maxY += 10;
+        minY -= 350;
       }
-      if (maxX < element.x) {
-        maxX = element.x;
-      }
-      if (minY > element.y) {
-        minY = element.y;
-      }
-      if (maxY < element.y) {
-        maxY = element.y;
-      }
+
+      currentTrack.forEach((element) => {
+        element.x = element.x - (maxX + minX) / 2;
+        element.y = element.y - (maxY + minY) / 2;
+        element.x = element.x / 10;
+        element.y = element.y / 10;
+      });
     });
 
-    if (maxY - minY < 10) {
-      maxY += 10;
-      minY -= 350;
-    }
-
-    currentTrack.forEach((element) => {
-      element.x = element.x - (maxX + minX) / 2;
-      element.y = element.y - (maxY + minY) / 2;
-      element.x = element.x / 10;
-      element.y = element.y / 10;
-    });
-
-    let cameraView = new Matrix4(Matrix4.Identity);
-
-    this.#cameraRotation += 0.01;
-    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
-    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
-    cameraView.d3 = 100 * Math.sin(this.#cameraRotation);
-
-    MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
-
-    this.#far -= 0.1;
-    if (this.#far < -8) {
-      this.#far = 30;
-    }
-    this.#far = 1;
-    for (let index = 0; index < currentTrack.length - 1; index++) {
-      let farFront = 0.5 + this.#far;
-      let farBack = 8 + this.#far;
-      if (farFront < 0) {
-        farFront = 0.1;
-      }
-      if (farBack < 0) {
-        farBack = 0.1;
-      }
-
-      graphics.lineStyle(2, 0xffffff, 0.5);
-      if (index == this.#highlightSegment) {
-        graphics.lineStyle(2, 0xfeeb77, 1);
-      }
-      const v1 = new Vec3(
-        currentTrack[index].x,
-        currentTrack[index].y,
-        farFront
-      );
-      const v2 = new Vec3(
-        currentTrack[index + 1].x,
-        currentTrack[index + 1].y,
-        farFront
-      );
-      const v3 = new Vec3(
-        currentTrack[index + 1].x,
-        currentTrack[index + 1].y,
-        farBack
-      );
-      const v4 = new Vec3(
-        currentTrack[index].x,
-        currentTrack[index].y,
-        farBack
-      );
-
-      let p1 = MathCalc.multPointMatrix(v1, cameraView);
-      let p2 = MathCalc.multPointMatrix(v2, cameraView);
-      let p3 = MathCalc.multPointMatrix(v3, cameraView);
-      let p4 = MathCalc.multPointMatrix(v4, cameraView);
-
-      graphics.moveTo(p1.x, p1.y);
-      graphics.lineTo(p2.x, p2.y);
-      graphics.lineTo(p3.x, p3.y);
-      graphics.lineTo(p4.x, p4.y);
-      graphics.lineTo(p1.x, p1.y);
-    }
-  }
-
-  get position() {
-    return this.#position;
-  }
-
-  set position(newPosition) {
-    this.#position = newPosition;
-  }
-
-  move() {
-    this.buildTrack(this.#graphics);
-    this.#graphics.x = this.#position.x;
-    this.#graphics.y = this.#position.y;
-  }
-
-  get graphics() {
-    return this.#graphics;
+    return pattern;
   }
 }

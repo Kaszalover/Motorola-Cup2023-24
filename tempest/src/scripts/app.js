@@ -65,6 +65,9 @@ zoomBlur.strength = 0.01;
 zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 // gwiazdy.filters = [zoomBlur];
 
+let gracz = new Gracz(tor);
+app.stage.addChild(gracz.graphic);
+
 app.ticker.add(() => {
   gwiazdy.scale.x += 0.02;
   gwiazdy.scale.y += 0.02;
@@ -77,6 +80,7 @@ app.ticker.add(() => {
   zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 
   tor.move();
+  gracz.move();
 });
 // new MotionBlurFilter([3, 13], 10),
 
