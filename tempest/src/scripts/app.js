@@ -1,4 +1,6 @@
 import * as PIXI from "pixi.js";
+import { MotionBlurFilter } from "@pixi/filter-motion-blur";
+import { ZoomBlurFilter } from "@pixi/filter-zoom-blur";
 import { Asteroida } from "./asteroid";
 import { Gracz } from "./gracz";
 import { Ufo } from "./ufo";
@@ -42,10 +44,43 @@ document.body.appendChild(app.view);
 
 let tor = new Tor({ width: maxWidth, height: maxHeight });
 app.stage.addChild(tor.graphics);
+
+let gwiazdy = new PIXI.Graphics();
+gwiazdy.lineStyle(2, 0xffffff, 0.5);
+for (let index = 0; index < 200; index++) {
+  let x = Math.random() * 400 - 200;
+  let y = Math.random() * 400 - 200;
+  gwiazdy.drawCircle(x, y, 0.5);
+}
+gwiazdy.position.x = maxWidth / 2;
+gwiazdy.position.y = maxWidth / 2;
+//app.stage.addChild(gwiazdy);
+
+let zoomBlur = new ZoomBlurFilter();
+
+zoomBlur.center = [maxWidth / 2, maxHeight / 2];
+//zoomBlur.centerX = maxWidth / 2;
+//zoomBlur.centerY = maxHeight / 2;
+zoomBlur.strength = 0.01;
+zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
+// gwiazdy.filters = [zoomBlur];
+
 app.ticker.add(() => {
+  gwiazdy.scale.x += 0.02;
+  gwiazdy.scale.y += 0.02;
+
+  if (gwiazdy.scale.x > 5) {
+    gwiazdy.scale.x = 0.5;
+    gwiazdy.scale.y = 0.5;
+  }
+
+  zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
+
   tor.move();
 });
+// new MotionBlurFilter([3, 13], 10),
 
+//app.stage.filters = [zoomBlur];
 console.log(math.identity(3));
 
 /*
