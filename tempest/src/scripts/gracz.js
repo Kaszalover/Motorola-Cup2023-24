@@ -130,7 +130,7 @@ export class Gracz {
         this.#currentSlot = this.#tor.nextRightSlot(this.#currentSlot);
       }
     }
-
+    this.#tor.currentSlot = this.#currentSlot;
     this.#lodeTimer--;
     if (this.readKeyPress(" ") && this.#lodeTimer < 0) {
       let pocisk = new Pocisk(this.#currentSlot, this.#tor, 0);

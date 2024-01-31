@@ -7,7 +7,7 @@ export class Tor {
   #graphics;
   #position;
   #cameraRotation = 0;
-  #highlightSegment = 1;
+  #highlightSlot = 1;
   #far = 0;
   #trackIndex = 0;
   #tracks;
@@ -62,7 +62,7 @@ export class Tor {
       }
 
       graphics.lineStyle(2, 0xffffff, 0.5);
-      if (index == this.#highlightSegment) {
+      if (index == this.#highlightSlot) {
         graphics.lineStyle(2, 0xfeeb77, 1);
       }
       const v1 = new Vec3(
@@ -256,6 +256,10 @@ export class Tor {
       slotIndex = this.isTrackLoop ? 0 : this.slotCount - 1;
     }
     return slotIndex;
+  }
+
+  set currentSlot(slotIndex) {
+    this.#highlightSlot = slotIndex;
   }
 
   initTracks() {
