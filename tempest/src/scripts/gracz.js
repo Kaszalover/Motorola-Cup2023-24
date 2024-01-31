@@ -59,14 +59,17 @@ export class Gracz {
   buildGraphics(pixiGraphics) {
     const graphics = pixiGraphics;
     graphics.clear();
+    graphics.lineStyle(0.5, 0xFFFF00, 2);
+    graphics.moveTo(0.5, 5.5);
+    graphics.lineTo(15, 0);
+    graphics.lineTo(4, -9);
+    graphics.lineTo(20, 0);
+    graphics.lineTo(0, 10);
+    graphics.lineTo(-20, 0);
+    graphics.lineTo(-5, -9);
+    graphics.lineTo(-10,0);
+    graphics.lineTo(0.5, 5.5);
 
-    graphics.lineStyle(2, 0xffffff, 1);
-    graphics.moveTo(0 - 19, 0 - 29);
-    graphics.lineTo(19 - 19, 58 - 29);
-    graphics.lineTo(39 - 19, 0 - 29);
-    graphics.moveTo(5 - 19, 12 - 29);
-    graphics.lineTo(35 - 19, 12 - 29);
-    graphics.moveTo(30 - 19, 0 - 19);
     graphics.rotation = Math.PI;
   }
 
@@ -102,7 +105,7 @@ export class Gracz {
   }
 
   move(stage) {
-    this.#distance += 0.05;
+    //this.#distance += 0.05;
     if (this.#distance >= 10) {
       this.#distance = 0;
     }
@@ -115,9 +118,9 @@ export class Gracz {
       this.#keyPressCount++;
       if (this.#keyPressCount % 5 === 0) {
         this.#keyPressCount = 0;
-        this.#currentSlot--;
-        if (this.#currentSlot < 0) {
-          this.#currentSlot = this.#tor.slotCount - 1;
+        this.#currentSlot++;
+        if (this.#currentSlot > this.#tor.slotCount - 1) {
+          this.#currentSlot = 0;
         }
       }
     }
@@ -125,9 +128,9 @@ export class Gracz {
       this.#keyPressCount++;
       if (this.#keyPressCount % 5 === 0) {
         this.#keyPressCount = 0;
-        this.#currentSlot++;
-        if (this.#currentSlot > this.#tor.slotCount - 1) {
-          this.#currentSlot = 0;
+        this.#currentSlot--;
+        if (this.#currentSlot < 0) {
+          this.#currentSlot = this.#tor.slotCount - 1;
         }
       }
     }
@@ -138,9 +141,9 @@ export class Gracz {
 
     this.#graphic.x = position.x;
     this.#graphic.y = position.y;
-    this.#graphic.rotation = rotation;
-    this.#graphic.scale.x = scale;
-    this.#graphic.scale.y = scale;
+    this.#graphic.rotation = rotation + Math.PI;
+    this.#graphic.scale.x = scale*2.2;
+    this.#graphic.scale.y = scale*2.2;
   }
 
   set visible(isVisible) {
