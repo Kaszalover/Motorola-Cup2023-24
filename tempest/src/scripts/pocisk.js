@@ -2,18 +2,17 @@ import * as PIXI from "pixi.js";
 
 export class Pocisk {
     #graphic;
-    #position;
-    #energia
+    #slot;
+    #distance = 0;
+    #tor;
 
-    constructor(position, direction, arena) {
 
-        this.direction = direction;
-        this.arena = arena;
-        this.#position = position;
-        this.#energia = 50;
+    constructor(slot, tor) {
+        this.#slot = slot;
+        this.#tor = tor;
 
         this.buildGraphicsPocisk();
-        
+
     }
 
     buildGraphicsPocisk() {
@@ -24,48 +23,26 @@ export class Pocisk {
         this.#graphic = graphics;
         //this.move();
     }
-    get position() {
-        return this.#position;
-    }
 
-    get czyMamEnergie() {
-        return this.#energia > 0;
-    }
-
-    set position(newPosition) {
-        this.#position = newPosition;
+    get exitedTrack() {
+        return this.#distance > 10;
     }
 
     move() {
-        this.#position.x += this.direction.x;
-        this.#position.y += this.direction.y;
-        this.#energia--;
-        if (this.#energia <= 0) {
-            // this.#graphic.clear();
-            return;
-        }
-        if (this.#position.x < -50) {
-            this.#position.x = this.arena.width;
-
-        }
-        if (this.#position.y < -50) {
-            this.#position.y = this.arena.height;
-        }
-        if (this.#position.x > this.arena.width) {
-            this.#position.x = -50;
-        }
-        if (this.#position.y > this.arena.height) {
-            this.#position.y = -50;
+        if (this.#slot > this.#tor.slotCount - 1) {
+            this.#slot = 0;
         }
 
-        // if (this.direction.x > 20 || this.#position.y > 20) {
-        //     this.#graphic.clear();
-        //     this.#position.x = 1000;
-        //     this.#position.y = 1000;
-        // }
+        this.#distance += 0.05;
 
-        this.#graphic.x = this.#position.x;
-        this.#graphic.y = this.#position.y;
+        let position = this.#tor.getPosition(this.#slot, this.#distance);
+        let scale = this.#tor.getScale(this.#slot, this.#distance);
+
+        this.#graphic.x = position.x;
+        this.#graphic.y = position.y;
+        this.#graphic.scale.x = scale * 2.2;
+        this.#graphic.scale.y = scale * 2.2;
+
     }
 
     get graphic() {

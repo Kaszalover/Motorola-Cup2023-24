@@ -80,7 +80,7 @@ app.ticker.add(() => {
   zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 
   tor.move();
-  gracz.move();
+  gracz.move(app.stage);
 });
 // new MotionBlurFilter([3, 13], 10),
 

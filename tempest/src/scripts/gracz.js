@@ -8,6 +8,7 @@ export class Gracz {
   #keyMap = {};
   #keyPressCount = 0;
   #distance = 0;
+  #pociski = new Set();
 
   #graphicsOgen;
   #position;
@@ -16,7 +17,6 @@ export class Gracz {
   #jestWybych;
   #licznikWybuchu;
   #czasNaladowania;
-  #pociski = new Set();
   #reakcjaNaGaz = 0;
   #liczbaZyc = 3;
   #mojeZycia;
@@ -67,7 +67,7 @@ export class Gracz {
     graphics.lineTo(0, 10);
     graphics.lineTo(-20, 0);
     graphics.lineTo(-5, -9);
-    graphics.lineTo(-10,0);
+    graphics.lineTo(-10, 0);
     graphics.lineTo(0.5, 5.5);
 
     graphics.rotation = Math.PI;
@@ -135,6 +135,16 @@ export class Gracz {
       }
     }
 
+
+    if (this.readKeyPress(" ")) {
+      let pocisk = new Pocisk(
+        this.#currentSlot, this.#tor
+      );
+      stage.addChild(pocisk.graphic);
+      this.#pociski.add(pocisk);
+    }
+
+
     let position = this.#tor.getPosition(this.#currentSlot, this.#distance);
     let rotation = this.#tor.getRotation(this.#currentSlot);
     let scale = this.#tor.getScale(this.#currentSlot, this.#distance);
@@ -142,8 +152,16 @@ export class Gracz {
     this.#graphic.x = position.x;
     this.#graphic.y = position.y;
     this.#graphic.rotation = rotation + Math.PI;
-    this.#graphic.scale.x = scale*2.2;
-    this.#graphic.scale.y = scale*2.2;
+    this.#graphic.scale.x = scale * 2.2;
+    this.#graphic.scale.y = scale * 2.2;
+
+    this.#pociski.forEach((element) => {
+      element.move();
+      if (element.exitedTrack) {
+        stage.removeChild(element.graphic);
+        this.#pociski.delete(element);
+      }
+    });
   }
 
   set visible(isVisible) {
