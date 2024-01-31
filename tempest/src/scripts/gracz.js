@@ -120,20 +120,14 @@ export class Gracz {
       this.#keyPressCount++;
       if (this.#keyPressCount % 5 === 0) {
         this.#keyPressCount = 0;
-        this.#currentSlot++;
-        if (this.#currentSlot > this.#tor.slotCount - 1) {
-          this.#currentSlot = 0;
-        }
+        this.#currentSlot = this.#tor.nextLeftSlot(this.#currentSlot);
       }
     }
     if (this.readKeyPress("ArrowRight")) {
       this.#keyPressCount++;
       if (this.#keyPressCount % 5 === 0) {
         this.#keyPressCount = 0;
-        this.#currentSlot--;
-        if (this.#currentSlot < 0) {
-          this.#currentSlot = this.#tor.slotCount - 1;
-        }
+        this.#currentSlot = this.#tor.nextRightSlot(this.#currentSlot);
       }
     }
 

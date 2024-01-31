@@ -235,6 +235,29 @@ export class Tor {
   get slotCount() {
     return this.#tracks[this.#trackIndex].length - 1;
   }
+
+  get isTrackLoop() {
+    let currentTrack = this.#tracks[this.#trackIndex];
+    return ((currentTrack[0].x === currentTrack[currentTrack.length - 1].x) && (currentTrack[0].y === currentTrack[currentTrack.length - 1].y));
+  }
+
+  nextLeftSlot(slotIndex) {
+
+    slotIndex--;
+    if (slotIndex < 0) {
+      slotIndex = this.isTrackLoop ? this.slotCount - 1 : 0;
+    }
+    return slotIndex;
+  }
+
+  nextRightSlot(slotIndex) {
+    slotIndex++;
+    if (slotIndex > this.slotCount - 1) {
+      slotIndex = this.isTrackLoop ? 0 : this.slotCount - 1;
+    }
+    return slotIndex;
+  }
+
   initTracks() {
     //1
     let pattern = [
@@ -359,7 +382,7 @@ export class Tor {
         { x: 970, y: 1205 },
         { x: 1095, y: 915 },
         { x: 1230, y: 620 },
-        { x: 1367, y: 343 },
+        { x: 1370, y: 345 },
       ],
 
       //7
@@ -433,9 +456,8 @@ export class Tor {
       //10
       [
         { x: 2011, y: 355 },
-        { x: 2011, y: 1090 },
-        { x: 2011, y: 804 },
         { x: 2011, y: 600 },
+        { x: 2011, y: 804 },
         { x: 2011, y: 1090 },
         { x: 1987, y: 1320 },
         { x: 1871, y: 1544 },
@@ -446,7 +468,6 @@ export class Tor {
         { x: 865, y: 1544 },
         { x: 751, y: 1320 },
         { x: 709, y: 1090 },
-        { x: 717, y: 1090 },
         { x: 717, y: 804 },
         { x: 717, y: 600 },
         { x: 717, y: 355 },
@@ -578,6 +599,8 @@ export class Tor {
       ],
     ];
 
+
+
     pattern.forEach((singleTrack) => {
       let currentTrack = singleTrack;
       let minX = currentTrack[0].x;
@@ -604,6 +627,8 @@ export class Tor {
         maxY += 10;
         minY -= 350;
       }
+
+
 
       currentTrack.forEach((element) => {
         element.x = element.x - (maxX + minX) / 2;
