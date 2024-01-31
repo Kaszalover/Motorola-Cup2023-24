@@ -5,11 +5,13 @@ export class Pocisk {
     #slot;
     #distance = 0;
     #tor;
+   
 
 
-    constructor(slot, tor) {
+    constructor(slot, tor, distance) {
         this.#slot = slot;
         this.#tor = tor;
+        this.#distance = distance;
 
         this.buildGraphicsPocisk();
 

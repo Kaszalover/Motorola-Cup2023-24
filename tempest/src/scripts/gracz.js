@@ -9,6 +9,7 @@ export class Gracz {
   #keyPressCount = 0;
   #distance = 0;
   #pociski = new Set();
+  #lodeTimer
 
   #graphicsOgen;
   #position;
@@ -26,6 +27,7 @@ export class Gracz {
     this.#tor = tor;
     this.#graphic = new PIXI.Graphics();
     this.restart();
+    this.#lodeTimer = 0;
 
     let localKeyMap = this.#keyMap;
     document.addEventListener("keydown", (e) => {
@@ -135,13 +137,22 @@ export class Gracz {
       }
     }
 
-
-    if (this.readKeyPress(" ")) {
-      let pocisk = new Pocisk(
-        this.#currentSlot, this.#tor
-      );
+    this.#lodeTimer--;
+    if (this.readKeyPress(" ") && this.#lodeTimer < 0) {
+      let pocisk = new Pocisk(this.#currentSlot, this.#tor, 0);
       stage.addChild(pocisk.graphic);
       this.#pociski.add(pocisk);
+
+      pocisk = new Pocisk(this.#currentSlot, this.#tor, 0.2);
+      stage.addChild(pocisk.graphic);
+      this.#pociski.add(pocisk);
+
+      pocisk = new Pocisk(this.#currentSlot, this.#tor, 0.4);
+      stage.addChild(pocisk.graphic);
+      this.#pociski.add(pocisk);
+      this.#lodeTimer = 10;
+
+
     }
 
 
