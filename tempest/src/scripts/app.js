@@ -6,6 +6,9 @@ import { Gracz } from "./gracz";
 import { Fllipper} from "./flliper";
 import { Tor } from "./tor";
 import { Wybuch } from "./wybuch";
+import { Tankers } from "./tankers";
+import { Spikers } from "./spikers";
+import { Fuseball } from "./fuseball";
 import * as math from "mathjs";
 
 PIXI.Assets.addBundle("fonts", {
@@ -71,6 +74,15 @@ app.stage.addChild(gracz.graphic);
 let flliper = new Fllipper(tor);
 app.stage.addChild(flliper.graphics);
 
+let tankers = new Tankers(tor);
+app.stage.addChild(tankers.graphics);
+
+let spikers = new Spikers(tor);
+app.stage.addChild(spikers.graphics);
+
+let fuseball = new Fuseball(tor);
+app.stage.addChild(fuseball.graphics);
+
 app.ticker.add(() => {
   gwiazdy.scale.x += 0.02;
   gwiazdy.scale.y += 0.02;
@@ -85,6 +97,9 @@ app.ticker.add(() => {
   tor.move();
   gracz.move(app.stage);
   flliper.move();
+  tankers.move();
+  spikers.move();
+  fuseball.move();
 });
 // new MotionBlurFilter([3, 13], 10),
 
