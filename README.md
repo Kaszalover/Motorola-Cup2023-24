@@ -14,6 +14,10 @@ linki do wiadomosci o Tempest :
 
  	3)  https://youtu.be/AiTgA3ZOoSo?feature=shared
 
+  	4) https://youtu.be/AMto2HJJSSA?si=r-r6ywOCELkQBW1G
+
+   
+
 
 link do dysku z muzyką i grafiką :
 
