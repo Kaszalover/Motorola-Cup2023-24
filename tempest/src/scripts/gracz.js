@@ -7,6 +7,7 @@ export class Gracz {
   #currentSlot = 0;
   #keyMap = {};
   #keyPressCount = 0;
+  #distance = 0;
 
   #graphicsOgen;
   #position;
@@ -101,6 +102,11 @@ export class Gracz {
   }
 
   move(stage) {
+    this.#distance += 0.05;
+    if (this.#distance >= 10) {
+      this.#distance = 0;
+    }
+
     if (this.#currentSlot > this.#tor.slotCount - 1) {
       this.#currentSlot = 0;
     }
@@ -126,12 +132,15 @@ export class Gracz {
       }
     }
 
-    let position = this.#tor.getPosition(this.#currentSlot);
+    let position = this.#tor.getPosition(this.#currentSlot, this.#distance);
     let rotation = this.#tor.getRotation(this.#currentSlot);
+    let scale = this.#tor.getScale(this.#currentSlot, this.#distance);
 
     this.#graphic.x = position.x;
     this.#graphic.y = position.y;
     this.#graphic.rotation = rotation;
+    this.#graphic.scale.x = scale;
+    this.#graphic.scale.y = scale;
   }
 
   set visible(isVisible) {

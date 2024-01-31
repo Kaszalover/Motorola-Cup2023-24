@@ -117,13 +117,22 @@ export class Tor {
     return this.#graphics;
   }
 
-  getPosition(trackIndex) {
+  calculateFar(distance) {
+    let farFront = 0.5 + this.#far;
+    let farBack = 8 + this.#far;
+
+    return farFront + (farBack - farFront) * (distance / 10);
+  }
+
+  getPosition(trackIndex, distance) {
     let cameraView = new Matrix4(Matrix4.Identity);
     cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
     cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
 
     MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
     let farFront = 0.5 + this.#far;
+
+    farFront = this.calculateFar(distance);
 
     let currentTrack = this.#tracks[this.#trackIndex];
     const v1 = new Vec3(
@@ -172,6 +181,55 @@ export class Tor {
     let angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
 
     return angle;
+  }
+
+  getScale(trackIndex, distance) {
+    let cameraView = new Matrix4(Matrix4.Identity);
+    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
+    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
+
+    MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
+    let farFront = 0.5 + this.#far;
+
+    let farCurrent = this.calculateFar(distance);
+
+    let currentTrack = this.#tracks[this.#trackIndex];
+    const v1 = new Vec3(
+      currentTrack[trackIndex].x,
+      currentTrack[trackIndex].y,
+      farFront
+    );
+    const v2 = new Vec3(
+      currentTrack[trackIndex + 1].x,
+      currentTrack[trackIndex + 1].y,
+      farFront
+    );
+
+    let p1 = MathCalc.multPointMatrix(v1, cameraView);
+    let p2 = MathCalc.multPointMatrix(v2, cameraView);
+
+    const v11 = new Vec3(
+      currentTrack[trackIndex].x,
+      currentTrack[trackIndex].y,
+      farCurrent
+    );
+    const v22 = new Vec3(
+      currentTrack[trackIndex + 1].x,
+      currentTrack[trackIndex + 1].y,
+      farCurrent
+    );
+
+    let p11 = MathCalc.multPointMatrix(v11, cameraView);
+    let p22 = MathCalc.multPointMatrix(v22, cameraView);
+
+    let length1 = Math.sqrt(
+      (p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y)
+    );
+    let length11 = Math.sqrt(
+      (p11.x - p22.x) * (p11.x - p22.x) + (p11.y - p22.y) * (p11.y - p22.y)
+    );
+
+    return length11 / length1;
   }
 
   get slotCount() {
