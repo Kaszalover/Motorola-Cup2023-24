@@ -4,12 +4,13 @@ import { Pocisk } from "./pocisk";
 export class Gracz {
   #graphic;
   #tor;
+  #currentSlot = 0;
+  #keyMap = {};
 
   #graphicsOgen;
   #position;
   #pokazOgien;
   #speed;
-  #keyMap = {};
   #jestWybych;
   #licznikWybuchu;
   #czasNaladowania;
@@ -91,8 +92,28 @@ export class Gracz {
     return this.#liczbaZyc > 0;
   }
 
+  readKeyPress(key) {
+    if (this.#keyMap[key]) {
+      return true;
+    }
+    return false;
+  }
+
   move(stage) {
-    let position = this.#tor.getPosition(0);
+    if (this.readKeyPress("ArrowLeft")) {
+      this.#currentSlot--;
+      if (this.#currentSlot < 0) {
+        this.#currentSlot = this.#tor.slotCount - 1;
+      }
+    }
+    if (this.readKeyPress("ArrowRight")) {
+      this.#currentSlot++;
+      if (this.#currentSlot > this.#tor.slotCount - 1) {
+        this.#currentSlot = 0;
+      }
+    }
+
+    let position = this.#tor.getPosition(this.#currentSlot);
 
     this.#graphic.x = position.x;
     this.#graphic.y = position.y;

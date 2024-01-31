@@ -132,13 +132,15 @@ export class Tor {
       farFront
     );
 
-
     let p1 = MathCalc.multPointMatrix(v1, cameraView);
     p1.x += this.#position.x;
     p1.y += this.#position.y;
     return p1;
   }
 
+  get slotCount() {
+    return this.#tracks[this.#trackIndex].length;
+  }
   initTracks() {
     //1
     let pattern = [
