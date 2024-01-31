@@ -6,6 +6,7 @@ export class Gracz {
   #tor;
   #currentSlot = 0;
   #keyMap = {};
+  #keyPressCount = 0;
 
   #graphicsOgen;
   #position;
@@ -105,15 +106,23 @@ export class Gracz {
     }
 
     if (this.readKeyPress("ArrowLeft")) {
-      this.#currentSlot--;
-      if (this.#currentSlot < 0) {
-        this.#currentSlot = this.#tor.slotCount - 1;
+      this.#keyPressCount++;
+      if (this.#keyPressCount % 5 === 0) {
+        this.#keyPressCount = 0;
+        this.#currentSlot--;
+        if (this.#currentSlot < 0) {
+          this.#currentSlot = this.#tor.slotCount - 1;
+        }
       }
     }
     if (this.readKeyPress("ArrowRight")) {
-      this.#currentSlot++;
-      if (this.#currentSlot > this.#tor.slotCount - 1) {
-        this.#currentSlot = 0;
+      this.#keyPressCount++;
+      if (this.#keyPressCount % 5 === 0) {
+        this.#keyPressCount = 0;
+        this.#currentSlot++;
+        if (this.#currentSlot > this.#tor.slotCount - 1) {
+          this.#currentSlot = 0;
+        }
       }
     }
 
