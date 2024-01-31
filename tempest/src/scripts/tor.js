@@ -132,14 +132,50 @@ export class Tor {
       farFront
     );
 
+    const v2 = new Vec3(
+      currentTrack[trackIndex + 1].x,
+      currentTrack[trackIndex + 1].y,
+      farFront
+    );
+
     let p1 = MathCalc.multPointMatrix(v1, cameraView);
-    p1.x += this.#position.x;
-    p1.y += this.#position.y;
+    let p2 = MathCalc.multPointMatrix(v2, cameraView);
+
+    p1.x = (p1.x + p2.x) / 2 + this.#position.x;
+    p1.y = (p1.y + p2.y) / 2 + this.#position.y;
     return p1;
   }
 
+  getRotation(trackIndex) {
+    let cameraView = new Matrix4(Matrix4.Identity);
+    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
+    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
+
+    MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
+    let farFront = 0.5 + this.#far;
+
+    let currentTrack = this.#tracks[this.#trackIndex];
+    const v1 = new Vec3(
+      currentTrack[trackIndex].x,
+      currentTrack[trackIndex].y,
+      farFront
+    );
+    const v2 = new Vec3(
+      currentTrack[trackIndex + 1].x,
+      currentTrack[trackIndex + 1].y,
+      farFront
+    );
+
+    let p1 = MathCalc.multPointMatrix(v1, cameraView);
+    let p2 = MathCalc.multPointMatrix(v2, cameraView);
+
+    let angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+
+    return angle;
+  }
+
   get slotCount() {
-    return this.#tracks[this.#trackIndex].length;
+    return this.#tracks[this.#trackIndex].length - 1;
   }
   initTracks() {
     //1

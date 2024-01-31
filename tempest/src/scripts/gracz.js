@@ -100,6 +100,10 @@ export class Gracz {
   }
 
   move(stage) {
+    if (this.#currentSlot > this.#tor.slotCount - 1) {
+      this.#currentSlot = 0;
+    }
+
     if (this.readKeyPress("ArrowLeft")) {
       this.#currentSlot--;
       if (this.#currentSlot < 0) {
@@ -114,9 +118,11 @@ export class Gracz {
     }
 
     let position = this.#tor.getPosition(this.#currentSlot);
+    let rotation = this.#tor.getRotation(this.#currentSlot);
 
     this.#graphic.x = position.x;
     this.#graphic.y = position.y;
+    this.#graphic.rotation = rotation;
   }
 
   set visible(isVisible) {
