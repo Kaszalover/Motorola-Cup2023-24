@@ -3,7 +3,7 @@ import { MotionBlurFilter } from "@pixi/filter-motion-blur";
 import { ZoomBlurFilter } from "@pixi/filter-zoom-blur";
 import { Asteroida } from "./asteroid";
 import { Gracz } from "./gracz";
-import { Ufo } from "./ufo";
+import { Fllipper} from "./flliper";
 import { Tor } from "./tor";
 import { Wybuch } from "./wybuch";
 import * as math from "mathjs";
@@ -68,6 +68,9 @@ zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 let gracz = new Gracz(tor);
 app.stage.addChild(gracz.graphic);
 
+let flliper = new Fllipper(tor);
+app.stage.addChild(flliper.graphics);
+
 app.ticker.add(() => {
   gwiazdy.scale.x += 0.02;
   gwiazdy.scale.y += 0.02;
@@ -81,6 +84,7 @@ app.ticker.add(() => {
 
   tor.move();
   gracz.move(app.stage);
+  flliper.move();
 });
 // new MotionBlurFilter([3, 13], 10),
 
