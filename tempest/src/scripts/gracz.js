@@ -9,7 +9,7 @@ export class Gracz {
   #keyPressCount = 0;
   #distance = 0;
   #pociski = new Set();
-  #lodeTimer
+  #lodeTimer;
 
   #graphicsOgen;
   #position;
@@ -61,7 +61,7 @@ export class Gracz {
   buildGraphics(pixiGraphics) {
     const graphics = pixiGraphics;
     graphics.clear();
-    graphics.lineStyle(0.5, 0xFFFF00, 2);
+    graphics.lineStyle(0.5, 0xffff00, 2);
     graphics.moveTo(0.5, 5.5);
     graphics.lineTo(15, 0);
     graphics.lineTo(4, -9);
@@ -112,9 +112,7 @@ export class Gracz {
       this.#distance = 0;
     }
 
-    if (this.#currentSlot > this.#tor.slotCount - 1) {
-      this.#currentSlot = 0;
-    }
+    this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
 
     if (this.readKeyPress("ArrowLeft")) {
       this.#keyPressCount++;
@@ -145,10 +143,7 @@ export class Gracz {
       stage.addChild(pocisk.graphic);
       this.#pociski.add(pocisk);
       this.#lodeTimer = 10;
-
-
     }
-
 
     let position = this.#tor.getPosition(this.#currentSlot, this.#distance);
     let rotation = this.#tor.getRotation(this.#currentSlot);

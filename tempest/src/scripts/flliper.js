@@ -3,57 +3,56 @@ import { Pocisk } from "./pocisk";
 import { Tor } from "./tor";
 
 export class Fllipper {
-    #graphics;
-    #distance = 10;
-    #tor;
-    #currentSlot;
+  #graphics;
+  #distance = 10;
+  #tor;
+  #currentSlot;
 
-    //#pociski = new Set();
-    constructor(tor) {
-        this.#tor = tor;
-        this.buildGraphics();
-        this.#currentSlot = Math.floor(tor.slotCount * Math.random());
-        console.log(this.#currentSlot);
-        console.log(tor.slotCount);
+  //#pociski = new Set();
+  constructor(tor) {
+    this.#tor = tor;
+    this.buildGraphics();
+    this.#currentSlot = Math.floor(tor.slotCount * Math.random());
+    console.log(this.#currentSlot);
+    console.log(tor.slotCount);
+  }
+
+  buildGraphics() {
+    const graphics = new PIXI.Graphics();
+    graphics.lineStyle(1.2, 0xff0000, 2);
+
+    graphics.moveTo(5, 0);
+    graphics.lineTo(40, 10);
+    graphics.lineTo(22.5, 0);
+    graphics.lineTo(40, -10);
+    graphics.lineTo(-30, 10);
+    graphics.lineTo(-12.5, 0);
+    graphics.lineTo(-30, -10);
+    graphics.lineTo(5, 0);
+    // graphics.setTransform(100, 100, 2, 2, 0, 0, 0, 0);
+
+    this.#graphics = graphics;
+  }
+
+  move() {
+    this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
+    this.#distance -= 0.05;
+    if (this.#distance <= 0) {
+      this.#distance = 10;
     }
 
-    buildGraphics() {
-        const graphics = new PIXI.Graphics();
-        graphics.lineStyle(1.2, 0xFF0000, 2);
+    let position = this.#tor.getPosition(this.#currentSlot, this.#distance);
+    let rotation = this.#tor.getRotation(this.#currentSlot);
+    let scale = this.#tor.getScale(this.#currentSlot, this.#distance);
 
-        graphics.moveTo(5, 0);
-        graphics.lineTo(40, 10);
-        graphics.lineTo(22.5, 0);
-        graphics.lineTo(40, -10);
-        graphics.lineTo(-30, 10);
-        graphics.lineTo(-12.5, 0);
-        graphics.lineTo(-30, -10);
-        graphics.lineTo(5, 0);
-        // graphics.setTransform(100, 100, 2, 2, 0, 0, 0, 0);
+    this.#graphics.x = position.x;
+    this.#graphics.y = position.y;
+    this.#graphics.rotation = rotation + Math.PI;
+    this.#graphics.scale.x = scale * 2.2;
+    this.#graphics.scale.y = scale * 2.2;
+  }
 
-        this.#graphics = graphics;
-    }
-
-    move() {
-        this.#distance -= 0.05;
-        if (this.#distance <= 0) {
-            this.#distance = 10;
-        }
-
-
-        let position = this.#tor.getPosition(this.#currentSlot, this.#distance);
-        let rotation = this.#tor.getRotation(this.#currentSlot);
-        let scale = this.#tor.getScale(this.#currentSlot, this.#distance);
-
-        this.#graphics.x = position.x;
-        this.#graphics.y = position.y;
-        this.#graphics.rotation = rotation + Math.PI;
-        this.#graphics.scale.x = scale * 2.2;
-        this.#graphics.scale.y = scale * 2.2;
-    }
-
-    get graphics() {
-        return this.#graphics;
-    }
-
+  get graphics() {
+    return this.#graphics;
+  }
 }

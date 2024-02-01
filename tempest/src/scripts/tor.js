@@ -238,11 +238,13 @@ export class Tor {
 
   get isTrackLoop() {
     let currentTrack = this.#tracks[this.#trackIndex];
-    return ((currentTrack[0].x === currentTrack[currentTrack.length - 1].x) && (currentTrack[0].y === currentTrack[currentTrack.length - 1].y));
+    return (
+      currentTrack[0].x === currentTrack[currentTrack.length - 1].x &&
+      currentTrack[0].y === currentTrack[currentTrack.length - 1].y
+    );
   }
 
   nextLeftSlot(slotIndex) {
-
     slotIndex--;
     if (slotIndex < 0) {
       slotIndex = this.isTrackLoop ? this.slotCount - 1 : 0;
@@ -256,6 +258,10 @@ export class Tor {
       slotIndex = this.isTrackLoop ? 0 : this.slotCount - 1;
     }
     return slotIndex;
+  }
+
+  validateSlot(slotIndex) {
+    return slotIndex >= this.slotCount ? 0 : slotIndex;
   }
 
   set currentSlot(slotIndex) {
@@ -391,8 +397,6 @@ export class Tor {
 
       //7
       [
-
-
         { x: 800, y: 500 },
         { x: 1200, y: 430 },
         { x: 1370, y: 800 },
@@ -411,9 +415,6 @@ export class Tor {
         { x: 1100, y: 1070 },
         { x: 730, y: 900 },
         { x: 800, y: 500 },
-
-
-
       ],
 
       //8
@@ -603,8 +604,6 @@ export class Tor {
       ],
     ];
 
-
-
     pattern.forEach((singleTrack) => {
       let currentTrack = singleTrack;
       let minX = currentTrack[0].x;
@@ -631,8 +630,6 @@ export class Tor {
         maxY += 10;
         minY -= 350;
       }
-
-
 
       currentTrack.forEach((element) => {
         element.x = element.x - (maxX + minX) / 2;
