@@ -47,13 +47,6 @@ export class Gracz {
     return this.#licznikNiesmiertelnosci > 0;
   }
 
-  readKeyPress(key) {
-    if (this.#keyMap[key]) {
-      return true;
-    }
-    return false;
-  }
-
   restart() {
     this.buildGraphics(this.#graphic);
   }
@@ -100,8 +93,12 @@ export class Gracz {
   }
 
   readKeyPress(key) {
-    if (this.#keyMap[key]) {
-      return true;
+    this.#keyPressCount++;
+    if (this.#keyPressCount % 5 === 0) {
+      this.#keyPressCount = 0;
+      if (this.#keyMap[key]) {
+        return true;
+      }
     }
     return false;
   }
@@ -115,18 +112,10 @@ export class Gracz {
     this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
 
     if (this.readKeyPress("ArrowLeft")) {
-      this.#keyPressCount++;
-      if (this.#keyPressCount % 5 === 0) {
-        this.#keyPressCount = 0;
-        this.#currentSlot = this.#tor.nextLeftSlot(this.#currentSlot);
-      }
+      this.#currentSlot = this.#tor.nextLeftSlot(this.#currentSlot);
     }
     if (this.readKeyPress("ArrowRight")) {
-      this.#keyPressCount++;
-      if (this.#keyPressCount % 5 === 0) {
-        this.#keyPressCount = 0;
-        this.#currentSlot = this.#tor.nextRightSlot(this.#currentSlot);
-      }
+      this.#currentSlot = this.#tor.nextRightSlot(this.#currentSlot);
     }
     this.#tor.currentSlot = this.#currentSlot;
     this.#lodeTimer--;
