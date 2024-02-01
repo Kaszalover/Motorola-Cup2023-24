@@ -83,6 +83,10 @@ app.stage.addChild(spikers.graphics);
 let fuseball = new Fuseball(tor);
 app.stage.addChild(fuseball.graphics);
 
+let wybuch = new Wybuch(tor);
+app.stage.addChild(wybuch.graphics)
+
+
 app.ticker.add(() => {
   gwiazdy.scale.x += 0.02;
   gwiazdy.scale.y += 0.02;
@@ -100,6 +104,7 @@ app.ticker.add(() => {
   tankers.move();
   spikers.move();
   fuseball.move();
+  wybuch.move();
 });
 // new MotionBlurFilter([3, 13], 10),
 

@@ -1,49 +1,97 @@
 import * as PIXI from "pixi.js";
+import { Tor } from "./tor";
 
 export class Wybuch {
-    #graphic;
-    #position;
+    #graphics;
     #energia
+    #tor;
+    #currentSlot;
+    #distance = 10;
+    #wielkoscWybuchu = 0;
 
-    constructor(position) {
 
-        this.#position = position;
-        this.#energia = 17;
+    constructor(tor) {
         const graphics = new PIXI.Graphics();
-        this.#graphic = graphics;
+        this.#graphics = graphics;
+
+        this.#tor = tor;
+        this.buildGraphics();
+        this.#currentSlot = Math.floor(tor.slotCount * Math.random());
+
     }
 
-    get position() {
-        return this.#position;
+    buildGraphics() {
+        this.#graphics.lineStyle(0.5, 0xFFFF00, 2);
+        this.#graphics.moveTo(0, 0);
+        this.#graphics.lineTo(0, -20);
+        this.#graphics.moveTo(0, 0)
+        this.#graphics.lineTo(0, 20);
+        this.#graphics.moveTo(-20, 0);
+        this.#graphics.lineTo(20, 0);
+        this.#graphics.moveTo(15, -15);
+        this.#graphics.lineTo(-15, 15);
+        this.#graphics.moveTo(-15, -15)
+        this.#graphics.lineTo(15, 15);
+        this.#graphics.moveTo(-20, 0);
+        this.#graphics.lineTo(20, 0);
+        this.#graphics.moveTo(-5, -10);
+        this.#graphics.lineTo(5, 10)
+        this.#graphics.moveTo(5, -10);
+        this.#graphics.lineTo(-5, 10);
+        this.#graphics.moveTo(-10, -5);
+        this.#graphics.lineTo(10, 5);
+        this.#graphics.moveTo(10, -5);
+        this.#graphics.lineTo(-10, 5);
+
+
     }
 
 
-
-    set position(newPosition) {
-        this.#position = newPosition;
-    }
 
     move() {
-        this.#graphic.clear();
-        this.#energia++
-        this.#graphic.lineStyle(3, 0xFFFFFF, 1);
-        this.#graphic.drawCircle(-30 + this.#energia, -25 + this.#energia, 1);
-        this.#graphic.drawCircle(25 - this.#energia, -10 + this.#energia, 1);
-        this.#graphic.drawCircle(5 - this.#energia, 20 - this.#energia, 1);
-        if (this.#energia> 70) {
-            this.#graphic.clear();
+        //this.#graphic.clear();
+
+        if (this.#wielkoscWybuchu > 30) {
+            //this.#graphics.clear();
+            this.#graphics.visible = false;
             return;
+        } else {
+            this.#wielkoscWybuchu = this.#wielkoscWybuchu + 0.8;
+
         }
 
-        this.#graphic.x = this.#position.x;
-        this.#graphic.y = this.#position.y;
+
+        this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
+        this.#distance = 6;
+        // if (this.#distance <= 0) {
+        //     this.#distance = 10;
+        // }
+
+        let position = this.#tor.getPosition(this.#currentSlot, this.#distance);
+        let rotation = this.#tor.getRotation(this.#currentSlot);
+        let scale = this.#tor.getScale(this.#currentSlot, this.#distance);
+
+
+        this.#graphics.scale.x = scale * this.#wielkoscWybuchu;
+        this.#graphics.scale.y = scale * this.#wielkoscWybuchu;
+        this.#graphics.x = position.x;
+        this.#graphics.y = position.y;
+        this.#graphics.rotation = rotation + Math.PI;
+
+
     }
 
-    get graphic() {
-        return this.#graphic;
+    get graphics() {
+        return this.#graphics;
     }
 
-    set graphic(newGraphics) {
-        this.#graphic = newGraphics;
+    set graphics(newGraphics) {
+        this.#graphics = newGraphics;
+    }
+
+    get isEnd() {
+        if(this.#wielkoscWybuchu > 30) {
+            return true;
+        }
     }
 }
