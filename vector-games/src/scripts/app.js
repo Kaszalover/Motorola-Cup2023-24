@@ -4,7 +4,6 @@ import { Gracz } from "./gracz";
 import { Ufo } from "./ufo";
 import { Pocisk } from "./pocisk";
 import { Wybuch } from "./wybuch";
-
 import { AdvancedBloomFilter } from '@pixi/filter-advanced-bloom';
 import { Container } from 'pixi.js';
 
