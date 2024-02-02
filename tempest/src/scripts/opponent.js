@@ -1,0 +1,41 @@
+import * as PIXI from "pixi.js";
+
+export class Opponent {
+  #graphics;
+  #distance = 10;
+  #tor;
+  #currentSlot;
+
+  constructor(tor) {
+    this.#tor = tor;
+    this.#graphics = new PIXI.Graphics();
+    this.buildGraphics(this.#graphics);
+    this.#currentSlot = Math.floor(this.#tor.slotCount * Math.random());
+  }
+
+  buildGraphics(graphics) {}
+
+  move() {
+    this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
+  }
+
+  get tor() {
+    return this.#tor;
+  }
+
+  get graphics() {
+    return this.#graphics;
+  }
+
+  get slot() {
+    return this.#currentSlot;
+  }
+
+  get distance() {
+    return this.#distance;
+  }
+
+  set distance(value) {
+    this.#distance = value;
+  }
+}
