@@ -1,24 +1,12 @@
 import * as PIXI from "pixi.js";
-import { Pocisk } from "./pocisk";
-import { Tor } from "./tor";
+import { Opponent } from "./opponent";
 
-export class Spikers {
-  #graphics;
-  #distance = 10;
-  #tor;
-  #currentSlot;
-
-  //#pociski = new Set();
+export class Spikers extends Opponent {
   constructor(tor) {
-    this.#tor = tor;
-    this.buildGraphics();
-    this.#currentSlot = Math.floor(tor.slotCount * Math.random());
-    console.log(this.#currentSlot);
-    console.log(tor.slotCount);
+    super(tor);
   }
 
-  buildGraphics() {
-    const graphics = new PIXI.Graphics();
+  buildGraphics(graphics) {
     graphics.lineStyle(1.5, 0x39ff14, 2);
     graphics.moveTo(-10, 40);
     graphics.lineTo(10, 40);
@@ -44,39 +32,23 @@ export class Spikers {
     graphics.lineTo(-5, 15);
     graphics.lineTo(-7, 17);
     graphics.lineTo(-3, 20);
-
-    // graphics.setTransform(100, 100, 2, 2, 0, 0, 0, 0);
-
-    this.#graphics = graphics;
   }
 
   move() {
-    this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
-
-    this.#distance -= 0.05;
-    if (this.#distance <= 0) {
-      this.#distance = 10;
+    super.move();
+    this.distance -= 0.05;
+    if (this.distance <= 0) {
+      this.distance = 10;
     }
 
-    let position = this.#tor.getPosition(this.#currentSlot, this.#distance);
-    let rotation = this.#tor.getRotation(this.#currentSlot);
-    let scale = this.#tor.getScale(this.#currentSlot, this.#distance);
+    let position = this.tor.getPosition(this.slot, this.distance);
+    let rotation = this.tor.getRotation(this.slot);
+    let scale = this.tor.getScale(this.slot, this.distance);
 
-    this.#graphics.x = position.x;
-    this.#graphics.y = position.y;
-    this.#graphics.rotation = rotation + Math.PI;
-    this.#graphics.scale.x = scale * 2.2;
-    this.#graphics.scale.y = scale * 2.2;
-  }
-
-  get graphics() {
-    return this.#graphics;
-  }
-  get slot() {
-    return this.#currentSlot;
-  }
-
-  get distance() {
-    return this.#distance;
+    this.graphics.x = position.x;
+    this.graphics.y = position.y;
+    this.graphics.rotation = rotation + Math.PI;
+    this.graphics.scale.x = scale * 2.2;
+    this.graphics.scale.y = scale * 2.2;
   }
 }
