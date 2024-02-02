@@ -1,10 +1,12 @@
 import * as PIXI from "pixi.js";
+import { Pocisk } from "./pocisk";
 
 export class Opponent {
   #graphics;
   #distance = 10;
   #tor;
   #currentSlot;
+  #bullets = new Set();
 
   constructor(tor) {
     this.#tor = tor;
@@ -37,5 +39,9 @@ export class Opponent {
 
   set distance(value) {
     this.#distance = value;
+  }
+
+  get bullets() {
+    return this.#bullets;
   }
 }
