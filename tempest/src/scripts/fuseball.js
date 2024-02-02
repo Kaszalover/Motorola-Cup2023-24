@@ -82,4 +82,12 @@ export class Fuseball {
   get graphics() {
     return this.#graphics;
   }
+
+  get slot() {
+    return this.#currentSlot;
+  }
+
+  get distance() {
+    return this.#distance;
+  }
 }

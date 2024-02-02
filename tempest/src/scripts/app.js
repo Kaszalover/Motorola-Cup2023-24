@@ -3,7 +3,7 @@ import { MotionBlurFilter } from "@pixi/filter-motion-blur";
 import { ZoomBlurFilter } from "@pixi/filter-zoom-blur";
 import { Asteroida } from "./asteroid";
 import { Gracz } from "./gracz";
-import { Fllipper} from "./flliper";
+import { Fllipper } from "./flliper";
 import { Tor } from "./tor";
 import { Wybuch } from "./wybuch";
 import { Tankers } from "./tankers";
@@ -67,7 +67,7 @@ zoomBlur.center = [maxWidth / 2, maxHeight / 2];
 zoomBlur.strength = 0.01;
 zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 // gwiazdy.filters = [zoomBlur];
-
+let opponentsSet = new Set();
 let gracz = new Gracz(tor);
 app.stage.addChild(gracz.graphic);
 
@@ -84,8 +84,12 @@ let fuseball = new Fuseball(tor);
 app.stage.addChild(fuseball.graphics);
 
 let wybuch = new Wybuch(tor);
-app.stage.addChild(wybuch.graphics)
+app.stage.addChild(wybuch.graphics);
 
+opponentsSet.add(flliper);
+opponentsSet.add(tankers);
+opponentsSet.add(spikers);
+opponentsSet.add(fuseball);
 
 app.ticker.add(() => {
   gwiazdy.scale.x += 0.02;
@@ -100,11 +104,12 @@ app.ticker.add(() => {
 
   tor.move();
   gracz.move(app.stage);
-  flliper.move();
-  tankers.move();
-  spikers.move();
-  fuseball.move();
-  wybuch.move();
+
+  opponentsSet.forEach((element) => {
+    element.move();
+  });
+
+  checkCollision(gracz, opponentsSet);
 });
 // new MotionBlurFilter([3, 13], 10),
 
@@ -253,6 +258,26 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   
 });
 */
+
+function checkCollision(player, opponents) {
+  console.log("checkCollision");
+  opponents.forEach((opponent) => {
+    player.bullets.forEach((bullet) => {
+      if (bullet.slot !== opponent.slot) {
+        return;
+      }
+      if (
+        opponent.distance - 0.4 < bullet.distance &&
+        opponent.distance + 0.4 > bullet.distance
+      ) {
+        app.stage.removeChild(opponent.graphics);
+        opponents.delete(opponent);
+        player.bullets.delete(bullet);
+        app.stage.removeChild(bullet.graphics);
+      }
+    });
+  });
+}
 
 function levelUp() {
   liczbaAsteroid++;

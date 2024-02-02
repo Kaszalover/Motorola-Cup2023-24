@@ -8,7 +8,7 @@ export class Gracz {
   #keyMap = {};
   #keyPressCount = 0;
   #distance = 0;
-  #pociski = new Set();
+  #bullets = new Set();
   #lodeTimer;
 
   #graphicsOgen;
@@ -121,16 +121,16 @@ export class Gracz {
     this.#lodeTimer--;
     if (this.readKeyPress(" ") && this.#lodeTimer < 0) {
       let pocisk = new Pocisk(this.#currentSlot, this.#tor, 0);
-      stage.addChild(pocisk.graphic);
-      this.#pociski.add(pocisk);
+      stage.addChild(pocisk.graphics); 
+      this.#bullets.add(pocisk);
 
       pocisk = new Pocisk(this.#currentSlot, this.#tor, 0.2);
-      stage.addChild(pocisk.graphic);
-      this.#pociski.add(pocisk);
+      stage.addChild(pocisk.graphics);
+      this.#bullets.add(pocisk);
 
       pocisk = new Pocisk(this.#currentSlot, this.#tor, 0.4);
-      stage.addChild(pocisk.graphic);
-      this.#pociski.add(pocisk);
+      stage.addChild(pocisk.graphics);
+      this.#bullets.add(pocisk);
       this.#lodeTimer = 10;
     }
 
@@ -144,16 +144,28 @@ export class Gracz {
     this.#graphic.scale.x = scale * 2.2;
     this.#graphic.scale.y = scale * 2.2;
 
-    this.#pociski.forEach((element) => {
+    this.#bullets.forEach((element) => {
       element.move();
       if (element.exitedTrack) {
-        stage.removeChild(element.graphic);
-        this.#pociski.delete(element);
+        stage.removeChild(element.graphics);
+        this.#bullets.delete(element);
       }
     });
   }
 
   set visible(isVisible) {
     this.#graphic.visible = isVisible;
+  }
+
+  get bullets() {
+    return this.#bullets;
+  }
+
+  get slot() {
+    return this.#currentSlot;
+  }
+
+  get distance() {
+    return this.#distance;
   }
 }
