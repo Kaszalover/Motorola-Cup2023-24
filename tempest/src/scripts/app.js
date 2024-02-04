@@ -45,7 +45,7 @@ document.addEventListener("keyup", (e) => {
 
 document.body.appendChild(app.view);
 
-let tor = new Tor({ width: maxWidth, height: maxHeight });
+let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
 app.stage.addChild(tor.graphics);
 
 let gwiazdy = new PIXI.Graphics();
@@ -110,6 +110,7 @@ app.ticker.add(() => {
   });
 
   checkCollision(gracz, opponentsSet);
+  checkCollisionBulletsNets(gracz.bullets, tor.nets);
 });
 // new MotionBlurFilter([3, 13], 10),
 
@@ -258,6 +259,23 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   
 });
 */
+
+function checkCollisionBulletsNets(bullets, nets) {
+  nets.forEach((net) => {
+    if (net.isEmpty) {
+      return;
+    }
+    bullets.forEach((bullet) => {
+      if (bullet.slot === net.slot) {
+        if ((net.distance - 0.4 < bullet.distance) && (net.distance + 0.4 > bullet.distance)) {
+          net.decreaseDistance();
+          bullets.delete(bullet);
+          app.stage.removeChild(bullet.graphics);
+        }
+      }
+    });
+  });
+}
 
 function checkCollision(player, opponents) {
   console.log("checkCollision");

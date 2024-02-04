@@ -2,6 +2,7 @@ import * as PIXI from "pixi.js";
 import * as MathCalc from "./mathCalculations.js";
 import { Vec3, Matrix4 } from "@jingwood/graphics-math";
 import { forEach } from "mathjs";
+import { Net } from "./net"
 
 export class Tor {
   #graphics;
@@ -11,15 +12,18 @@ export class Tor {
   #far = 0;
   #trackIndex = 0;
   #tracks;
+  #nets = [];
+  #stage;
 
-  constructor(workingArea) {
+  constructor(workingArea, stage) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
     this.#graphics = new PIXI.Graphics();
-
+    this.#stage = stage;
     this.#tracks = this.initTracks();
 
     this.buildTrack(this.#graphics);
 
+    this.resetNets();
     document.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowUp") {
         return;
@@ -29,7 +33,33 @@ export class Tor {
         this.#trackIndex = 0;
       }
       console.log(`tor nr: ${this.#trackIndex}`);
+      this.resetNets();
+
     });
+  }
+
+  resetNets() {
+    this.#nets.forEach((net) => {
+      this.#stage.removeChild(net.graphics);
+    });
+    this.#nets = [];
+
+    for (let index = 0; index < this.slotCount; index++) {
+      let net = new Net(this, index);
+      this.#nets[index] = net;
+      this.#stage.addChild(net.graphics);
+    }
+  }
+
+  get nets() {
+    return this.#nets;
+  }
+
+  getNet(slot) {
+    if (slot > this.slotCount - 1) {
+      slot = 0;
+    }
+    return this.#nets[slot];
   }
 
   buildTrack(graphics) {
@@ -109,6 +139,7 @@ export class Tor {
 
   move() {
     this.buildTrack(this.#graphics);
+    this.#nets.forEach((net) => {net.move();})
     this.#graphics.x = this.#position.x;
     this.#graphics.y = this.#position.y;
   }

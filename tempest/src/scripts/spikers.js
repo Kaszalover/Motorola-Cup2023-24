@@ -45,10 +45,16 @@ export class Spikers extends Opponent {
     let rotation = this.tor.getRotation(this.slot);
     let scale = this.tor.getScale(this.slot, this.distance);
 
-    this.graphics.x = position.x;
+    this.graphics.x = position.x; 
     this.graphics.y = position.y;
     this.graphics.rotation = rotation + Math.PI;
     this.graphics.scale.x = scale * 2.2;
     this.graphics.scale.y = scale * 2.2;
+
+    const net = this.tor.getNet(this.slot);
+    if (net.distance - 1 == Math.floor(this.distance)) {
+      net.increaseDistance();
+    }
   }
+
 }

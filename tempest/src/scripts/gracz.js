@@ -10,6 +10,7 @@ export class Gracz {
   #distance = 0;
   #bullets = new Set();
   #lodeTimer;
+  #move = 0;
 
   #graphicsOgen;
   #position;
@@ -109,6 +110,11 @@ export class Gracz {
       this.#distance = 0;
     }
 
+    this.#move += 0.1;
+    if (this.#move > Math.PI / 3) {
+      this.#move = - Math.PI / 3;
+    }
+
     this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
 
     if (this.readKeyPress("ArrowLeft")) {
@@ -140,7 +146,7 @@ export class Gracz {
 
     this.#graphic.x = position.x;
     this.#graphic.y = position.y;
-    this.#graphic.rotation = rotation + Math.PI;
+    this.#graphic.rotation = rotation + Math.PI + this.#move;
     this.#graphic.scale.x = scale * 2.2;
     this.#graphic.scale.y = scale * 2.2;
 
