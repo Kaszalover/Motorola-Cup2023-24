@@ -68,6 +68,7 @@ zoomBlur.strength = 0.01;
 zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 // gwiazdy.filters = [zoomBlur];
 let opponentsSet = new Set();
+let exposionSet = new Set();
 let gracz = new Gracz(tor);
 app.stage.addChild(gracz.graphic);
 
@@ -83,8 +84,7 @@ app.stage.addChild(spikers.graphics);
 let fuseball = new Fuseball(tor);
 app.stage.addChild(fuseball.graphics);
 
-let wybuch = new Wybuch(tor);
-app.stage.addChild(wybuch.graphics);
+
 
 opponentsSet.add(flliper);
 opponentsSet.add(tankers);
@@ -104,9 +104,20 @@ app.ticker.add(() => {
 
   tor.move();
   gracz.move(app.stage);
+ // wybuch.move();
+
+
 
   opponentsSet.forEach((element) => {
     element.move();
+  });
+
+  exposionSet.forEach((element) => {
+    element.move();
+    if(element.isEnd) {
+      exposionSet.delete(element);
+      app.stage.removeChild(element.graphics);
+    }
   });
 
   checkCollision(gracz, opponentsSet);
@@ -288,6 +299,9 @@ function checkCollision(player, opponents) {
         opponent.distance - 0.4 < bullet.distance &&
         opponent.distance + 0.4 > bullet.distance
       ) {
+        let wybuch = new Wybuch(tor, opponent.slot, opponent.distance);
+        exposionSet.add(wybuch);
+        app.stage.addChild(wybuch.graphics);
         app.stage.removeChild(opponent.graphics);
         opponents.delete(opponent);
         player.bullets.delete(bullet);

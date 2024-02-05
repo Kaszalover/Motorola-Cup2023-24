@@ -7,16 +7,17 @@ export class Wybuch {
     #tor;
     #currentSlot;
     #distance = 10;
-    #wielkoscWybuchu = 0;
+    #wielkoscWybuchu = 5;
 
 
-    constructor(tor) {
+    constructor(tor ,slot, distance) {
         const graphics = new PIXI.Graphics();
         this.#graphics = graphics;
 
         this.#tor = tor;
         this.buildGraphics();
-        this.#currentSlot = Math.floor(tor.slotCount * Math.random());
+        this.#currentSlot = slot;
+        this.#distance = distance;
 
     }
 
@@ -50,19 +51,19 @@ export class Wybuch {
 
     move() {
         //this.#graphic.clear();
-
-        if (this.#wielkoscWybuchu > 30) {
+        //this.#distance -= 0.1;
+        if (this.isEnd) {
             //this.#graphics.clear();
             this.#graphics.visible = false;
             return;
         } else {
-            this.#wielkoscWybuchu = this.#wielkoscWybuchu + 0.8;
+            this.#wielkoscWybuchu = this.#wielkoscWybuchu - 0.5;
 
         }
 
 
         this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
-        this.#distance = 6;
+        
         // if (this.#distance <= 0) {
         //     this.#distance = 10;
         // }
@@ -90,7 +91,7 @@ export class Wybuch {
     }
 
     get isEnd() {
-        if(this.#wielkoscWybuchu > 30) {
+        if(this.#wielkoscWybuchu < 0) {
             return true;
         }
     }
