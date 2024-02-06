@@ -48,4 +48,8 @@ export class Opponent {
   get bullets() {
     return this.#bullets;
   }
+
+  get isEnd() {
+    return false;
+  }
 }

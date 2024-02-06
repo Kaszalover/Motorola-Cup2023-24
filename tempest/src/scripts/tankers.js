@@ -30,12 +30,17 @@ export class Tankers extends Opponent {
     graphics.lineTo(5, 0);
   }
 
+  get isEnd() {
+    return this.distance <= 0.5;
+  }
+
   move() {
     super.move();
-    this.distance -= 0.05;
-    if (this.distance <= 0) {
-      this.distance = 10;
+    if (this.isEnd) {
+      return;
     }
+    this.distance -= 0.03;
+
 
     let position = this.tor.getPosition(this.slot, this.distance);
     let rotation = this.tor.getRotation(this.slot);

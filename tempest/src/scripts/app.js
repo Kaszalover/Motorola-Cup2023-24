@@ -72,7 +72,7 @@ let exposionSet = new Set();
 let gracz = new Gracz(tor);
 app.stage.addChild(gracz.graphic);
 
-let flliper = new Fllipper(tor);
+let flliper = new Fllipper(tor, 1, 10);
 app.stage.addChild(flliper.graphics);
 
 let tankers = new Tankers(tor);
@@ -110,6 +110,11 @@ app.ticker.add(() => {
 
   opponentsSet.forEach((element) => {
     element.move();
+    if (element.isEnd) {
+      opponentsSet.delete(element);
+      app.stage.removeChild(element.graphics);
+      tankerTransformation(element, opponentsSet);
+    }
   });
 
   exposionSet.forEach((element) => {
@@ -304,11 +309,27 @@ function checkCollision(player, opponents) {
         app.stage.addChild(wybuch.graphics);
         app.stage.removeChild(opponent.graphics);
         opponents.delete(opponent);
+
+        tankerTransformation(opponent, opponents);
+        
+
         player.bullets.delete(bullet);
         app.stage.removeChild(bullet.graphics);
       }
     });
   });
+}
+
+function tankerTransformation(opponent, opponents) {
+  if (opponent instanceof Tankers) {
+    let f1 = new Fllipper(tor, tor.nextLeftSlot(opponent.slot), opponent.distance);
+    opponents.add(f1);
+    app.stage.addChild(f1.graphics);
+
+    f1 = new Fllipper(tor, tor.nextRightSlot(opponent.slot), opponent.distance);
+    opponents.add(f1);
+    app.stage.addChild(f1.graphics);
+  }
 }
 
 function levelUp() {

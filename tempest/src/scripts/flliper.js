@@ -3,8 +3,10 @@ import { Opponent } from "./opponent";
 import { Pocisk } from "./pocisk";
 
 export class Fllipper extends Opponent {
-  constructor(tor) {
+  constructor(tor, slot, distance) {
     super(tor);
+    this.slot = slot;
+    this.distance = distance;
   }
 
   buildGraphics(graphics) {
