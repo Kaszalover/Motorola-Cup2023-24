@@ -78,8 +78,6 @@ export class Wybuch {
         this.#graphics.x = position.x;
         this.#graphics.y = position.y;
         this.#graphics.rotation = rotation + Math.PI;
-
-
     }
 
     get graphics() {

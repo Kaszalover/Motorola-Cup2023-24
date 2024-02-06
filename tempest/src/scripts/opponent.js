@@ -33,6 +33,10 @@ export class Opponent {
     return this.#currentSlot;
   }
 
+  set slot(value) {
+    this.#currentSlot = value;
+  }
+
   get distance() {
     return this.#distance;
   }

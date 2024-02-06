@@ -2,6 +2,8 @@ import * as PIXI from "pixi.js";
 import { Opponent } from "./opponent";
 
 export class Spikers extends Opponent {
+  #direction = -0.05;
+
   constructor(tor) {
     super(tor);
   }
@@ -36,9 +38,14 @@ export class Spikers extends Opponent {
 
   move() {
     super.move();
-    this.distance -= 0.05;
-    if (this.distance <= 0) {
-      this.distance = 10;
+    
+    this.distance += this.#direction;
+    if (this.distance <= 1) {
+      this.#direction = 0.05;
+    }
+    if ((this.#direction > 0) && (this.distance >= 12)) {
+      this.slot = this.tor.nextLeftSlot(this.slot);
+      this.#direction = -0.05;
     }
 
     let position = this.tor.getPosition(this.slot, this.distance);
