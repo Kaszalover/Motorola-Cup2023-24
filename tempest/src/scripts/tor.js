@@ -14,6 +14,7 @@ export class Tor {
   #tracks;
   #nets = [];
   #stage;
+  #opponents = new Set();
 
   constructor(workingArea, stage) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
@@ -40,6 +41,10 @@ export class Tor {
 
   get stage() {
     return this.#stage;
+  }
+
+  get opponents() {
+    return this.#opponents;
   }
 
   resetNets() {

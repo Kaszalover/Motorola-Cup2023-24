@@ -67,7 +67,7 @@ zoomBlur.center = [maxWidth / 2, maxHeight / 2];
 zoomBlur.strength = 0.01;
 zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 // gwiazdy.filters = [zoomBlur];
-let opponentsSet = new Set();
+
 let exposionSet = new Set();
 let gracz = new Gracz(tor);
 app.stage.addChild(gracz.graphic);
@@ -75,7 +75,7 @@ app.stage.addChild(gracz.graphic);
 let flliper = new Fllipper(tor, 1, 10);
 app.stage.addChild(flliper.graphics);
 
-let tankers = new Tankers(tor);
+let tankers = new Tankers(tor, -1);
 app.stage.addChild(tankers.graphics);
 
 let spikers = new Spikers(tor);
@@ -86,10 +86,10 @@ app.stage.addChild(fuseball.graphics);
 
 
 
-opponentsSet.add(flliper);
-opponentsSet.add(tankers);
-opponentsSet.add(spikers);
-opponentsSet.add(fuseball);
+tor.opponents.add(flliper);
+tor.opponents.add(tankers);
+tor.opponents.add(spikers);
+tor.opponents.add(fuseball);
 
 app.ticker.add(() => {
   gwiazdy.scale.x += 0.02;
@@ -108,12 +108,12 @@ app.ticker.add(() => {
 
 
 
-  opponentsSet.forEach((element) => {
+  tor.opponents.forEach((element) => {
     element.move();
     if (element.isEnd) {
-      opponentsSet.delete(element);
+      tor.opponents.delete(element);
       app.stage.removeChild(element.graphics);
-      tankerTransformation(element, opponentsSet);
+      tankerTransformation(element, tor.opponents);
     }
   });
 
@@ -125,7 +125,7 @@ app.ticker.add(() => {
     }
   });
 
-  checkCollision(gracz, opponentsSet);
+  checkCollision(gracz, tor.opponents);
   checkCollisionBulletsNets(gracz.bullets, tor.nets);
 });
 // new MotionBlurFilter([3, 13], 10),

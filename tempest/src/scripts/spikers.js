@@ -1,5 +1,7 @@
 import * as PIXI from "pixi.js";
 import { Opponent } from "./opponent";
+import { Tankers } from "./tankers";
+import { to } from "mathjs";
 
 export class Spikers extends Opponent {
   #direction = -0.05;
@@ -44,8 +46,12 @@ export class Spikers extends Opponent {
       this.#direction = 0.05;
     }
     if ((this.#direction > 0) && (this.distance >= 12)) {
-      this.slot = this.tor.nextLeftSlot(this.slot);
-      this.#direction = -0.05;
+      this.tor.opponents.delete(this);
+      this.tor.stage.removeChild(this.graphics);
+
+      let t = new Tankers(this.tor, this.slot);
+      this.tor.opponents.add(t);
+      this.tor.stage.addChild(t.graphics);
     }
 
     let position = this.tor.getPosition(this.slot, this.distance);

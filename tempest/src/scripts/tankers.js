@@ -3,8 +3,11 @@ import { Opponent } from "./opponent";
 
 export class Tankers extends Opponent {
   //#pociski = new Set();
-  constructor(tor) {
+  constructor(tor, slot) {
     super(tor);
+    if (slot >= 0) {
+      this.slot = slot;
+    }
   }
 
   buildGraphics(graphics) {
