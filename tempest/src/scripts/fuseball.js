@@ -13,41 +13,45 @@ export class Fuseball extends Opponent {
 
   buildGraphics(graphics) {
     graphics.lineStyle(1.2, 0xff0000, 2);
-    graphics.moveTo(20, 20);
-    graphics.lineTo(17, 18);
-    graphics.lineTo(19, 10);
-    graphics.lineTo(16, 7);
-    graphics.lineTo(9, 8);
-    graphics.lineTo(10, 5);
+    graphics.moveTo(0, 0);
+    graphics.lineTo(-3, -2);
+    graphics.lineTo(-1, -10);
+    graphics.lineTo(-4, -13);
+    graphics.lineTo(-11, -12);
+    graphics.lineTo(-10, -15);
+
     graphics.lineStyle(1.2, 0xffff00, 2);
-    graphics.moveTo(20, 20);
-    graphics.lineTo(27, 16);
-    graphics.lineTo(26, 7);
-    graphics.lineTo(30, 6);
-    graphics.lineTo(27, 4);
-    graphics.lineTo(30, 2);
+    graphics.moveTo(0, 0);
+    graphics.lineTo(7, -4);
+    graphics.lineTo(6, -13);
+    graphics.lineTo(10, -14);
+    graphics.lineTo(7, -16);
+    graphics.lineTo(10, -18);
+
     graphics.lineStyle(1.2, 0x39ff14, 2);
-    graphics.moveTo(20, 20);
-    graphics.lineTo(25, 21);
-    graphics.lineTo(26, 26);
-    graphics.lineTo(31, 22);
-    graphics.lineTo(34, 23);
-    graphics.lineTo(36, 31);
+    graphics.moveTo(0, 0);
+    graphics.lineTo(5, 1);
+    graphics.lineTo(6, 6);
+    graphics.lineTo(11, 2);
+    graphics.lineTo(14, 3);
+    graphics.lineTo(16, 11);
+
     graphics.lineStyle(1.2, 0xff00ff, 2);
-    graphics.moveTo(20, 20);
-    graphics.lineTo(21, 26);
-    graphics.lineTo(16, 29);
-    graphics.lineTo(24, 32);
-    graphics.lineTo(20, 34);
-    graphics.lineTo(22, 36);
+    graphics.moveTo(0, 0);
+    graphics.lineTo(1, 6);
+    graphics.lineTo(-4, 9);
+    graphics.lineTo(4, 12);
+    graphics.lineTo(0, 14);
+    graphics.lineTo(2, 16);
+
     graphics.lineStyle(1.2, 0x00ffff, 2);
-    graphics.moveTo(20, 20);
-    graphics.lineTo(12, 24);
-    graphics.lineTo(13, 20);
-    graphics.lineTo(9, 21);
-    graphics.lineTo(7, 23);
-    graphics.lineTo(8, 26);
-    graphics.lineTo(5, 32);
+    graphics.moveTo(0, 0);
+    graphics.lineTo(-8, 4);
+    graphics.lineTo(-7, 0);
+    graphics.lineTo(-11, 1);
+    graphics.lineTo(-13, 3);
+    graphics.lineTo(-12, 6);
+    graphics.lineTo(-15, 12);
   }
 
   move() {
@@ -67,8 +71,8 @@ export class Fuseball extends Opponent {
       this.#goForward--;
       if (this.distance > 0) {
         this.distance -= this.#direction;
-        if (this.distance < 0.5) {
-          this.distance = 0.5;
+        if (this.distance < 0) {
+          this.distance = 0;
         }
         if (this.distance >= 10) {
           this.distance = 10;

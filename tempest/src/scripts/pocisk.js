@@ -6,6 +6,7 @@ export class Pocisk {
   #distance = 0;
   #tor;
   #direction;
+  #rotation = 0;
 
   constructor(slot, tor, distance, isOpponent) {
     this.#direction = isOpponent ? -0.07 : 0.05;
@@ -18,8 +19,24 @@ export class Pocisk {
 
   buildGraphicsPocisk() {
     const graphics = new PIXI.Graphics();
-    graphics.lineStyle(2, 0xfeeb77, 1);
-    graphics.drawCircle(0, 0, 1);
+    if(this.#direction < 0) {
+      graphics.lineStyle(1.5 ,0xfeeb77 , 1);
+    } else {
+      graphics.lineStyle(1.5 , 0xFFFFFF, 1);
+    }
+    
+    graphics.moveTo(0 , -5);
+    graphics.lineTo(0 , -1);
+    graphics.moveTo(0 , 5);
+    graphics.lineTo(0 , 1);
+    graphics.moveTo(-5 , 0);
+    graphics.lineTo(-1 , 0);
+    graphics.moveTo(5 , 0);
+    graphics.lineTo(1 , 0);
+    graphics.drawCircle(-3, -2, 0.5);
+    graphics.drawCircle(-3, 3, 0.5);
+    graphics.drawCircle(3, -3, 0.5);
+    graphics.drawCircle(3, 3, 0.5);
 
     this.#graphic = graphics;
     //this.move();
@@ -30,6 +47,7 @@ export class Pocisk {
   }
 
   move() {
+    this.#rotation += 0.1;
     this.#slot = this.#tor.validateSlot(this.#slot);
 
     this.#distance += this.#direction;
@@ -39,6 +57,8 @@ export class Pocisk {
     this.#graphic.y = position.y;
     this.#graphic.scale.x = scale * 2.2;
     this.#graphic.scale.y = scale * 2.2;
+    this.#graphic.rotation = this.#rotation;
+
   }
   get graphics() {
     return this.#graphic;
