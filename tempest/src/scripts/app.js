@@ -14,6 +14,12 @@ import * as math from "mathjs";
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
     "https://pixijs.com/assets/webfont-loader/Dotrice-Regular.woff",
+  
+  "Lineal" :
+  "https://pixijs.com/assets/webfont-loader/Lineal.otf",
+
+  "Crosterian": 
+  'https://pixijs.com/assets/webfont-loader/Crosterian.woff2',
 });
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
@@ -25,6 +31,9 @@ const minWidth = -50;
 let stanGry = "menu";
 let liczaZyc = 3;
 let gameOverTimeout = 100;
+//let rozmiarTextu = 100;
+
+
 
 document.addEventListener("keyup", (e) => {
   if (stanGry !== "menu") {
@@ -35,11 +44,12 @@ document.addEventListener("keyup", (e) => {
     /*    
     gracz.restart();
     asteroidyRestart(asteroidy, app.stage);
-
+    */
     mainTitleText.visible = false;
     playGameText.visible = false;
+   
     stanGry = "gra";
-*/
+
   }
 });
 
@@ -92,6 +102,7 @@ tor.opponents.add(spikers);
 tor.opponents.add(fuseball);
 
 app.ticker.add(() => {
+
   gwiazdy.scale.x += 0.02;
   gwiazdy.scale.y += 0.02;
 
@@ -105,6 +116,14 @@ app.ticker.add(() => {
   tor.move();
   gracz.move(app.stage);
  // wybuch.move();
+
+
+//  if (stanGry === "menu") {
+//    tor.trackIndex = tor.trackIndex + 1;
+//       if (tor.trackIndex > 15) {
+//         tor.trackIndex = 0;
+//   }
+//  }
 
 
 
@@ -134,10 +153,21 @@ app.ticker.add(() => {
 //app.stage.filters = [zoomBlur];
 console.log(math.identity(3));
 
-/*
-let gracz = new Gracz({ width: maxWidth, height: maxHeight });
-app.stage.addChild(gracz.graphic);
-app.stage.addChild(gracz.graphicOgien);
+
+
+
+
+
+
+
+
+
+
+
+
+// let gracz = new Gracz({ width: maxWidth, height: maxHeight });
+// app.stage.addChild(gracz.graphic);
+// app.stage.addChild(gracz.graphicOgien);
 let zyciaText;
 zyciaText = new PIXI.Text(
   "♡♡♡",
@@ -148,16 +178,9 @@ zyciaText = new PIXI.Text(
   })
 )
 zyciaText.y = 50;
-zyciaText.x = maxWidth - zyciaText.getBounds().width - 10;
+zyciaText.x = minWidth + zyciaText.getBounds().width - 10;
 gracz.zyciaText = zyciaText;
 
-let ufo = new Ufo({ width: maxWidth, height: maxHeight });
-app.stage.addChild(ufo.graphic);
-
-let asteroidy = new Set();
-let wybuchy = new Set();
-let liczbaAsteroid = 5;
-asteroidyRestart(asteroidy, app.stage);
 
 let score = 0;
 let scoreText, mainTitleText, gameOverText, playGameText;
@@ -165,23 +188,26 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText = new PIXI.Text(
     "0000000",
     new PIXI.TextStyle({
-      fontFamily: "Dotrice Regular",
+      fontFamily: "Lineal",
       fontSize: 50,
       fill: "#ffffff",
     })
   );
   scoreText.y = 1;
-  scoreText.x = maxWidth - scoreText.getBounds().width;
+  scoreText.x = minWidth + scoreText.getBounds().width - 100;
 
   mainTitleText = new PIXI.Text(
-    "ASTEROIDS",
+    "TEMPEST",
     new PIXI.TextStyle({
-      fontFamily: "Dotrice Regular",
-      fontSize: 110,
-      fill: "#aaffff",
+      fontFamily: "Lineal",
+      fontSize: 220,
+      lineJoin: 'round',
+      stroke: '#EFFD5F',
+      fill: "#CA3433",
+      strokeThickness: 8,
     })
   );
-  mainTitleText.y = 200;
+  mainTitleText.y = 100;
   mainTitleText.x = (maxWidth - mainTitleText.getBounds().width) / 2;
 
   gameOverText = new PIXI.Text(
@@ -196,11 +222,11 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   gameOverText.x = (maxWidth - gameOverText.getBounds().width) / 2;
 
   playGameText = new PIXI.Text(
-    "PLAY GAME",
+    "P L A Y   G A M E",
     new PIXI.TextStyle({
-      fontFamily: "Dotrice Regular",
-      fontSize: 50,
-      fill: "#aaffaa",
+      fontFamily: "Lineal",
+      fontSize: 80,
+      fill: "#FFFFFF",
     })
   );
   playGameText.y = (maxHeight - playGameText.getBounds().height) / 2 + 50;
@@ -220,52 +246,53 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     if (stanGry === "menu") {
       mainTitleText.visible = true;
       playGameText.visible = true;
-      asteroidy.forEach((item) => {
-        item.move();
-      });
-      ufo.move(app.stage);
+     
       gracz.visible = false;
-      ufo.visible = false;
+      // ufo.visible = false;
+
+     
     }
 
     if (stanGry === "gra") {
-      asteroidy.forEach((item) => {
-        item.move();
-      });
-      wybuchy.forEach((item) => {
-        item.move();
-      });
-      gracz.move(app.stage);
-      ufo.move(app.stage);
+      gracz.visible = true;
+      // asteroidy.forEach((item) => {
+      //   item.move();
+      // });
+      // wybuchy.forEach((item) => {
+      //   item.move();
+      // });
+      // gracz.move(app.stage);
+      // ufo.move(app.stage);
 
-      sprawdzKolizjeGracza();
-      sprawdzKolizjeUfo();
-      sprawdzKolizjeUfoPocisk(app.stage);
-      sprawdzKolizjePociski(app.stage);
+      // sprawdzKolizjeGracza();
+      // sprawdzKolizjeUfo();
+      // sprawdzKolizjeUfoPocisk(app.stage);
+      // sprawdzKolizjePociski(app.stage);
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
       if (gracz.mamyZycia === false) {
         stanGry = "over";
-        gameOverTimeout = 100;
-        liczbaAsteroid = 5;
+        //gameOverTimeout = 100;
+        //liczbaAsteroid = 5;
       }
 
-      if (asteroidy.size === 0) {
+      if (tor.opponents.size === 0) {
         levelUp();
+        console.log(" puste ");
       }
     }
     if (stanGry == "over") {
       gameOverText.visible = true;
-      asteroidy.forEach((item) => {
-        item.move();
-      });
-      wybuchy.forEach((item) => {
-        item.move();
-      });
+      // asteroidy.forEach((item) => {
+      //   item.move();
+      // });
+      // wybuchy.forEach((item) => {
+      //   item.move();
+      // });
 
-      gracz.move(app.stage);
-      ufo.move(app.stage);
-      gameOverTimeout--;
+      // gracz.move(app.stage);
+      // ufo.move(app.stage);
+      // gameOverTimeout--;
       if (gameOverTimeout < 0) {
         gameOverText.visible = false;
         stanGry = "menu";
@@ -275,7 +302,17 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   });
   
 });
-*/
+
+
+
+
+
+
+
+
+
+
+
 
 function checkCollisionBulletsNets(bullets, nets) {
   nets.forEach((net) => {
@@ -313,6 +350,7 @@ function checkCollision(player, opponents) {
       ) {
         let wybuch = new Wybuch(tor, opponent.slot, opponent.distance);
         exposionSet.add(wybuch);
+        score = score + 10;
         app.stage.addChild(wybuch.graphics);
         app.stage.removeChild(opponent.graphics);
         opponents.delete(opponent);
@@ -340,9 +378,18 @@ function tankerTransformation(opponent, opponents) {
 }
 
 function levelUp() {
-  liczbaAsteroid++;
-  asteroidyRestart(asteroidy, app.stage);
-  gracz.chwilowoNiesmiertelny(50);
+
+  
+  tor.trackIndex++;
+  if (tor.trackIndex > 15) {
+    tor.trackIndex = 0;
+  }
+  console.log(`tor nr: ${tor.trackIndex}`);
+  tor.resetNets();
+
+  // liczbaAsteroid++;
+  // asteroidyRestart(asteroidy, app.stage);
+  // gracz.chwilowoNiesmiertelny(50);
 }
 function graczWybuch() {
   if (gracz.jestNiesmiertelny) {
