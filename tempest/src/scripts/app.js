@@ -284,10 +284,14 @@ function checkCollisionBulletsNets(bullets, nets) {
     }
     bullets.forEach((bullet) => {
       if (bullet.slot === net.slot) {
-        if ((net.distance - 0.4 < bullet.distance) && (net.distance + 0.4 > bullet.distance)) {
+        if ((net.distance - 0.2 < bullet.distance) && (net.distance + 0.2 > bullet.distance)) {
           net.decreaseDistance();
           bullets.delete(bullet);
           app.stage.removeChild(bullet.graphics);
+
+          let wybuch = new Wybuch(tor, bullet.slot, bullet.distance);
+          exposionSet.add(wybuch);
+          app.stage.addChild(wybuch.graphics);
         }
       }
     });
@@ -313,8 +317,8 @@ function checkCollision(player, opponents) {
         app.stage.removeChild(opponent.graphics);
         opponents.delete(opponent);
         opponent.clearBullets();
+        opponent.slot = -1;
         tankerTransformation(opponent, opponents);
-        
 
         player.bullets.delete(bullet);
         app.stage.removeChild(bullet.graphics);

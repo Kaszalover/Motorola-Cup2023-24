@@ -146,7 +146,7 @@ export class Gracz {
 
     this.#graphic.x = position.x;
     this.#graphic.y = position.y;
-    this.#graphic.rotation = rotation + Math.PI + this.#move;
+    this.#graphic.rotation = rotation + Math.PI;
     this.#graphic.scale.x = scale * 2.2;
     this.#graphic.scale.y = scale * 2.2;
 
