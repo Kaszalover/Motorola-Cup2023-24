@@ -308,7 +308,7 @@ function checkCollision(player, opponents) {
         app.stage.addChild(wybuch.graphics);
         app.stage.removeChild(opponent.graphics);
         opponents.delete(opponent);
-
+        opponent.clearBullets();
         tankerTransformation(opponent, opponents);
         
 

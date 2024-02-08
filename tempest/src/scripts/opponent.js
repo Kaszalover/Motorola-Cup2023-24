@@ -28,6 +28,14 @@ export class Opponent {
     });
   }
 
+  clearBullets() {
+    this.#bullets.forEach((b) => {
+      this.#tor.stage.removeChild(b.graphics);
+    });
+    this.#bullets.clear();
+
+  }
+
   get tor() {
     return this.#tor;
   }
