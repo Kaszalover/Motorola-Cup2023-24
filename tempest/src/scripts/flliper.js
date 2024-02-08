@@ -6,13 +6,14 @@ export class Fllipper extends Opponent {
   #switchSlot = -1;
   #targetSlot;
   #currentOrientation = 0;
+  #goForward = 20;
 
   constructor(tor, slot, distance) {
     super(tor);
     this.slot = slot;
     this.#targetSlot = slot;
     this.distance = distance;
-    this.distance = 1;
+    //this.distance = 1;
   }
 
   buildGraphics(graphics) {
@@ -26,29 +27,32 @@ export class Fllipper extends Opponent {
     graphics.lineTo(-12.5, 0);
     graphics.lineTo(-30, -10);
     graphics.lineTo(5, 0);
-    // graphics.setTransform(100, 100, 2, 2, 0, 0, 0, 0);
   }
 
   move() {
     super.move();
 
     if (this.#switchSlot >= 0.00) {
-      this.#switchSlot -= 0.01;
+      this.#switchSlot -= 0.04;
     }
 
-
-    if (this.#switchSlot < 0.0) {
-      this.slot = this.#targetSlot; 
-      this.#targetSlot = this.tor.nextLeftSlot(this.slot);
-      this.#switchSlot = 1.0;
-      this.#currentOrientation = (this.#currentOrientation + Math.PI) % (2 * Math.PI);
+    if (this.#switchSlot < 0.0 && this.slot != this.#targetSlot) {
+      this.slot = this.#targetSlot;
+      this.#goForward = 20;
     }
 
-    //console.log(`${this.#switchSlot}`);
-
-    // this.distance -= 0.05;
-    if (this.distance <= 0) {
-      this.distance = 10;
+    if (this.#goForward >= 0) {
+      this.#goForward--;
+      if (this.distance > 0) {
+        this.distance -= 0.05;
+      }
+    } else {
+      if (this.#switchSlot < 0.0) {
+        const direction = Math.random(); 
+        this.#targetSlot = direction > 0.5 ? this.tor.nextLeftSlot(this.slot) : this.tor.nextRightSlot(this.slot);
+        this.#switchSlot = 1.0;
+        this.#currentOrientation = (this.#currentOrientation + Math.PI) % (2 * Math.PI);
+         }
     }
 
     let p1 = this.tor.getPosition(this.slot, this.distance);
@@ -63,5 +67,9 @@ export class Fllipper extends Opponent {
     //this.graphics.rotation = r1 + (r2 - r1 + Math.PI) * (1 - this.#switchSlot) + Math.PI;
     this.graphics.scale.x = scale * 1.5;
     this.graphics.scale.y = scale * 1.5;
+  }
+
+  get isOnSlot() {
+    return (this.#switchSlot < 0.3) || (this.#switchSlot > 0.7);
   }
 }
