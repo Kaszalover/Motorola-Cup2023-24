@@ -1,10 +1,10 @@
-import * as PIXI from "pixi.js";
 import { Opponent } from "./opponent";
 import { Tankers } from "./tankers";
-import { to } from "mathjs";
+import { Pocisk } from "./pocisk";
 
 export class Spikers extends Opponent {
   #direction = -0.05;
+  #lastDistanceShot = 0;
 
   constructor(tor) {
     super(tor);
@@ -67,6 +67,13 @@ export class Spikers extends Opponent {
     const net = this.tor.getNet(this.slot);
     if (net.distance - 1 == Math.floor(this.distance)) {
       net.increaseDistance();
+    }
+
+    if (Math.abs(this.distance - this.#lastDistanceShot) > 2) {
+      this.#lastDistanceShot = this.distance;
+      let pocisk = new Pocisk(this.slot, this.tor, this.distance, true);
+      this.bullets.add(pocisk);
+      this.tor.stage.addChild(pocisk.graphics);
     }
   }
 
