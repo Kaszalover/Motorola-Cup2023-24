@@ -3,10 +3,16 @@ import { Opponent } from "./opponent";
 import { Pocisk } from "./pocisk";
 
 export class Fllipper extends Opponent {
+  #switchSlot = -1;
+  #targetSlot;
+  #currentOrientation = 0;
+
   constructor(tor, slot, distance) {
     super(tor);
     this.slot = slot;
+    this.#targetSlot = slot;
     this.distance = distance;
+    this.distance = 1;
   }
 
   buildGraphics(graphics) {
@@ -26,19 +32,36 @@ export class Fllipper extends Opponent {
   move() {
     super.move();
 
-    this.distance -= 0.05;
+    if (this.#switchSlot >= 0.00) {
+      this.#switchSlot -= 0.01;
+    }
+
+
+    if (this.#switchSlot < 0.0) {
+      this.slot = this.#targetSlot; 
+      this.#targetSlot = this.tor.nextLeftSlot(this.slot);
+      this.#switchSlot = 1.0;
+      this.#currentOrientation = (this.#currentOrientation + Math.PI) % (2 * Math.PI);
+    }
+
+    //console.log(`${this.#switchSlot}`);
+
+    // this.distance -= 0.05;
     if (this.distance <= 0) {
       this.distance = 10;
     }
 
-    let position = this.tor.getPosition(this.slot, this.distance);
-    let rotation = this.tor.getRotation(this.slot);
+    let p1 = this.tor.getPosition(this.slot, this.distance);
+    let p2 = this.tor.getPosition(this.#targetSlot, this.distance);
+    let r1 = this.tor.getRotation(this.slot);
+    let r2 = this.tor.getRotation(this.#targetSlot);
     let scale = this.tor.getScale(this.slot, this.distance);
 
-    this.graphics.x = position.x;
-    this.graphics.y = position.y;
-    this.graphics.rotation = rotation + Math.PI;
-    this.graphics.scale.x = scale * 2.2;
-    this.graphics.scale.y = scale * 2.2;
+    this.graphics.x = p1.x + (p2.x - p1.x) * (1 - this.#switchSlot);
+    this.graphics.y = p1.y + (p2.y - p1.y) * (1 - this.#switchSlot);
+    this.graphics.rotation = r1 + (r2 - r1) * (1 - this.#switchSlot) + this.#currentOrientation + (1 - this.#switchSlot) * Math.PI;
+    //this.graphics.rotation = r1 + (r2 - r1 + Math.PI) * (1 - this.#switchSlot) + Math.PI;
+    this.graphics.scale.x = scale * 1.5;
+    this.graphics.scale.y = scale * 1.5;
   }
 }

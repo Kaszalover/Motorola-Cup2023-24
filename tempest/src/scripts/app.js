@@ -294,7 +294,6 @@ function checkCollisionBulletsNets(bullets, nets) {
 }
 
 function checkCollision(player, opponents) {
-  console.log("checkCollision");
   opponents.forEach((opponent) => {
     player.bullets.forEach((bullet) => {
       if (bullet.slot !== opponent.slot) {
