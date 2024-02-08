@@ -102,4 +102,8 @@ export class Fuseball extends Opponent {
     this.graphics.scale.x = scale * 2.2;
     this.graphics.scale.y = scale * 2.2;
   }
+
+  get isOnSlot() {
+    return (this.#switchSlot > 0.2) && (this.#switchSlot < 0.8);
+  }
 }

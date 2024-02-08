@@ -73,4 +73,8 @@ export class Opponent {
   get isEnd() {
     return false;
   }
+
+  get isOnSlot() {
+    return true;
+  }
 }
