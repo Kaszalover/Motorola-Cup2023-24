@@ -2,9 +2,13 @@ import * as PIXI from "pixi.js";
 import { Opponent } from "./opponent";
 
 export class Fuseball extends Opponent {
-  //#pociski = new Set();
+  #goForward = 20;
+  #switchSlot = -1;
+  #targetSlot;
+  #direction = 0.1;
   constructor(tor) {
     super(tor);
+    this.#targetSlot = this.slot;
   }
 
   buildGraphics(graphics) {
@@ -49,17 +53,51 @@ export class Fuseball extends Opponent {
   move() {
     super.move();
 
-    this.distance -= 0.05;
-    if (this.distance <= 0) {
-      this.distance = 10;
+    if (this.#switchSlot >= 0.00) {
+      this.#switchSlot -= 0.01;
     }
 
-    let position = this.tor.getPosition(this.slot, this.distance);
+    if (this.#switchSlot < 0.0 && this.slot != this.#targetSlot) {
+      this.slot = this.#targetSlot;
+      this.#goForward = 22;
+      this.#direction = Math.random() > 0.2 ? 0.1 : -0.1;
+    }
+
+    if (this.#goForward >= 0) {
+      this.#goForward--;
+      if (this.distance > 0) {
+        this.distance -= this.#direction;
+        if (this.distance < 0.5) {
+          this.distance = 0.5;
+        }
+        if (this.distance >= 10) {
+          this.distance = 10;
+        }
+      }
+    } else {
+      if (this.#switchSlot < 0.0) {
+        const direction = Math.random(); 
+        this.#targetSlot = direction > 0.5 ? this.tor.nextLeftSlot(this.slot) : this.tor.nextRightSlot(this.slot);
+        this.#switchSlot = 1.0;
+        
+         }
+    }
+    if (this.#goForward % 11 === 0) {
+      this.makeShot();
+    }
+
+    let p1 = this.tor.getPosition(this.slot, this.distance);
+    let p2 = this.tor.getPosition(this.#targetSlot, this.distance);
+   
+    
+
+
+
     let rotation = this.tor.getRotation(this.slot);
     let scale = this.tor.getScale(this.slot, this.distance);
 
-    this.graphics.x = position.x;
-    this.graphics.y = position.y;
+    this.graphics.x = p1.x + (p2.x - p1.x) * (1 - this.#switchSlot);
+    this.graphics.y = p1.y + (p2.y - p1.y) * (1 - this.#switchSlot);
     this.graphics.rotation = rotation + Math.PI;
     this.graphics.scale.x = scale * 2.2;
     this.graphics.scale.y = scale * 2.2;
