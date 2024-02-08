@@ -5,8 +5,10 @@ export class Pocisk {
   #slot;
   #distance = 0;
   #tor;
+  #direction;
 
-  constructor(slot, tor, distance) {
+  constructor(slot, tor, distance, isOpponent) {
+    this.#direction = isOpponent ? -0.07 : 0.05;
     this.#slot = slot;
     this.#tor = tor;
     this.#distance = distance;
@@ -24,13 +26,13 @@ export class Pocisk {
   }
 
   get exitedTrack() {
-    return this.#distance > 10;
+    return this.#distance > 10 || this.#distance < 0;
   }
 
   move() {
     this.#slot = this.#tor.validateSlot(this.#slot);
 
-    this.#distance += 0.05;
+    this.#distance += this.#direction;
     let position = this.#tor.getPosition(this.#slot, this.#distance);
     let scale = this.#tor.getScale(this.#slot, this.#distance);
     this.#graphic.x = position.x;

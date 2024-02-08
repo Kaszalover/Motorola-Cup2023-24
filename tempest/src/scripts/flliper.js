@@ -13,7 +13,6 @@ export class Fllipper extends Opponent {
     this.slot = slot;
     this.#targetSlot = slot;
     this.distance = distance;
-    //this.distance = 1;
   }
 
   buildGraphics(graphics) {
@@ -31,14 +30,13 @@ export class Fllipper extends Opponent {
 
   move() {
     super.move();
-
     if (this.#switchSlot >= 0.00) {
       this.#switchSlot -= 0.04;
     }
 
     if (this.#switchSlot < 0.0 && this.slot != this.#targetSlot) {
       this.slot = this.#targetSlot;
-      this.#goForward = 20;
+      this.#goForward = 22;
     }
 
     if (this.#goForward >= 0) {
@@ -53,6 +51,11 @@ export class Fllipper extends Opponent {
         this.#switchSlot = 1.0;
         this.#currentOrientation = (this.#currentOrientation + Math.PI) % (2 * Math.PI);
          }
+    }
+    if (this.#goForward % 11 === 0) {
+      let pocisk = new Pocisk(this.slot, this.tor, this.distance, true);
+      this.bullets.add(pocisk);
+      this.tor.stage.addChild(pocisk.graphics);
     }
 
     let p1 = this.tor.getPosition(this.slot, this.distance);

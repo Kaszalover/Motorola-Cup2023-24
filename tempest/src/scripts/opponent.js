@@ -19,6 +19,13 @@ export class Opponent {
 
   move() {
     this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);
+    this.#bullets.forEach((b) => {
+      b.move();
+      if (b.exitedTrack) {
+        this.#tor.stage.removeChild(b.graphics);
+        this.#bullets.delete(b);
+      }
+    });
   }
 
   get tor() {

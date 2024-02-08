@@ -38,6 +38,10 @@ export class Tor {
     });
   }
 
+  get stage() {
+    return this.#stage;
+  }
+
   resetNets() {
     this.#nets.forEach((net) => {
       this.#stage.removeChild(net.graphics);
