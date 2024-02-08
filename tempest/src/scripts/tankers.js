@@ -2,12 +2,14 @@ import * as PIXI from "pixi.js";
 import { Opponent } from "./opponent";
 
 export class Tankers extends Opponent {
-  //#pociski = new Set();
+  #lastDistanceShot;
+
   constructor(tor, slot) {
     super(tor);
     if (slot >= 0) {
       this.slot = slot;
     }
+    this.#lastDistanceShot = this.distance;
   }
 
   buildGraphics(graphics) {
@@ -44,6 +46,10 @@ export class Tankers extends Opponent {
     }
     this.distance -= 0.03;
 
+    if (Math.abs(this.distance - this.#lastDistanceShot) > 2) {
+      this.#lastDistanceShot = this.distance;
+      this.makeShot();
+    }
 
     let position = this.tor.getPosition(this.slot, this.distance);
     let rotation = this.tor.getRotation(this.slot);

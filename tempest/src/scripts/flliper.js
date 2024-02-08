@@ -53,9 +53,7 @@ export class Fllipper extends Opponent {
          }
     }
     if (this.#goForward % 11 === 0) {
-      let pocisk = new Pocisk(this.slot, this.tor, this.distance, true);
-      this.bullets.add(pocisk);
-      this.tor.stage.addChild(pocisk.graphics);
+      this.makeShot();
     }
 
     let p1 = this.tor.getPosition(this.slot, this.distance);

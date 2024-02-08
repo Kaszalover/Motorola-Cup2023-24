@@ -48,7 +48,7 @@ export class Spikers extends Opponent {
     if ((this.#direction > 0) && (this.distance >= 12)) {
       this.tor.opponents.delete(this);
       this.tor.stage.removeChild(this.graphics);
-
+      this.clearBullets();
       let t = new Tankers(this.tor, this.slot);
       this.tor.opponents.add(t);
       this.tor.stage.addChild(t.graphics);
@@ -71,9 +71,7 @@ export class Spikers extends Opponent {
 
     if (Math.abs(this.distance - this.#lastDistanceShot) > 2) {
       this.#lastDistanceShot = this.distance;
-      let pocisk = new Pocisk(this.slot, this.tor, this.distance, true);
-      this.bullets.add(pocisk);
-      this.tor.stage.addChild(pocisk.graphics);
+      this.makeShot();
     }
   }
 

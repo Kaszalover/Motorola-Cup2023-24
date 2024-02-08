@@ -113,6 +113,7 @@ app.ticker.add(() => {
     if (element.isEnd) {
       tor.opponents.delete(element);
       app.stage.removeChild(element.graphics);
+      element.clearBullets();
       tankerTransformation(element, tor.opponents);
     }
   });
