@@ -39,6 +39,14 @@ export class Tor {
     });
   }
 
+  set trackIndex(newTrackIndex) {
+    this.#trackIndex = newTrackIndex;
+  }
+
+  get trackIndex() {
+    return this.#trackIndex;
+  }
+
   get stage() {
     return this.#stage;
   }
@@ -281,6 +289,9 @@ export class Tor {
     return this.#tracks[this.#trackIndex].length - 1;
   }
 
+  
+
+ 
   get isTrackLoop() {
     let currentTrack = this.#tracks[this.#trackIndex];
     return (
@@ -312,6 +323,11 @@ export class Tor {
   set currentSlot(slotIndex) {
     this.#highlightSlot = slotIndex;
   }
+
+
+
+  
+  
 
   initTracks() {
     //1

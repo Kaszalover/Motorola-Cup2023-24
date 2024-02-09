@@ -28,15 +28,15 @@ const minHeight = -50;
 const maxWidth = 800;
 const minWidth = -50;
 
-let stanGry = "menu";
-let liczaZyc = 3;
+let gameState = "menu";
+let liveCount = 3;
 let gameOverTimeout = 100;
 //let rozmiarTextu = 100;
 
 
 
 document.addEventListener("keyup", (e) => {
-  if (stanGry !== "menu") {
+  if (gameState !== "menu") {
     return;
   }
   if (e.key === " ") {
@@ -48,7 +48,7 @@ document.addEventListener("keyup", (e) => {
     mainTitleText.visible = false;
     playGameText.visible = false;
    
-    stanGry = "gra";
+    gameState = "gra";
 
   }
 });
@@ -101,53 +101,8 @@ tor.opponents.add(tankers);
 tor.opponents.add(spikers);
 tor.opponents.add(fuseball);
 
-app.ticker.add(() => {
-
-  gwiazdy.scale.x += 0.02;
-  gwiazdy.scale.y += 0.02;
-
-  if (gwiazdy.scale.x > 5) {
-    gwiazdy.scale.x = 0.5;
-    gwiazdy.scale.y = 0.5;
-  }
-
-  zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
-
-  tor.move();
-  gracz.move(app.stage);
- // wybuch.move();
 
 
-//  if (stanGry === "menu") {
-//    tor.trackIndex = tor.trackIndex + 1;
-//       if (tor.trackIndex > 15) {
-//         tor.trackIndex = 0;
-//   }
-//  }
-
-
-
-  tor.opponents.forEach((element) => {
-    element.move();
-    if (element.isEnd) {
-      tor.opponents.delete(element);
-      app.stage.removeChild(element.graphics);
-      element.clearBullets();
-      tankerTransformation(element, tor.opponents);
-    }
-  });
-
-  exposionSet.forEach((element) => {
-    element.move();
-    if(element.isEnd) {
-      exposionSet.delete(element);
-      app.stage.removeChild(element.graphics);
-    }
-  });
-
-  checkCollision(gracz, tor.opponents);
-  checkCollisionBulletsNets(gracz.bullets, tor.nets);
-});
 // new MotionBlurFilter([3, 13], 10),
 
 //app.stage.filters = [zoomBlur];
@@ -157,17 +112,6 @@ console.log(math.identity(3));
 
 
 
-
-
-
-
-
-
-
-
-// let gracz = new Gracz({ width: maxWidth, height: maxHeight });
-// app.stage.addChild(gracz.graphic);
-// app.stage.addChild(gracz.graphicOgien);
 let zyciaText;
 zyciaText = new PIXI.Text(
   "♡♡♡",
@@ -243,45 +187,63 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(zyciaText);
 
   app.ticker.add(() => {
-    if (stanGry === "menu") {
+    if (gameState === "menu") {
       mainTitleText.visible = true;
       playGameText.visible = true;
      
       gracz.visible = false;
-      // ufo.visible = false;
-
-     
     }
 
-    if (stanGry === "gra") {
+    if (gameState === "gra") {
       gracz.visible = true;
-      // asteroidy.forEach((item) => {
-      //   item.move();
-      // });
-      // wybuchy.forEach((item) => {
-      //   item.move();
-      // });
-      // gracz.move(app.stage);
-      // ufo.move(app.stage);
-
-      // sprawdzKolizjeGracza();
-      // sprawdzKolizjeUfo();
-      // sprawdzKolizjeUfoPocisk(app.stage);
-      // sprawdzKolizjePociski(app.stage);
+      
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
+      gwiazdy.scale.x += 0.02;
+      gwiazdy.scale.y += 0.02;
+    
+      if (gwiazdy.scale.x > 5) {
+        gwiazdy.scale.x = 0.5;
+        gwiazdy.scale.y = 0.5;
+      }
+    
+      zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
+    
+      tor.move();
+      gracz.move(app.stage);
+      tor.opponents.forEach((element) => {
+        element.move();
+        if (element.isEnd) {
+          tor.opponents.delete(element);
+          app.stage.removeChild(element.graphics);
+          element.clearBullets();
+          tankerTransformation(element, tor.opponents);
+        }
+      });
+    
+      exposionSet.forEach((element) => {
+        element.move();
+        if(element.isEnd) {
+          exposionSet.delete(element);
+          app.stage.removeChild(element.graphics);
+        }
+      });
+    
+      checkCollision(gracz, tor.opponents);
+      checkCollisionBulletsNets(gracz.bullets, tor.nets);
+
       if (gracz.mamyZycia === false) {
-        stanGry = "over";
+        gameState = "over";
         //gameOverTimeout = 100;
         //liczbaAsteroid = 5;
       }
 
       if (tor.opponents.size === 0) {
         levelUp();
-        console.log(" puste ");
       }
     }
-    if (stanGry == "over") {
+
+    if (gameState == "over") {
       gameOverText.visible = true;
       // asteroidy.forEach((item) => {
       //   item.move();
@@ -295,10 +257,11 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       // gameOverTimeout--;
       if (gameOverTimeout < 0) {
         gameOverText.visible = false;
-        stanGry = "menu";
+        gameState = "menu";
         score = 0;
       }
     }
+
   });
   
 });
@@ -381,13 +344,29 @@ function tankerTransformation(opponent, opponents) {
 
 function levelUp() {
 
-  
   tor.trackIndex++;
   if (tor.trackIndex > 15) {
     tor.trackIndex = 0;
   }
   console.log(`tor nr: ${tor.trackIndex}`);
   tor.resetNets();
+
+  let flliper1 = new Fllipper(tor, 1, 10);
+  app.stage.addChild(flliper1.graphics);
+  
+  let tankers1 = new Tankers(tor, -1);
+  app.stage.addChild(tankers1.graphics);
+  
+  let spikers1 = new Spikers(tor);
+  app.stage.addChild(spikers1.graphics);
+  
+  let fuseball1 = new Fuseball(tor);
+  app.stage.addChild(fuseball1.graphics);
+
+  tor.opponents.add(flliper1);
+  tor.opponents.add(tankers1);
+  tor.opponents.add(spikers1);
+  tor.opponents.add(fuseball1);
 
   // liczbaAsteroid++;
   // asteroidyRestart(asteroidy, app.stage);
