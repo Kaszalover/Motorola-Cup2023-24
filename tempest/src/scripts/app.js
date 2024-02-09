@@ -351,6 +351,8 @@ function levelUp() {
   console.log(`tor nr: ${tor.trackIndex}`);
   tor.resetNets();
 
+  gracz.clearBullets();
+
   let flliper1 = new Fllipper(tor, 1, 10);
   app.stage.addChild(flliper1.graphics);
   

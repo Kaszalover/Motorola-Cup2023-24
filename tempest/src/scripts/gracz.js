@@ -167,6 +167,13 @@ export class Gracz {
     return this.#bullets;
   }
 
+  clearBullets() {
+    this.#bullets.forEach((b) => {
+      this.#tor.stage.removeChild(b.graphics);
+    });
+    this.#bullets.clear();
+  }
+
   get slot() {
     return this.#currentSlot;
   }
