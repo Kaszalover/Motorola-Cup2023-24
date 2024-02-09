@@ -6,6 +6,7 @@ export class Fuseball extends Opponent {
   #switchSlot = -1;
   #targetSlot;
   #direction = 0.1;
+  #rotation = 0;
   constructor(tor) {
     super(tor);
     this.#targetSlot = this.slot;
@@ -86,9 +87,7 @@ export class Fuseball extends Opponent {
         
          }
     }
-    if (this.#goForward % 11 === 0) {
-      this.makeShot();
-    }
+    
 
     let p1 = this.tor.getPosition(this.slot, this.distance, true);
     let p2 = this.tor.getPosition(this.#targetSlot, this.distance, true);
@@ -96,9 +95,11 @@ export class Fuseball extends Opponent {
     let rotation = this.tor.getRotation(this.slot);
     let scale = this.tor.getScale(this.slot, this.distance);
 
+    this.#rotation += Math.PI / 3;
+    this.#rotation = this.#rotation % (Math.PI *2);
     this.graphics.x = p1.x + (p2.x - p1.x) * (1 - this.#switchSlot);
     this.graphics.y = p1.y + (p2.y - p1.y) * (1 - this.#switchSlot);
-    this.graphics.rotation = rotation + Math.PI;
+    this.graphics.rotation = rotation + this.#rotation;
     this.graphics.scale.x = scale * 2.2;
     this.graphics.scale.y = scale * 2.2;
   }
