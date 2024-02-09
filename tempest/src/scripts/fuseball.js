@@ -108,6 +108,6 @@ export class Fuseball extends Opponent {
   }
 
   get isOnSlot() {
-    return (this.#switchSlot > 0.2) && (this.#switchSlot < 0.8);
+    return (this.#switchSlot > 0.2) && (this.#switchSlot< 0.8);
   }
 }

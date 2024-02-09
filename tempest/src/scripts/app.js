@@ -355,8 +355,8 @@ function checkCollision(player, opponents) {
         app.stage.removeChild(opponent.graphics);
         opponents.delete(opponent);
         opponent.clearBullets();
-        opponent.slot = -1;
         tankerTransformation(opponent, opponents);
+        opponent.slot = -1;
 
         player.bullets.delete(bullet);
         app.stage.removeChild(bullet.graphics);
@@ -370,10 +370,12 @@ function tankerTransformation(opponent, opponents) {
     let f1 = new Fllipper(tor, tor.nextLeftSlot(opponent.slot), opponent.distance);
     opponents.add(f1);
     app.stage.addChild(f1.graphics);
+    console.log(`${opponent.slot} L: ${f1.slot}`);
 
     f1 = new Fllipper(tor, tor.nextRightSlot(opponent.slot), opponent.distance);
     opponents.add(f1);
     app.stage.addChild(f1.graphics);
+    console.log(`${opponent.slot} L: ${f1.slot}`);
   }
 }
 
