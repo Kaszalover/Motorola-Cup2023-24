@@ -164,7 +164,7 @@ export class Tor {
     return farFront + (farBack - farFront) * (distance / 10);
   }
 
-  getPosition(trackIndex, distance) {
+  getPosition(trackIndex, distance, edge) {
     let cameraView = new Matrix4(Matrix4.Identity);
     cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
     cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
@@ -190,6 +190,11 @@ export class Tor {
     let p1 = MathCalc.multPointMatrix(v1, cameraView);
     let p2 = MathCalc.multPointMatrix(v2, cameraView);
 
+    if (edge) {
+      p1.x = p1.x + this.#position.x;
+      p1.y = p1.y + this.#position.y;
+      return p1;
+    }
     p1.x = (p1.x + p2.x) / 2 + this.#position.x;
     p1.y = (p1.y + p2.y) / 2 + this.#position.y;
     return p1;

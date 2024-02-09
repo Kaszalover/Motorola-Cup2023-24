@@ -90,13 +90,9 @@ export class Fuseball extends Opponent {
       this.makeShot();
     }
 
-    let p1 = this.tor.getPosition(this.slot, this.distance);
-    let p2 = this.tor.getPosition(this.#targetSlot, this.distance);
+    let p1 = this.tor.getPosition(this.slot, this.distance, true);
+    let p2 = this.tor.getPosition(this.#targetSlot, this.distance, true);
    
-    
-
-
-
     let rotation = this.tor.getRotation(this.slot);
     let scale = this.tor.getScale(this.slot, this.distance);
 
