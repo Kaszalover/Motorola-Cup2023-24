@@ -18,7 +18,7 @@ export class Wybuch {
         this.buildGraphics();
         this.#currentSlot = slot;
         this.#distance = distance;
-
+        this.move();
     }
 
     buildGraphics() {
@@ -60,6 +60,10 @@ export class Wybuch {
             this.#wielkoscWybuchu = this.#wielkoscWybuchu - 0.5;
 
         }
+
+        // if (this.#graphics.x <= 100 || this.#graphics.y <= 100) {
+        //     this.#graphics.visible = false;
+        // }
 
 
         this.#currentSlot = this.#tor.validateSlot(this.#currentSlot);

@@ -52,7 +52,7 @@ export class Fllipper extends Opponent {
         this.#currentOrientation = (this.#currentOrientation + Math.PI) % (2 * Math.PI);
          }
     }
-    if (this.#goForward % 11 === 0) {
+    if (this.#goForward % 11 === 0 && this.distance > 0) {
       this.makeShot();
     }
 
@@ -65,7 +65,7 @@ export class Fllipper extends Opponent {
     this.graphics.x = p1.x + (p2.x - p1.x) * (1 - this.#switchSlot);
     this.graphics.y = p1.y + (p2.y - p1.y) * (1 - this.#switchSlot);
     this.graphics.rotation = r1 + (r2 - r1) * (1 - this.#switchSlot) + this.#currentOrientation + (1 - this.#switchSlot) * Math.PI;
-    //this.graphics.rotation = r1 + (r2 - r1 + Math.PI) * (1 - this.#switchSlot) + Math.PI;
+
     this.graphics.scale.x = scale * 1.5;
     this.graphics.scale.y = scale * 1.5;
   }

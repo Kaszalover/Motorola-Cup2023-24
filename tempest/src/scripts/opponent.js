@@ -40,6 +40,7 @@ export class Opponent {
     let pocisk = new Pocisk(this.#currentSlot, this.#tor, this.#distance, true);
     this.#bullets.add(pocisk);
     this.#tor.stage.addChild(pocisk.graphics);
+    pocisk.move();
   }
 
   get tor() {

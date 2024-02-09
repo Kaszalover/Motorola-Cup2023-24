@@ -33,7 +33,8 @@ let liveCount = 3;
 let gameOverTimeout = 100;
 //let rozmiarTextu = 100;
 
-
+let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
+app.stage.addChild(tor.graphics);
 
 document.addEventListener("keyup", (e) => {
   if (gameState !== "menu") {
@@ -50,13 +51,30 @@ document.addEventListener("keyup", (e) => {
    
     gameState = "gra";
 
+    let flliper = new Fllipper(tor, 1, 10);
+    app.stage.addChild(flliper.graphics);
+
+    let tankers = new Tankers(tor, -1);
+    app.stage.addChild(tankers.graphics);
+
+    let spikers = new Spikers(tor);
+    app.stage.addChild(spikers.graphics);
+
+    let fuseball = new Fuseball(tor);
+    app.stage.addChild(fuseball.graphics);
+
+
+    tor.opponents.add(flliper);
+    tor.opponents.add(tankers);
+    tor.opponents.add(spikers);
+    tor.opponents.add(fuseball);
+
   }
 });
 
 document.body.appendChild(app.view);
 
-let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
-app.stage.addChild(tor.graphics);
+
 
 let gwiazdy = new PIXI.Graphics();
 gwiazdy.lineStyle(2, 0xffffff, 0.5);
@@ -82,35 +100,12 @@ let exposionSet = new Set();
 let gracz = new Gracz(tor);
 app.stage.addChild(gracz.graphic);
 
-let flliper = new Fllipper(tor, 1, 10);
-app.stage.addChild(flliper.graphics);
-
-let tankers = new Tankers(tor, -1);
-app.stage.addChild(tankers.graphics);
-
-let spikers = new Spikers(tor);
-app.stage.addChild(spikers.graphics);
-
-let fuseball = new Fuseball(tor);
-app.stage.addChild(fuseball.graphics);
-
-
-
-tor.opponents.add(flliper);
-tor.opponents.add(tankers);
-tor.opponents.add(spikers);
-tor.opponents.add(fuseball);
 
 
 
 // new MotionBlurFilter([3, 13], 10),
 
 //app.stage.filters = [zoomBlur];
-console.log(math.identity(3));
-
-
-
-
 
 let zyciaText;
 zyciaText = new PIXI.Text(
@@ -186,12 +181,14 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(scoreText);
   app.stage.addChild(zyciaText);
 
+  
   app.ticker.add(() => {
     if (gameState === "menu") {
       mainTitleText.visible = true;
       playGameText.visible = true;
      
       gracz.visible = false;
+      tor.move();
     }
 
     if (gameState === "gra") {
@@ -208,7 +205,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       }
     
       zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
-    
       tor.move();
       gracz.move(app.stage);
       tor.opponents.forEach((element) => {
@@ -374,6 +370,7 @@ function levelUp() {
   // asteroidyRestart(asteroidy, app.stage);
   // gracz.chwilowoNiesmiertelny(50);
 }
+/*
 function graczWybuch() {
   if (gracz.jestNiesmiertelny) {
     return;
@@ -565,3 +562,4 @@ function asteroidyRestart(asteroidsSet, stage) {
     stage.addChild(a1.graphic);
   }
 }
+*/
