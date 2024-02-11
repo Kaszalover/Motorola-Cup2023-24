@@ -1,7 +1,7 @@
 import * as PIXI from "pixi.js";
 import * as MathCalc from "./mathCalculations.js";
 import { Vec3, Matrix4 } from "@jingwood/graphics-math";
-import { forEach } from "mathjs";
+
 import { Net } from "./net"
 
 export class Tor {

@@ -224,7 +224,8 @@ PIXI.Assets.loadBundle("fonts").then(() => {
           app.stage.removeChild(element.graphics);
         }
       });
-    
+      
+      checkCollisionAllBullets(gracz.bullets, tor.opponents, app.stage, exposionSet);
       checkCollision(gracz, tor.opponents);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
 
@@ -271,7 +272,30 @@ PIXI.Assets.loadBundle("fonts").then(() => {
 
 
 
+function checkCollisionAllBullets(bullets, opponents, stage, explosions) {
+  bullets.forEach((b) => {
+    opponents.forEach((opponent => {
+      opponent.bullets.forEach((ob) => {
+        if (b.slot === ob.slot && b.slot != -1) {
+          if ((ob.distance - 0.2 < b.distance) && (ob.distance + 0.2 > b.distance)) {
+            let wybuch = new Wybuch(tor, b.slot, b.distance);
+            explosions.add(wybuch);
+            stage.addChild(wybuch.graphics);
 
+            bullets.delete(b);
+            stage.removeChild(b.graphics);
+            b.slot = -1;
+            opponent.bullets.delete(ob);
+            stage.removeChild(ob.graphics);
+            ob.slot = -1;
+            
+          }
+        }
+       });
+  
+    }))
+  });
+}
 
 function checkCollisionBulletsNets(bullets, nets) {
   nets.forEach((net) => {

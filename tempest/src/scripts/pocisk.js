@@ -72,6 +72,10 @@ export class Pocisk {
     return this.#slot;
   }
 
+  set slot(value) {
+    this.#slot = value;
+  }
+
   get distance() {
     return this.#distance;
   }
