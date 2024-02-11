@@ -15,6 +15,8 @@ export class Tor {
   #nets = [];
   #stage;
   #opponents = new Set();
+  #currentColor = 0xffffff;
+  #timerFlicking = 0;
 
   constructor(workingArea, stage) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
@@ -82,7 +84,7 @@ export class Tor {
   buildTrack(graphics) {
     let currentTrack = this.#tracks[this.#trackIndex];
     graphics.clear();
-    graphics.lineStyle(2, 0xffffff, 0.5);
+    graphics.lineStyle(2, this.#currentColor, 0.5);
     //graphics.lineStyle(2, 0xfeeb77, 1);
     graphics.drawCircle(0, 0, 1);
     this.#cameraRotation += 0.01;
@@ -108,7 +110,7 @@ export class Tor {
         farBack = 0.1;
       }
 
-      graphics.lineStyle(2, 0xffffff, 0.5);
+      graphics.lineStyle(2, this.#currentColor, 0.5);
       if (index == this.#highlightSlot) {
         graphics.lineStyle(2, 0xfeeb77, 1);
       }
@@ -146,6 +148,11 @@ export class Tor {
     }
   }
 
+  flicking() {
+    this.#timerFlicking = 20;
+
+  }
+
   get position() {
     return this.#position;
   }
@@ -156,9 +163,14 @@ export class Tor {
 
   move() {
     this.buildTrack(this.#graphics);
-    this.#nets.forEach((net) => {net.move();})
+    this.#nets.forEach((net) => { net.move(); })
     this.#graphics.x = this.#position.x;
     this.#graphics.y = this.#position.y;
+    if (this.#timerFlicking > 0) {
+      this.#timerFlicking--;
+      const colors = [0xfeeb77, 0xffffff, 0x00ffff, 0xff0f0f];
+      this.#currentColor = colors[(this.#timerFlicking / 4) % 4];
+    };
   }
 
   get graphics() {
@@ -289,9 +301,9 @@ export class Tor {
     return this.#tracks[this.#trackIndex].length - 1;
   }
 
-  
 
- 
+
+
   get isTrackLoop() {
     let currentTrack = this.#tracks[this.#trackIndex];
     return (
@@ -326,8 +338,8 @@ export class Tor {
 
 
 
-  
-  
+
+
 
   initTracks() {
     //1

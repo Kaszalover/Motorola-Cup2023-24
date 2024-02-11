@@ -70,7 +70,6 @@ document.addEventListener("keyup", (e) => {
   }
   if (e.key === "x") {
 
-    //function superZap()
     console.log("SuperZap");
     tor.opponents.forEach((o) => {
       app.stage.removeChild(o.graphics);
@@ -80,6 +79,8 @@ document.addEventListener("keyup", (e) => {
       let wybuch = new Wybuch(tor, o.slot, o.distance);
       exposionSet.add(wybuch);
       app.stage.addChild(wybuch.graphics);
+
+      tor.flicking();
 
     });
 
