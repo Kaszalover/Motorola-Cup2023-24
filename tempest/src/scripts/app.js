@@ -14,12 +14,12 @@ import * as math from "mathjs";
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
     "https://pixijs.com/assets/webfont-loader/Dotrice-Regular.woff",
-  
-  "Lineal" :
-  "https://pixijs.com/assets/webfont-loader/Lineal.otf",
 
-  "Crosterian": 
-  'https://pixijs.com/assets/webfont-loader/Crosterian.woff2',
+  "Lineal":
+    "https://pixijs.com/assets/webfont-loader/Lineal.otf",
+
+  "Crosterian":
+    'https://pixijs.com/assets/webfont-loader/Crosterian.woff2',
 });
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
@@ -32,15 +32,12 @@ let gameState = "menu";
 let liveCount = 3;
 let gameOverTimeout = 100;
 //let rozmiarTextu = 100;
-
+let exposionSet = new Set();
 let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
 app.stage.addChild(tor.graphics);
 
 document.addEventListener("keyup", (e) => {
-  if (gameState !== "menu") {
-    return;
-  }
-  if (e.key === " ") {
+  if (e.key === " " && gameState === "menu") {
     e.stopPropagation();
     /*    
     gracz.restart();
@@ -48,7 +45,7 @@ document.addEventListener("keyup", (e) => {
     */
     mainTitleText.visible = false;
     playGameText.visible = false;
-   
+
     gameState = "gra";
 
     let flliper = new Fllipper(tor, 1, 10);
@@ -69,7 +66,26 @@ document.addEventListener("keyup", (e) => {
     tor.opponents.add(spikers);
     tor.opponents.add(fuseball);
 
+
   }
+  if (e.key === "x") {
+
+    //function superZap()
+    console.log("SuperZap");
+    tor.opponents.forEach((o) => {
+      app.stage.removeChild(o.graphics);
+      tor.opponents.delete(o);
+      o.clearBullets();
+
+      let wybuch = new Wybuch(tor, o.slot, o.distance);
+      exposionSet.add(wybuch);
+      app.stage.addChild(wybuch.graphics);
+
+    });
+
+  }
+
+
 });
 
 document.body.appendChild(app.view);
@@ -96,7 +112,7 @@ zoomBlur.strength = 0.01;
 zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 // gwiazdy.filters = [zoomBlur];
 
-let exposionSet = new Set();
+
 let gracz = new Gracz(tor);
 app.stage.addChild(gracz.graphic);
 
@@ -181,29 +197,29 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(scoreText);
   app.stage.addChild(zyciaText);
 
-  
+
   app.ticker.add(() => {
     if (gameState === "menu") {
       mainTitleText.visible = true;
       playGameText.visible = true;
-     
+
       gracz.visible = false;
       tor.move();
     }
 
     if (gameState === "gra") {
       gracz.visible = true;
-      
+
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
       gwiazdy.scale.x += 0.02;
       gwiazdy.scale.y += 0.02;
-    
+
       if (gwiazdy.scale.x > 5) {
         gwiazdy.scale.x = 0.5;
         gwiazdy.scale.y = 0.5;
       }
-    
+
       zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
       tor.move();
       gracz.move(app.stage);
@@ -216,15 +232,15 @@ PIXI.Assets.loadBundle("fonts").then(() => {
           tankerTransformation(element, tor.opponents);
         }
       });
-    
+
       exposionSet.forEach((element) => {
         element.move();
-        if(element.isEnd) {
+        if (element.isEnd) {
           exposionSet.delete(element);
           app.stage.removeChild(element.graphics);
         }
       });
-      
+
       checkCollisionAllBullets(gracz.bullets, tor.opponents, app.stage, exposionSet);
       checkCollision(gracz, tor.opponents);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
@@ -260,7 +276,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     }
 
   });
-  
+
 });
 
 
@@ -288,11 +304,11 @@ function checkCollisionAllBullets(bullets, opponents, stage, explosions) {
             opponent.bullets.delete(ob);
             stage.removeChild(ob.graphics);
             ob.slot = -1;
-            
+
           }
         }
-       });
-  
+      });
+
     }))
   });
 }
@@ -375,13 +391,13 @@ function levelUp() {
 
   let flliper1 = new Fllipper(tor, 1, 10);
   app.stage.addChild(flliper1.graphics);
-  
+
   let tankers1 = new Tankers(tor, -1);
   app.stage.addChild(tankers1.graphics);
-  
+
   let spikers1 = new Spikers(tor);
   app.stage.addChild(spikers1.graphics);
-  
+
   let fuseball1 = new Fuseball(tor);
   app.stage.addChild(fuseball1.graphics);
 
