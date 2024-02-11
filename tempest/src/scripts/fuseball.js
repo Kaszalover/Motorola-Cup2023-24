@@ -5,11 +5,14 @@ export class Fuseball extends Opponent {
   #goForward = 20;
   #switchSlot = -1;
   #targetSlot;
+  #sourceSlot;
   #direction = 0.1;
   #rotation = 0;
+
   constructor(tor) {
     super(tor);
-    this.#targetSlot = this.slot;
+    this.#targetSlot = super.slot;
+    this.#sourceSlot = super.slot;
     this.score = 250;
   }
 
@@ -63,8 +66,8 @@ export class Fuseball extends Opponent {
       this.#switchSlot -= 0.01;
     }
 
-    if (this.#switchSlot < 0.0 && this.slot != this.#targetSlot) {
-      this.slot = this.#targetSlot;
+    if (this.#switchSlot < 0.0 && this.#sourceSlot != this.#targetSlot) {
+      this.#sourceSlot = this.#targetSlot;
       this.#goForward = 22;
       this.#direction = Math.random() > 0.2 ? 0.1 : -0.1;
     }
@@ -83,18 +86,18 @@ export class Fuseball extends Opponent {
     } else {
       if (this.#switchSlot < 0.0) {
         const direction = Math.random();
-        this.#targetSlot = direction > 0.5 ? this.tor.nextLeftSlot(this.slot) : this.tor.nextRightSlot(this.slot);
+        this.#targetSlot = direction > 0.5 ? this.tor.nextLeftSlot(this.#sourceSlot) : this.tor.nextRightSlot(this.#sourceSlot);
         this.#switchSlot = 1.0;
 
       }
     }
 
 
-    let p1 = this.tor.getPosition(this.slot, this.distance, true);
+    let p1 = this.tor.getPosition(this.#sourceSlot, this.distance, true);
     let p2 = this.tor.getPosition(this.#targetSlot, this.distance, true);
 
-    let rotation = this.tor.getRotation(this.slot);
-    let scale = this.tor.getScale(this.slot, this.distance);
+    let rotation = this.tor.getRotation(this.#sourceSlot);
+    let scale = this.tor.getScale(this.#sourceSlot, this.distance);
 
     this.#rotation += Math.PI / 3;
     this.#rotation = this.#rotation % (Math.PI * 2);
@@ -107,5 +110,25 @@ export class Fuseball extends Opponent {
 
   get isOnSlot() {
     return (this.#switchSlot > 0.2) && (this.#switchSlot < 0.8);
+  }
+
+  get slot() {
+    if (super.slot === -1) {
+      return -1;
+    }
+    let correctSlot = this.#sourceSlot < this.#targetSlot ? this.#sourceSlot : this.#targetSlot;
+    if (Math.abs(this.#sourceSlot - this.#targetSlot) === 1) {
+      return correctSlot;
+    }
+
+    if (this.#sourceSlot - this.#targetSlot > 1) {
+      return this.#targetSlot;
+    }
+    return this.#sourceSlot;
+
+  }
+
+  set slot(value) {
+    super.slot = value;
   }
 }
