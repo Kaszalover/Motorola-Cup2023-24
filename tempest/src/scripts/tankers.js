@@ -10,6 +10,7 @@ export class Tankers extends Opponent {
       this.slot = slot;
     }
     this.#lastDistanceShot = this.distance;
+    this.score = 100;
   }
 
   buildGraphics(graphics) {

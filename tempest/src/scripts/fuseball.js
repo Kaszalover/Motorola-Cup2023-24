@@ -10,6 +10,7 @@ export class Fuseball extends Opponent {
   constructor(tor) {
     super(tor);
     this.#targetSlot = this.slot;
+    this.score = 250;
   }
 
   buildGraphics(graphics) {
@@ -81,22 +82,22 @@ export class Fuseball extends Opponent {
       }
     } else {
       if (this.#switchSlot < 0.0) {
-        const direction = Math.random(); 
+        const direction = Math.random();
         this.#targetSlot = direction > 0.5 ? this.tor.nextLeftSlot(this.slot) : this.tor.nextRightSlot(this.slot);
         this.#switchSlot = 1.0;
-        
-         }
+
+      }
     }
-    
+
 
     let p1 = this.tor.getPosition(this.slot, this.distance, true);
     let p2 = this.tor.getPosition(this.#targetSlot, this.distance, true);
-   
+
     let rotation = this.tor.getRotation(this.slot);
     let scale = this.tor.getScale(this.slot, this.distance);
 
     this.#rotation += Math.PI / 3;
-    this.#rotation = this.#rotation % (Math.PI *2);
+    this.#rotation = this.#rotation % (Math.PI * 2);
     this.graphics.x = p1.x + (p2.x - p1.x) * (1 - this.#switchSlot);
     this.graphics.y = p1.y + (p2.y - p1.y) * (1 - this.#switchSlot);
     this.graphics.rotation = rotation + this.#rotation;
@@ -105,6 +106,6 @@ export class Fuseball extends Opponent {
   }
 
   get isOnSlot() {
-    return (this.#switchSlot > 0.2) && (this.#switchSlot< 0.8);
+    return (this.#switchSlot > 0.2) && (this.#switchSlot < 0.8);
   }
 }

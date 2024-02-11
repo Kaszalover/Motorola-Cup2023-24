@@ -8,6 +8,7 @@ export class Spikers extends Opponent {
 
   constructor(tor) {
     super(tor);
+    this.score = 50;
   }
 
   buildGraphics(graphics) {

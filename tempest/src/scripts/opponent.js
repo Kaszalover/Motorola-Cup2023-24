@@ -7,6 +7,7 @@ export class Opponent {
   #tor;
   #currentSlot;
   #bullets = new Set();
+  #score;
 
   constructor(tor) {
     this.#tor = tor;
@@ -49,6 +50,14 @@ export class Opponent {
 
   get graphics() {
     return this.#graphics;
+  }
+
+  set score(value) {
+    this.#score = value;
+  }
+
+  get score() {
+    return this.#score;
   }
 
   get slot() {

@@ -309,7 +309,7 @@ function checkCollision(player, opponents) {
       ) {
         let wybuch = new Wybuch(tor, opponent.slot, opponent.distance);
         exposionSet.add(wybuch);
-        score = score + 10;
+        score = score + opponent.score;
         app.stage.addChild(wybuch.graphics);
         app.stage.removeChild(opponent.graphics);
         opponents.delete(opponent);

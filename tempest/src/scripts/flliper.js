@@ -13,6 +13,7 @@ export class Fllipper extends Opponent {
     this.slot = slot;
     this.#targetSlot = slot;
     this.distance = distance;
+    this.score = 150;
   }
 
   buildGraphics(graphics) {
@@ -46,11 +47,11 @@ export class Fllipper extends Opponent {
       }
     } else {
       if (this.#switchSlot < 0.0) {
-        const direction = Math.random(); 
+        const direction = Math.random();
         this.#targetSlot = direction > 0.5 ? this.tor.nextLeftSlot(this.slot) : this.tor.nextRightSlot(this.slot);
         this.#switchSlot = 1.0;
         this.#currentOrientation = (this.#currentOrientation + Math.PI) % (2 * Math.PI);
-         }
+      }
     }
     if (this.#goForward % 11 === 0 && this.distance > 0) {
       this.makeShot();
