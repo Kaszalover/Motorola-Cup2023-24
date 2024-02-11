@@ -22,3 +22,10 @@ linki do wiadomosci o Tempest :
 link do dysku z muzyką i grafiką :
 
 https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
+
+
+linko do Battlezone :
+1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
+2)	https://gamesnostalgia.com/game/battlezone_#download-section
+3)	https://videogamehistory.fandom.com/wiki/Battlezone
+4)	https://thegamehoard.com/2020/03/26/battlezone-arcade/
