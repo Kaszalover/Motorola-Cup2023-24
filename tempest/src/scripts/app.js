@@ -28,10 +28,10 @@ const minHeight = -50;
 const maxWidth = 800;
 const minWidth = -50;
 
+let score = 0;
 let gameState = "menu";
 let liveCount = 3;
 let gameOverTimeout = 100;
-//let rozmiarTextu = 100;
 let exposionSet = new Set();
 let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
 app.stage.addChild(tor.graphics);
@@ -65,23 +65,19 @@ document.addEventListener("keyup", (e) => {
     tor.opponents.add(tankers);
     tor.opponents.add(spikers);
     tor.opponents.add(fuseball);
-
-
   }
-  if (e.key === "x") {
 
-    console.log("SuperZap");
+  if (e.key === "x") {
     tor.opponents.forEach((o) => {
       app.stage.removeChild(o.graphics);
       tor.opponents.delete(o);
       o.clearBullets();
-
+      score = score + o.score;
       let wybuch = new Wybuch(tor, o.slot, o.distance);
       exposionSet.add(wybuch);
       app.stage.addChild(wybuch.graphics);
 
       tor.flicking();
-
     });
 
   }
@@ -138,7 +134,6 @@ zyciaText.x = minWidth + zyciaText.getBounds().width - 10;
 gracz.zyciaText = zyciaText;
 
 
-let score = 0;
 let scoreText, mainTitleText, gameOverText, playGameText;
 PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText = new PIXI.Text(

@@ -150,7 +150,6 @@ export class Tor {
 
   flicking() {
     this.#timerFlicking = 20;
-
   }
 
   get position() {
@@ -170,6 +169,9 @@ export class Tor {
       this.#timerFlicking--;
       const colors = [0xfeeb77, 0xffffff, 0x00ffff, 0xff0f0f];
       this.#currentColor = colors[(this.#timerFlicking / 4) % 4];
+      if (this.#timerFlicking === 0) {
+        this.#currentColor = 0xffffff;
+      }
     };
   }
 
@@ -301,9 +303,6 @@ export class Tor {
     return this.#tracks[this.#trackIndex].length - 1;
   }
 
-
-
-
   get isTrackLoop() {
     let currentTrack = this.#tracks[this.#trackIndex];
     return (
@@ -335,11 +334,6 @@ export class Tor {
   set currentSlot(slotIndex) {
     this.#highlightSlot = slotIndex;
   }
-
-
-
-
-
 
   initTracks() {
     //1
