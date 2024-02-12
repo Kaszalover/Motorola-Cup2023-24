@@ -9,7 +9,7 @@ export class Tor {
   #position;
   #cameraRotation = 0;
   #highlightSlot = 1;
-  #far = 0;
+  #far = 1;
   #trackIndex = 0;
   #tracks;
   #nets = [];
@@ -17,6 +17,7 @@ export class Tor {
   #opponents = new Set();
   #currentColor = 0xffffff;
   #timerFlicking = 0;
+  #levelUp;
 
   constructor(workingArea, stage) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
@@ -43,6 +44,10 @@ export class Tor {
 
   set trackIndex(newTrackIndex) {
     this.#trackIndex = newTrackIndex;
+    if (this.#trackIndex > 15) {
+      this.#trackIndex = 0;
+    }
+      
   }
 
   get trackIndex() {
@@ -81,6 +86,10 @@ export class Tor {
     return this.#nets[slot];
   }
 
+  levelUp() {
+    this.#levelUp = 20;
+  }
+
   buildTrack(graphics) {
     let currentTrack = this.#tracks[this.#trackIndex];
     graphics.clear();
@@ -95,11 +104,21 @@ export class Tor {
 
     MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
 
-    this.#far -= 0.1;
-    if (this.#far < -8) {
-      this.#far = 30;
+    if (this.#levelUp > 0) {
+      this.#far -= 0.5;
+      this.#levelUp--;
+      if (this.#levelUp == 0) {
+        this.#far = 1;
+        this.trackIndex++;
+        this.resetNets();
+      }
+      /*
+      if (this.#far < -8) {
+        this.#far = 30;
+      }
+      */
     }
-    this.#far = 1;
+    //this.#far = 1;
     for (let index = 0; index < currentTrack.length - 1; index++) {
       let farFront = 0.5 + this.#far;
       let farBack = 8 + this.#far;
@@ -184,6 +203,14 @@ export class Tor {
     let farBack = 8 + this.#far;
 
     return farFront + (farBack - farFront) * (distance / 10);
+  }
+
+  calculateDistance(far) {
+    let farFront = 0.5 + 1;
+    let farBack = 8 + 1;
+    let result = - (this.#far - farFront) / (farBack - farFront) * 10;
+    console.log(`d: ${result} f: ${this.#far}`);
+    return result;
   }
 
   getPosition(trackIndex, distance, edge) {
@@ -333,6 +360,10 @@ export class Tor {
 
   set currentSlot(slotIndex) {
     this.#highlightSlot = slotIndex;
+  }
+
+  get far() {
+    return this.#far;
   }
 
   initTracks() {
