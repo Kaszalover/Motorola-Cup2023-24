@@ -255,6 +255,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       transferTimer--;
       if (transferTimer === 0) {
         gameState = "play";
+        tor.initializeLevelOpponents();
       }
     }
 
@@ -394,22 +395,7 @@ function levelUp() {
 
   gracz.clearBullets();
 
-  let flliper1 = new Fllipper(tor, 1, 10);
-  app.stage.addChild(flliper1.graphics);
-
-  let tankers1 = new Tankers(tor, -1);
-  app.stage.addChild(tankers1.graphics);
-
-  let spikers1 = new Spikers(tor);
-  app.stage.addChild(spikers1.graphics);
-
-  let fuseball1 = new Fuseball(tor);
-  app.stage.addChild(fuseball1.graphics);
-
-  tor.opponents.add(flliper1);
-  tor.opponents.add(tankers1);
-  tor.opponents.add(spikers1);
-  tor.opponents.add(fuseball1);
+  
 
   // liczbaAsteroid++;
   // asteroidyRestart(asteroidy, app.stage);

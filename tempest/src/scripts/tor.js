@@ -2,6 +2,11 @@ import * as PIXI from "pixi.js";
 import * as MathCalc from "./mathCalculations.js";
 import { Vec3, Matrix4 } from "@jingwood/graphics-math";
 
+import { Fllipper } from "./flliper";
+import { Tankers } from "./tankers";
+import { Spikers } from "./spikers";
+import { Fuseball } from "./fuseball";
+
 import { Net } from "./net"
 
 export class Tor {
@@ -114,9 +119,8 @@ export class Tor {
           this.resetNets();
         }
       } else {
-        this.#far -= 1.5;
+        this.#far -= 1.45;
         this.#levelUp--;
-        console.log(`elo ${this.#levelUp}`);
       }
       /*
       if (this.#far < -8) {
@@ -171,6 +175,27 @@ export class Tor {
       graphics.lineTo(p4.x, p4.y);
       graphics.lineTo(p1.x, p1.y);
     }
+  }
+
+  initializeLevelOpponents() {
+    
+    let flliper1 = new Fllipper(this, 1, 10);
+    this.#stage.addChild(flliper1.graphics);
+
+    let tankers1 = new Tankers(this, -1);
+    this.#stage.addChild(tankers1.graphics);
+
+    let spikers1 = new Spikers(this);
+    this.#stage.addChild(spikers1.graphics);
+
+    let fuseball1 = new Fuseball(this);
+    this.#stage.addChild(fuseball1.graphics);
+
+    
+    this.#opponents.add(flliper1);
+    this.#opponents.add(tankers1);
+    this.#opponents.add(spikers1);
+    this.#opponents.add(fuseball1);
   }
 
   flicking() {
