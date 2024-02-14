@@ -2,12 +2,13 @@ import * as PIXI from "pixi.js";
 import * as MathCalc from "./mathCalculations.js";
 import { Vec3, Matrix4 } from "@jingwood/graphics-math";
 import { VectorsData } from "./vectorsData.js";
-import { Net } from "./net"
+import { Net } from "./net";
 
 export class Tor {
   #graphics;
   #position;
   #cameraRotation = 0;
+  #objectRotation = 0;
   #highlightSlot = 1;
   #far = 1;
   #trackIndex = 0;
@@ -15,7 +16,7 @@ export class Tor {
   #nets = [];
   #stage;
   #opponents = new Set();
-  #currentColor = 0xffffff;
+  #currentColor = 0x11bb11;
   #timerFlicking = 0;
   #levelUp;
 
@@ -38,7 +39,6 @@ export class Tor {
       }
       console.log(`tor nr: ${this.#trackIndex}`);
       this.resetNets();
-
     });
   }
 
@@ -47,7 +47,6 @@ export class Tor {
     if (this.#trackIndex > 15) {
       this.#trackIndex = 0;
     }
-
   }
 
   get trackIndex() {
@@ -93,19 +92,20 @@ export class Tor {
   buildTrack(graphics) {
     let currentVector = VectorsData[this.#trackIndex];
     graphics.clear();
-    graphics.lineStyle(2, this.#currentColor, 0.5);
+    graphics.lineStyle(1, this.#currentColor, 0.5);
     graphics.drawCircle(0, 0, 1);
     this.#cameraRotation += 0.01;
 
     let cameraView = new Matrix4(Matrix4.Identity);
-    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
-    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
-
-    MathCalc.initProjectionMatrix(-90, 0.1, 0.4, cameraView);
+    this.#objectRotation++;
+    MathCalc.initProjectionMatrix(90, 0.1, 100, cameraView);
+    let mr = new Matrix4().loadIdentity();
+    //mr.rotateX(this.#objectRotation);
+    mr.rotateY(this.#objectRotation);
+    mr.rotateZ(180);
 
     //this.#far = 1;
     for (let index = 0; index < currentVector.length; index++) {
-
       let farFront = 0.5 + this.#far;
       let farBack = 8 + this.#far;
       if (farFront < 0) {
@@ -115,22 +115,32 @@ export class Tor {
         farBack = 0.1;
       }
 
-      let zDist = 0;
-      graphics.lineStyle(2, this.#currentColor, 0.5);
+      let zDist = 30;
+      graphics.lineStyle(1, this.#currentColor, 0.2);
       currentVector.forEach((surface) => {
         surface.forEach((v, index) => {
-          let v1 = new Vec3(v.x, v.y, v.z);
+          let v1 = new Vec3(v.x / 90, v.y / 90, v.z / 90);
+          v1 = v1.mulMat(mr);
           v1.z += zDist;
           let p = MathCalc.multPointMatrix(v1, cameraView);
+          p.x = (p.x + 1) * 0.5 * 800;
+          p.y = (1 - (p.y + 1) * 0.5) * 800;
           if (index == 0) {
             graphics.moveTo(p.x, p.y);
             return;
           }
           graphics.lineTo(p.x, p.y);
           if (index === surface.length - 1) {
-            v1 = new Vec3(surface[0].x, surface[0].y, surface[0].z);
+            v1 = new Vec3(
+              surface[0].x / 90,
+              surface[0].y / 90,
+              surface[0].z / 90
+            );
+            v1 = v1.mulMat(mr);
             v1.z += zDist;
             p = MathCalc.multPointMatrix(v1, cameraView);
+            p.x = (p.x + 1) * 0.5 * 800;
+            p.y = (1 - (p.y + 1) * 0.5) * 800;
             graphics.lineTo(p.x, p.y);
           }
         });
@@ -152,9 +162,11 @@ export class Tor {
 
   move() {
     this.buildTrack(this.#graphics);
-    this.#nets.forEach((net) => { net.move(); })
-    this.#graphics.x = this.#position.x;
-    this.#graphics.y = this.#position.y;
+    this.#nets.forEach((net) => {
+      net.move();
+    });
+    this.#graphics.x = 0; //this.#position.x;
+    this.#graphics.y = 0; //this.#position.y;
     if (this.#timerFlicking > 0) {
       this.#timerFlicking--;
       const colors = [0xfeeb77, 0xffffff, 0x00ffff, 0xff0f0f];
@@ -162,7 +174,7 @@ export class Tor {
       if (this.#timerFlicking === 0) {
         this.#currentColor = 0xffffff;
       }
-    };
+    }
   }
 
   get graphics() {
@@ -179,7 +191,7 @@ export class Tor {
   calculateDistance(far) {
     let farFront = 0.5 + 1;
     let farBack = 8 + 1;
-    let result = - (this.#far - farFront) / (farBack - farFront) * 10;
+    let result = (-(this.#far - farFront) / (farBack - farFront)) * 10;
     console.log(`d: ${result} f: ${this.#far}`);
     return result;
   }

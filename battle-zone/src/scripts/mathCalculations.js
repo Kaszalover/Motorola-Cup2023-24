@@ -8,7 +8,7 @@ export function initProjectionMatrix(angleOfView, near, far, matrix) {
   matrix.b2 = scale;
   matrix.c3 = -far / (far - near);
   matrix.c4 = (-far * near) / (far - near);
-  matrix.d3 = 1;
+  matrix.d3 = -1;
   matrix.d4 = 0;
 }
 
