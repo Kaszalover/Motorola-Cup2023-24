@@ -142,7 +142,7 @@ export class Gracz {
 
     let position = this.#tor.getPosition(this.#currentSlot, this.#distance + (this.#tor.calculateDistance(this.#tor.far)));
     let rotation = this.#tor.getRotation(this.#currentSlot);
-    let scale = this.#tor.getScale(this.#currentSlot, this.#distance + (this.#tor.calculateDistance(this.#tor.far)));
+    let scale = this.#tor.getScale(this.#currentSlot, this.#distance);
 
     this.#graphic.x = position.x;
     this.#graphic.y = position.y;

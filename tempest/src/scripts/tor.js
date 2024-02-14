@@ -206,10 +206,9 @@ export class Tor {
   }
 
   calculateDistance(far) {
-    let farFront = 0.5 + 1;
-    let farBack = 8 + 1;
+    let farFront = 0.5 + 0.5;
+    let farBack = 8 + 0.5;
     let result = - (this.#far - farFront) / (farBack - farFront) * 10;
-    console.log(`d: ${result} f: ${this.#far}`);
     return result;
   }
 
@@ -255,7 +254,7 @@ export class Tor {
     cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
 
     MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
-    let farFront = 0.5 + this.#far;
+    let farFront = 0.5 + 1;
 
     let currentTrack = this.#tracks[this.#trackIndex];
     const v1 = new Vec3(
