@@ -87,7 +87,7 @@ export class Tor {
   }
 
   levelUp() {
-    this.#levelUp = 20;
+    this.#levelUp = 40;
   }
 
   buildTrack(graphics) {
@@ -105,12 +105,18 @@ export class Tor {
     MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
 
     if (this.#levelUp > 0) {
-      this.#far -= 0.5;
-      this.#levelUp--;
-      if (this.#levelUp == 0) {
-        this.#far = 1;
-        this.trackIndex++;
-        this.resetNets();
+      if (this.#levelUp > 20) {
+        this.#far -= 0.5;
+        this.#levelUp--;
+        if (this.#levelUp == 20) {
+          this.#far = 30;
+          this.trackIndex++;
+          this.resetNets();
+        }
+      } else {
+        this.#far -= 1.5;
+        this.#levelUp--;
+        console.log(`elo ${this.#levelUp}`);
       }
       /*
       if (this.#far < -8) {
