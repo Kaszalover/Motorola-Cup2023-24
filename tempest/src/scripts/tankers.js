@@ -45,7 +45,7 @@ export class Tankers extends Opponent {
     if (this.isEnd) {
       return;
     }
-    this.distance -= 0.03;
+    this.distance -= 0.02;
 
     if (Math.abs(this.distance - this.#lastDistanceShot) > 3) {
       this.#lastDistanceShot = this.distance;

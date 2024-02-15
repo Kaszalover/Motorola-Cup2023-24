@@ -3,7 +3,7 @@ import { Tankers } from "./tankers";
 import { Pocisk } from "./pocisk";
 
 export class Spikers extends Opponent {
-  #direction = -0.05;
+  #direction = -0.03;
   #lastDistanceShot = 0;
 
   constructor(tor) {

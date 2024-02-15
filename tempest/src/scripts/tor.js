@@ -218,7 +218,6 @@ export class Tor {
   updateLevelOpponents() {
     let maxOpponentsNumberAtLevel = 6;
     maxOpponentsNumberAtLevel -= this.#opponents.size;
-    console.log(maxOpponentsNumberAtLevel);
     this.#levelOpponents.forEach((o) => {
 
       if (maxOpponentsNumberAtLevel < 0) {

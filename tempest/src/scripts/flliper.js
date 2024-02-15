@@ -43,7 +43,7 @@ export class Fllipper extends Opponent {
     if (this.#goForward >= 0) {
       this.#goForward--;
       if (this.distance > 0) {
-        this.distance -= 0.05;
+        this.distance -= 0.03;
       }
       if (this.#goForward === 5 && this.distance > 0) {
         this.makeShot();
