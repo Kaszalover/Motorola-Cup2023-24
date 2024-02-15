@@ -26,6 +26,7 @@ export class Tor {
   #currentColor = 0xffffff;
   #timerFlicking = 0;
   #levelUp;
+  
 
   constructor(workingArea, stage) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
@@ -431,6 +432,16 @@ export class Tor {
 
   get far() {
     return this.#far;
+  }
+
+  clearOpponents() {
+    this.#opponents.forEach((o) => {
+      this.#stage.removeChild(o.graphics);
+      o.clearBullets();
+
+    });
+    this.#opponents.clear();
+    this.#levelOpponents.clear();
   }
 
   initTracks() {

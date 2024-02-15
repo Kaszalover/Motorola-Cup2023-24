@@ -12,7 +12,6 @@ export class Gracz {
   #lodeTimer;
   #move = 0;
   #liveNumber = 3;
-
   #deathlessCount = 0;
 
   constructor(tor) {
@@ -55,7 +54,9 @@ export class Gracz {
   get graphic() {
     return this.#graphic;
   }
-
+  initLives(){
+    this.#liveNumber = 3;
+  }
   get hasLives() {
     return this.#liveNumber > 0;
   }
@@ -65,10 +66,19 @@ export class Gracz {
   }
 
   oneLiveDeath() {
-    console.log("one live death");
+    console.log(`one live death: ${this.#liveNumber}`);
     if (this.hasLives) {
-      // this.#liveNumber--;
+      this.#liveNumber--;
+      this.#deathlessCount = 50;
     }
+  }
+
+  get isDeathless() {
+    if (this.#deathlessCount > 0) {
+      console.log("niesmierelny");
+
+    }
+    return this.#deathlessCount > 0;
   }
 
   readKeyPress(key) {
@@ -83,6 +93,13 @@ export class Gracz {
   }
 
   move(stage) {
+    if (this.#deathlessCount > 0) {
+      this.#graphic.visible = false;
+      this.#deathlessCount--;
+      this.moveBullets(stage);
+      return;
+    }
+
     //this.#distance += 0.05;
     if (this.#distance >= 10) {
       this.#distance = 0;
@@ -105,7 +122,7 @@ export class Gracz {
     this.#lodeTimer--;
     if (this.readKeyPress(" ") && this.#lodeTimer < 0) {
       let pocisk = new Pocisk(this.#currentSlot, this.#tor, 0);
-      stage.addChild(pocisk.graphics); 
+      stage.addChild(pocisk.graphics);
       this.#bullets.add(pocisk);
 
       pocisk = new Pocisk(this.#currentSlot, this.#tor, 0.2);
@@ -128,6 +145,10 @@ export class Gracz {
     this.#graphic.scale.x = scale * 2.2;
     this.#graphic.scale.y = scale * 2.2;
 
+    this.moveBullets(stage);
+  }
+
+  moveBullets(stage) {
     this.#bullets.forEach((element) => {
       element.move();
       if (element.exitedTrack) {

@@ -31,7 +31,6 @@ const minWidth = -50;
 let transferTimer;
 let score = 0;
 let gameState = "menu";
-let liveCount = 3;
 let gameOverTimeout = 100;
 let exposionSet = new Set();
 let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
@@ -50,6 +49,12 @@ document.addEventListener("keyup", (e) => {
     gameState = "play";
     tor.initializeLevelOpponents();
   }
+
+  if (e.key === " " && gameState === "over") {
+    gameState = "menu";
+
+  }
+
 
   if (e.key === "x") {
     tor.opponents.forEach((o) => {
@@ -199,9 +204,11 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     if (gameState === "menu") {
       mainTitleText.visible = true;
       playGameText.visible = true;
-
+      gameOverText.visible = false;
       gracz.visible = false;
       tor.move();
+      tor.clearOpponents();
+      gracz.initLives();
     }
 
     if (gameState === "play") {
@@ -235,6 +242,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       checkCollisionAllBullets(gracz.bullets, tor.opponents, app.stage, exposionSet);
       checkCollision(gracz, tor.opponents);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
+
       if (checkCollisionPlayerOpponentsBullets(gracz, tor.opponents, app.stage, exposionSet)) {
         gracz.oneLiveDeath();
         let wybuch = new Wybuch(tor, gracz.slot, gracz.distance, true);
@@ -242,7 +250,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
         app.stage.addChild(wybuch.graphics);
       }
 
-      if (gracz.mamyZycia === false) {
+      if (gracz.hasLives === false) {
         gameState = "over";
         //gameOverTimeout = 100;
       }
@@ -285,7 +293,19 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     }
 
     if (gameState === "over") {
+      gracz.visible = false;
       gameOverText.visible = true;
+      tor.opponents.forEach((element) => {
+        element.move();
+        if (element.isEnd) {
+          tor.opponents.delete(element);
+          app.stage.removeChild(element.graphics);
+          element.clearBullets();
+          tankerTransformation(element, tor.opponents);
+        }
+      });
+
+      moveExplosions(exposionSet, app.stage);
       // asteroidy.forEach((item) => {
       //   item.move();
       // });
@@ -320,9 +340,12 @@ function moveExplosions(explosions, stage) {
 
 function checkCollisionPlayerOpponentsBullets(player, opponents, stage, explosions) {
   let isPlayerHit = false;
+  if (player.isDeathless) {
+    return false;
+  }
   opponents.forEach((opponent) => {
     if (isPlayerHit) {
-      return;
+      return isPlayerHit;
     }
     if (player.slot === opponent.slot && player.slot != -1 && opponent.isOnSlot) {
       if ((opponent.distance - 0.2 < player.distance) && (opponent.distance + 0.2 > player.distance)) {
@@ -339,7 +362,7 @@ function checkCollisionPlayerOpponentsBullets(player, opponents, stage, explosio
 
     opponent.bullets.forEach((ob) => {
       if (isPlayerHit) {
-        return;
+        return isPlayerHit;
       }
       if (player.slot === ob.slot && player.slot != -1) {
         if ((ob.distance - 0.2 < player.distance) && (ob.distance + 0.2 > player.distance)) {
