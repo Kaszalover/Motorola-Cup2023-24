@@ -13,12 +13,14 @@ export class Gracz {
   #move = 0;
   #liveNumber = 3;
   #deathlessCount = 0;
+  #livesText;
 
-  constructor(tor) {
+  constructor(tor, livesText) {
     this.#tor = tor;
     this.#graphic = new PIXI.Graphics();
     this.restart();
     this.#lodeTimer = 0;
+    this.#livesText = livesText;
 
     let localKeyMap = this.#keyMap;
     document.addEventListener("keydown", (e) => {
@@ -54,9 +56,47 @@ export class Gracz {
   get graphic() {
     return this.#graphic;
   }
-  initLives(){
+  initLives() {
     this.#liveNumber = 3;
+    this.updateHearts()
   }
+
+
+  updateHearts() {
+
+    if (this.#liveNumber === 6) {
+      this.#livesText.text = "MAX LIFE";
+
+
+    }
+    if (this.#liveNumber === 5) {
+      this.#livesText.text = "♡♡♡♡♡";
+
+
+    }
+    if (this.#liveNumber === 4) {
+      this.#livesText.text = "♡♡♡♡";
+    }
+
+    if (this.#liveNumber === 3) {
+      this.#livesText.text = "♡♡♡";
+    }
+
+    if (this.#liveNumber === 2) {
+      this.#livesText.text = "♡♡";
+    }
+
+    if (this.#liveNumber === 1) {
+      this.#livesText.text = "♡";
+    }
+
+    if (this.#liveNumber === 0) {
+      this.#livesText.text = " ";
+    }
+  }
+
+
+
   get hasLives() {
     return this.#liveNumber > 0;
   }
@@ -66,11 +106,11 @@ export class Gracz {
   }
 
   oneLiveDeath() {
-    console.log(`one live death: ${this.#liveNumber}`);
     if (this.hasLives) {
       this.#liveNumber--;
       this.#deathlessCount = 50;
     }
+    this.updateHearts()
   }
 
   get isDeathless() {

@@ -99,15 +99,6 @@ zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
 // gwiazdy.filters = [zoomBlur];
 
 
-let gracz = new Gracz(tor);
-app.stage.addChild(gracz.graphic);
-
-
-
-
-// new MotionBlurFilter([3, 13], 10),
-
-//app.stage.filters = [zoomBlur];
 
 let zyciaText;
 zyciaText = new PIXI.Text(
@@ -120,7 +111,15 @@ zyciaText = new PIXI.Text(
 )
 zyciaText.y = 50;
 zyciaText.x = minWidth + zyciaText.getBounds().width - 10;
-gracz.zyciaText = zyciaText;
+
+let gracz = new Gracz(tor,zyciaText);
+app.stage.addChild(gracz.graphic);
+
+
+// new MotionBlurFilter([3, 13], 10),
+
+//app.stage.filters = [zoomBlur];
+
 
 
 let scoreText, mainTitleText, gameOverText, playGameText, avoidSpikesText;
