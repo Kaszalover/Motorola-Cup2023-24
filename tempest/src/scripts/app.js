@@ -135,7 +135,21 @@ zyciaText.x = minWidth + zyciaText.getBounds().width - 10;
 gracz.zyciaText = zyciaText;
 
 
-let scoreText, mainTitleText, gameOverText, playGameText;
+let scoreText, mainTitleText, gameOverText, playGameText, avoidSpikesText;
+avoidSpikesText = new PIXI.Text(
+  "AVOID SPIKES",
+  new PIXI.TextStyle({
+    fontFamily: "Lineal",
+    fontSize: 40,
+    stroke: '0x44ff00',
+    fill: "0x00000000",
+    strokeThickness: 1,
+  })
+);
+avoidSpikesText.y = 80;
+avoidSpikesText.x = (maxWidth - avoidSpikesText.getBounds().width) / 2;
+
+
 PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText = new PIXI.Text(
     "0000000",
@@ -188,12 +202,14 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   playGameText.visible = false;
   gameOverText.visible = false;
   mainTitleText.visible = false;
+  avoidSpikesText.visible = false;
 
   app.stage.addChild(playGameText);
   app.stage.addChild(gameOverText);
   app.stage.addChild(mainTitleText);
   app.stage.addChild(scoreText);
   app.stage.addChild(zyciaText);
+  app.stage.addChild(avoidSpikesText);
 
 
   app.ticker.add(() => {
@@ -236,6 +252,9 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       checkCollisionAllBullets(gracz.bullets, tor.opponents, app.stage, exposionSet);
       checkCollision(gracz, tor.opponents);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
+      if (checkCollisionPlayerOpponentsBullets(gracz, tor.opponents, app.stage, exposionSet)) {
+        gracz.oneLiveDeath();
+      }
 
       if (gracz.mamyZycia === false) {
         gameState = "over";
@@ -243,18 +262,38 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       }
 
       if (tor.opponents.size === 0) {
+        transferTimer = 100;
+        gameState = "avoid-spikes";
+      }
+    }
+    if (gameState === "avoid-spikes") {
+      transferTimer--;
+      avoidSpikesText.visible = (transferTimer / 2) % 2 === 0;
+      tor.move();
+      gracz.move(app.stage);
+      moveExplosions(exposionSet, app.stage);
+      checkCollisionBulletsNets(gracz.bullets, tor.nets);
+
+      if (transferTimer <= 0) {
         transferTimer = 40;
         gameState = "transfer";
         tor.levelUp();
+        avoidSpikesText.visible = false;
       }
-    }
+  }
     if (gameState === "transfer") {
       tor.move();
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
+      checkCollisionBulletsNets(gracz.bullets, tor.nets);
       transferTimer--;
+      if (transferTimer == 20) {
+        gracz.clearBullets();
+        gracz.visible = false;
+      }
       if (transferTimer === 0) {
         gameState = "play";
+        gracz.visible = true;
         tor.initializeLevelOpponents();
       }
     }
@@ -293,15 +332,49 @@ function moveExplosions(explosions, stage) {
   });
 }
 
+function checkCollisionPlayerOpponentsBullets(player, opponents, stage, explosions) {
+  let isPlayerHit = false;
+  opponents.forEach((opponent) => {
+    if (isPlayerHit) {
+      return;
+    }
+    if (player.slot === opponent.slot && player.slot != -1 && opponent.isOnSlot) {
+      if ((opponent.distance - 0.2 < player.distance) && (opponent.distance + 0.2 > player.distance)) {
+        let wybuch = new Wybuch(tor, player.slot, player.distance);
+        explosions.add(wybuch);
+        stage.addChild(wybuch.graphics);
 
+        opponent.clearBullets();
+        opponents.delete(opponent);
+        stage.removeChild(opponent.graphics);
+        isPlayerHit = true;
+      }
+    }
 
+    opponent.bullets.forEach((ob) => {
+      if (isPlayerHit) {
+        return;
+      }
+      if (player.slot === ob.slot && player.slot != -1) {
+        if ((ob.distance - 0.2 < player.distance) && (ob.distance + 0.2 > player.distance)) {
+          let wybuch = new Wybuch(tor, player.slot, player.distance);
+          explosions.add(wybuch);
+          stage.addChild(wybuch.graphics);
 
-
-
+          opponent.bullets.delete(ob);
+          stage.removeChild(ob.graphics);
+          ob.slot = -1;
+          isPlayerHit = true;
+        }
+      }
+    });
+  });
+  return isPlayerHit;
+}
 
 function checkCollisionAllBullets(bullets, opponents, stage, explosions) {
   bullets.forEach((b) => {
-    opponents.forEach((opponent => {
+    opponents.forEach((opponent) => {
       opponent.bullets.forEach((ob) => {
         if (b.slot === ob.slot && b.slot != -1) {
           if ((ob.distance - 0.2 < b.distance) && (ob.distance + 0.2 > b.distance)) {
@@ -320,7 +393,7 @@ function checkCollisionAllBullets(bullets, opponents, stage, explosions) {
         }
       });
 
-    }))
+    });
   });
 }
 

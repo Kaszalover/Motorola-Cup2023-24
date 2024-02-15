@@ -11,18 +11,9 @@ export class Gracz {
   #bullets = new Set();
   #lodeTimer;
   #move = 0;
+  #liveNumber = 3;
 
-  #graphicsOgen;
-  #position;
-  #pokazOgien;
-  #speed;
-  #jestWybych;
-  #licznikWybuchu;
-  #czasNaladowania;
-  #reakcjaNaGaz = 0;
-  #liczbaZyc = 3;
-  #mojeZycia;
-  #licznikNiesmiertelnosci = 0;
+  #deathlessCount = 0;
 
   constructor(tor) {
     this.#tor = tor;
@@ -38,14 +29,6 @@ export class Gracz {
     document.addEventListener("keyup", (e) => {
       localKeyMap[e.key] = false;
     });
-  }
-
-  chwilowoNiesmiertelny(czas) {
-    this.#licznikNiesmiertelnosci = czas;
-  }
-
-  get jestNiesmiertelny() {
-    return this.#licznikNiesmiertelnosci > 0;
   }
 
   restart() {
@@ -69,28 +52,23 @@ export class Gracz {
     graphics.rotation = Math.PI;
   }
 
-  get position() {
-    return this.#position;
-  }
-
-  set position(newPosition) {
-    this.#position = newPosition;
-  }
-
-  get position() {
-    return this.#position;
-  }
-
-  set position(newPosition) {
-    this.#position = newPosition;
-  }
-
   get graphic() {
     return this.#graphic;
   }
 
-  get mamyZycia() {
-    return this.#liczbaZyc > 0;
+  get hasLives() {
+    return this.#liveNumber > 0;
+  }
+
+  get liveNumber() {
+    return this.#liveNumber;
+  }
+
+  oneLiveDeath() {
+    console.log("one live death");
+    if (this.hasLives) {
+      // this.#liveNumber--;
+    }
   }
 
   readKeyPress(key) {

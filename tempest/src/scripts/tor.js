@@ -252,6 +252,9 @@ export class Tor {
     let farFront = 0.5 + this.#far;
 
     farFront = this.calculateFar(distance);
+    if (farFront < 0) {
+      farFront = 0.1;
+    }
 
     let currentTrack = this.#tracks[this.#trackIndex];
     const v1 = new Vec3(

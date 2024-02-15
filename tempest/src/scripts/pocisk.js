@@ -9,7 +9,7 @@ export class Pocisk {
   #rotation = 0;
 
   constructor(slot, tor, distance, isOpponent) {
-    this.#direction = isOpponent ? -0.07 : 0.05;
+    this.#direction = isOpponent ? -0.07 : 0.15;
     this.#slot = slot;
     this.#tor = tor;
     this.#distance = distance;
