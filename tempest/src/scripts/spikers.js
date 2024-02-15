@@ -41,7 +41,7 @@ export class Spikers extends Opponent {
 
   move() {
     super.move();
-    
+
     this.distance += this.#direction;
     if (this.distance <= 1) {
       this.#direction = 0.05;
@@ -59,7 +59,7 @@ export class Spikers extends Opponent {
     let rotation = this.tor.getRotation(this.slot);
     let scale = this.tor.getScale(this.slot, this.distance);
 
-    this.graphics.x = position.x; 
+    this.graphics.x = position.x;
     this.graphics.y = position.y;
     this.graphics.rotation = rotation + Math.PI;
     this.graphics.scale.x = scale * 2.2;
@@ -70,7 +70,7 @@ export class Spikers extends Opponent {
       net.increaseDistance();
     }
 
-    if (Math.abs(this.distance - this.#lastDistanceShot) > 2) {
+    if (Math.abs(this.distance - this.#lastDistanceShot) > 4) {
       this.#lastDistanceShot = this.distance;
       this.makeShot();
     }

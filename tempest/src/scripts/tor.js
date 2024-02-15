@@ -20,6 +20,9 @@ export class Tor {
   #nets = [];
   #stage;
   #opponents = new Set();
+  #levelOpponents = new Set();
+  #maxLevelOpponentsCount = 3;
+
   #currentColor = 0xffffff;
   #timerFlicking = 0;
   #levelUp;
@@ -52,7 +55,7 @@ export class Tor {
     if (this.#trackIndex > 15) {
       this.#trackIndex = 0;
     }
-      
+
   }
 
   get trackIndex() {
@@ -93,6 +96,7 @@ export class Tor {
 
   levelUp() {
     this.#levelUp = 40;
+    this.#maxLevelOpponentsCount++;
   }
 
   buildTrack(graphics) {
@@ -178,24 +182,54 @@ export class Tor {
   }
 
   initializeLevelOpponents() {
-    
-    let flliper1 = new Fllipper(this, 1, 10);
-    this.#stage.addChild(flliper1.graphics);
 
-    let tankers1 = new Tankers(this, -1);
-    this.#stage.addChild(tankers1.graphics);
+    for (let index = 0; index < this.#maxLevelOpponentsCount; index++) {
+      let opponentIndex = Math.random() * 10;
+      opponentIndex = opponentIndex > 3 ? 3 : opponentIndex;
+      opponentIndex = Math.floor(opponentIndex);
 
-    let spikers1 = new Spikers(this);
-    this.#stage.addChild(spikers1.graphics);
+      let opponent;
+      switch (opponentIndex) {
+        case 0:
+          opponent = new Fuseball(this);
+          break;
+        case 1:
+          opponent = new Tankers(this, -1);
+          break;
+        case 2:
+          opponent = new Spikers(this);
+          break;
+        case 3:
+          opponent = new Fllipper(this, 1, 10);
+          break;
 
-    let fuseball1 = new Fuseball(this);
-    this.#stage.addChild(fuseball1.graphics);
+        default:
+          break;
+      }
+      this.#levelOpponents.add(opponent);
+    }
+    this.updateLevelOpponents();
+  }
 
-    
-    this.#opponents.add(flliper1);
-    this.#opponents.add(tankers1);
-    this.#opponents.add(spikers1);
-    this.#opponents.add(fuseball1);
+  get isLevelEmpty() {
+    return (this.#opponents.size === 0) && (this.#levelOpponents.size === 0);
+  }
+
+  updateLevelOpponents() {
+    let maxOpponentsNumberAtLevel = 6;
+    maxOpponentsNumberAtLevel -= this.#opponents.size;
+    console.log(maxOpponentsNumberAtLevel);
+    this.#levelOpponents.forEach((o) => {
+
+      if (maxOpponentsNumberAtLevel < 0) {
+        return;
+      }
+      maxOpponentsNumberAtLevel--;
+
+      this.#opponents.add(o);
+      this.#levelOpponents.delete(o);
+      this.#stage.addChild(o.graphics);
+    });
   }
 
   flicking() {
@@ -211,6 +245,7 @@ export class Tor {
   }
 
   move() {
+    this.updateLevelOpponents();
     this.buildTrack(this.#graphics);
     this.#nets.forEach((net) => { net.move(); })
     this.#graphics.x = this.#position.x;

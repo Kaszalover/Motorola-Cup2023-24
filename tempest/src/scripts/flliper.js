@@ -45,6 +45,9 @@ export class Fllipper extends Opponent {
       if (this.distance > 0) {
         this.distance -= 0.05;
       }
+      if (this.#goForward === 5 && this.distance > 0) {
+        this.makeShot();
+      }
     } else {
       if (this.#switchSlot < 0.0) {
         const direction = Math.random();
@@ -52,9 +55,6 @@ export class Fllipper extends Opponent {
         this.#switchSlot = 1.0;
         this.#currentOrientation = (this.#currentOrientation + Math.PI) % (2 * Math.PI);
       }
-    }
-    if (this.#goForward % 11 === 0 && this.distance > 0) {
-      this.makeShot();
     }
 
     let p1 = this.tor.getPosition(this.slot, this.distance);

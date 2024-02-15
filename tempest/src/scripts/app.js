@@ -48,24 +48,7 @@ document.addEventListener("keyup", (e) => {
     playGameText.visible = false;
 
     gameState = "play";
-
-    let flliper = new Fllipper(tor, 1, 10);
-    app.stage.addChild(flliper.graphics);
-
-    let tankers = new Tankers(tor, -1);
-    app.stage.addChild(tankers.graphics);
-
-    let spikers = new Spikers(tor);
-    app.stage.addChild(spikers.graphics);
-
-    let fuseball = new Fuseball(tor);
-    app.stage.addChild(fuseball.graphics);
-
-
-    tor.opponents.add(flliper);
-    tor.opponents.add(tankers);
-    tor.opponents.add(spikers);
-    tor.opponents.add(fuseball);
+    tor.initializeLevelOpponents();
   }
 
   if (e.key === "x") {
@@ -264,7 +247,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
         //gameOverTimeout = 100;
       }
 
-      if (tor.opponents.size === 0) {
+      if (tor.isLevelEmpty) {
         transferTimer = 100;
         gameState = "avoid-spikes";
       }
