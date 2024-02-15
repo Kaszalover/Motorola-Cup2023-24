@@ -64,20 +64,6 @@ export class Gracz {
 
   updateHearts() {
 
-    if (this.#liveNumber === 6) {
-      this.#livesText.text = "MAX LIFE";
-
-
-    }
-    if (this.#liveNumber === 5) {
-      this.#livesText.text = "♡♡♡♡♡";
-
-
-    }
-    if (this.#liveNumber === 4) {
-      this.#livesText.text = "♡♡♡♡";
-    }
-
     if (this.#liveNumber === 3) {
       this.#livesText.text = "♡♡♡";
     }

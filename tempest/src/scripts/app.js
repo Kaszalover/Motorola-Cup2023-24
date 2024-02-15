@@ -35,6 +35,7 @@ let gameOverTimeout = 100;
 let exposionSet = new Set();
 let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
 app.stage.addChild(tor.graphics);
+let levelNumber = 1;
 
 document.addEventListener("keyup", (e) => {
   if (e.key === " " && gameState === "menu") {
@@ -52,6 +53,7 @@ document.addEventListener("keyup", (e) => {
 
   if (e.key === " " && gameState === "over") {
     gameState = "menu";
+    levelNumber = 1;
 
   }
 
@@ -112,7 +114,7 @@ zyciaText = new PIXI.Text(
 zyciaText.y = 50;
 zyciaText.x = minWidth + zyciaText.getBounds().width - 10;
 
-let gracz = new Gracz(tor,zyciaText);
+let gracz = new Gracz(tor, zyciaText);
 app.stage.addChild(gracz.graphic);
 
 
@@ -120,7 +122,17 @@ app.stage.addChild(gracz.graphic);
 
 //app.stage.filters = [zoomBlur];
 
-
+let levelText;
+levelText = new PIXI.Text(
+  "level : 00",
+  new PIXI.TextStyle({
+    fontFamily: "Lineal",
+    fontSize: 45,
+    fill: "#ffffff",
+  })
+)
+levelText.y = 750;
+levelText.x = maxWidth - levelText.getBounds().width;
 
 let scoreText, mainTitleText, gameOverText, playGameText, avoidSpikesText;
 avoidSpikesText = new PIXI.Text(
@@ -190,6 +202,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   gameOverText.visible = false;
   mainTitleText.visible = false;
   avoidSpikesText.visible = false;
+  levelText.visible = false;
 
   app.stage.addChild(playGameText);
   app.stage.addChild(gameOverText);
@@ -197,7 +210,9 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(scoreText);
   app.stage.addChild(zyciaText);
   app.stage.addChild(avoidSpikesText);
+  app.stage.addChild(levelText);
 
+  levelText.text = "level : " + 1;
 
   app.ticker.add(() => {
     if (gameState === "menu") {
@@ -205,9 +220,12 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       playGameText.visible = true;
       gameOverText.visible = false;
       gracz.visible = false;
+      levelText.visible = true;
       tor.move();
       tor.clearOpponents();
       gracz.initLives();
+      score = 0;
+      levelText.text = "level : " + 1;
     }
 
     if (gameState === "play") {
@@ -285,6 +303,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
         gracz.visible = false;
       }
       if (transferTimer === 0) {
+        levelUp();
         gameState = "play";
         gracz.visible = true;
         tor.initializeLevelOpponents();
@@ -294,6 +313,9 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     if (gameState === "over") {
       gracz.visible = false;
       gameOverText.visible = true;
+
+
+
       tor.opponents.forEach((element) => {
         element.move();
         if (element.isEnd) {
@@ -471,16 +493,9 @@ function tankerTransformation(opponent, opponents) {
 }
 
 function levelUp() {
-
   console.log(`tor nr: ${tor.trackIndex}`);
-
-  gracz.clearBullets();
-
-
-
-  // liczbaAsteroid++;
-  // asteroidyRestart(asteroidy, app.stage);
-  // gracz.chwilowoNiesmiertelny(50);
+  levelNumber++;
+  levelText.text = "level : " + levelNumber;
 }
 /*
 function graczWybuch() {
