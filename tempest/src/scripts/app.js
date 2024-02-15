@@ -254,6 +254,9 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
       if (checkCollisionPlayerOpponentsBullets(gracz, tor.opponents, app.stage, exposionSet)) {
         gracz.oneLiveDeath();
+        let wybuch = new Wybuch(tor, gracz.slot, gracz.distance, true);
+        exposionSet.add(wybuch);
+        app.stage.addChild(wybuch.graphics);
       }
 
       if (gracz.mamyZycia === false) {
@@ -280,7 +283,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
         tor.levelUp();
         avoidSpikesText.visible = false;
       }
-  }
+    }
     if (gameState === "transfer") {
       tor.move();
       gracz.move(app.stage);
@@ -468,7 +471,7 @@ function levelUp() {
 
   gracz.clearBullets();
 
-  
+
 
   // liczbaAsteroid++;
   // asteroidyRestart(asteroidy, app.stage);
