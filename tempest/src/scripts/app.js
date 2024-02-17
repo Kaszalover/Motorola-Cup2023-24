@@ -203,6 +203,8 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   mainTitleText.visible = false;
   avoidSpikesText.visible = false;
   levelText.visible = false;
+  zyciaText.visible = false;
+
 
   app.stage.addChild(playGameText);
   app.stage.addChild(gameOverText);
@@ -212,26 +214,34 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(avoidSpikesText);
   app.stage.addChild(levelText);
 
+
   levelText.text = "level : " + 1;
 
   app.ticker.add(() => {
     if (gameState === "menu") {
+      score = 0;
       mainTitleText.visible = true;
       playGameText.visible = true;
       gameOverText.visible = false;
       gracz.visible = false;
-      levelText.visible = true;
+      levelText.visible = false;
+      scoreText.visible = false;
+      zyciaText.visible = false;
+      tor.resetNets();
       tor.move();
       tor.clearOpponents();
       gracz.initLives();
-      score = 0;
+      tor.trackIndex = 0;
       levelText.text = "level : " + 1;
+      tor.maxLevelOpponentsCount = 3;
     }
 
     if (gameState === "play") {
       gracz.visible = true;
-
+      scoreText.visible = true;
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
+      zyciaText.visible = true;
+      levelText.visible = true;
 
       gwiazdy.scale.x += 0.02;
       gwiazdy.scale.y += 0.02;

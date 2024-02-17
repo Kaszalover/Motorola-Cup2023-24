@@ -100,6 +100,15 @@ export class Tor {
     this.#maxLevelOpponentsCount++;
   }
 
+  set maxLevelOpponentsCount(maxLevelOpponentsCount) {
+    this.#maxLevelOpponentsCount =maxLevelOpponentsCount
+  }
+
+
+  get maxLevelOpponentsCount() {
+    return this.#maxLevelOpponentsCount;
+  }
+
   buildTrack(graphics) {
     let currentTrack = this.#tracks[this.#trackIndex];
     graphics.clear();
