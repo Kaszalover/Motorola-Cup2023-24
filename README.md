@@ -1,10 +1,5 @@
 # motorola-cup2023
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
-[![LinkedIn][linkedin-shield]][linkedin-url]
+
 
 # Uruchomienie gier
 
@@ -18,11 +13,13 @@ https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 
 
 # Asteroids - game
+
 gra (arteroids)	:
     https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
 
 
 # Tempest
+
 linki do wiadomosci o Tempest :
 1)	https://www.mobygames.com/game/23846/tempest/screenshots/
 2)	https://strategywiki.org/wiki/Tempest/Gameplay
@@ -31,6 +28,7 @@ linki do wiadomosci o Tempest :
 
    
 # Battlezone
+
 linko do Battlezone :
 1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
 2)	https://gamesnostalgia.com/game/battlezone_#download-section
@@ -38,3 +36,9 @@ linko do Battlezone :
 4)	https://thegamehoard.com/2020/03/26/battlezone-arcade/
 5)	https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html
 6)	https://6502disassembly.com/va-battlezone/objects.html
+
+
+
+
+
+
