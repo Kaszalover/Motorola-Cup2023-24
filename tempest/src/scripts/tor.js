@@ -26,7 +26,7 @@ export class Tor {
   #currentColor = 0xffffff;
   #timerFlicking = 0;
   #levelUp;
-  
+
 
   constructor(workingArea, stage) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
@@ -41,12 +41,12 @@ export class Tor {
       if (e.key !== "ArrowUp") {
         return;
       }
-      this.#trackIndex++;
-      if (this.#trackIndex > 15) {
-        this.#trackIndex = 0;
-      }
-      console.log(`tor nr: ${this.#trackIndex}`);
-      this.resetNets();
+      // this.#trackIndex++;
+      // if (this.#trackIndex > 15) {
+      //   this.#trackIndex = 0;
+      // }
+      // console.log(`tor nr: ${this.#trackIndex}`);
+      // this.resetNets();
 
     });
   }
@@ -101,7 +101,7 @@ export class Tor {
   }
 
   set maxLevelOpponentsCount(maxLevelOpponentsCount) {
-    this.#maxLevelOpponentsCount =maxLevelOpponentsCount
+    this.#maxLevelOpponentsCount = maxLevelOpponentsCount
   }
 
 
