@@ -42,6 +42,7 @@ let exposionSet = new Set();
 let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
 app.stage.addChild(tor.graphics);
 let levelNumber = 1;
+let xCount = 0;
 
 document.addEventListener("keyup", (e) => {
   if (e.key === " " && gameState === "menu") {
@@ -64,7 +65,7 @@ document.addEventListener("keyup", (e) => {
   }
 
 
-  if (e.key === "x") {
+  if (e.key === "x" && xCount === 0) {
     tor.opponents.forEach((o) => {
       app.stage.removeChild(o.graphics);
       tor.opponents.delete(o);
@@ -73,7 +74,7 @@ document.addEventListener("keyup", (e) => {
       let wybuch = new Wybuch(tor, o.slot, o.distance);
       exposionSet.add(wybuch);
       app.stage.addChild(wybuch.graphics);
-
+      xCount = xCount + 1;
       tor.flicking();
     });
 
@@ -524,7 +525,7 @@ function levelUp() {
   console.log(`tor nr: ${tor.trackIndex}`);
   levelNumber++;
   levelText.text = "level : " + levelNumber;
-
+  xCount = 0;
 
 }
 /*
