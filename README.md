@@ -14,7 +14,10 @@ https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 
 # Asteroids - game
 ## Przewodnik po klawiszach
-   *
+  | strzałka w lewo | obrót w lewo  |
+  |:---------------|:---------------|
+  |strzałka w prawo|obrót w prawo |
+  
 ## linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
 
@@ -37,6 +40,8 @@ https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 4)	https://thegamehoard.com/2020/03/26/battlezone-arcade/
 5)	https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html
 6)	https://6502disassembly.com/va-battlezone/objects.html
+
+##[Zdjęcia z procesu twożenia gry](https://linktodocumentation)
 
 
 <h3 align="left">Languages and Tools:</h3>
