@@ -11,6 +11,12 @@ import { Spikers } from "./spikers";
 import { Fuseball } from "./fuseball";
 import * as math from "mathjs";
 
+import { sound } from '@pixi/sound';
+sound.add('crash', 'assets/crash.mp3');
+sound.add('baceLine', 'assets/baceLine.mp3');
+sound.add('levelUp', 'assets/levelUp.mp3');
+sound.add(`crashTwo`, 'assets/crashTwo.mp3');
+
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
     "https://pixijs.com/assets/webfont-loader/Dotrice-Regular.woff",
@@ -197,7 +203,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   );
   playGameText.y = (maxHeight - playGameText.getBounds().height) / 2 + 50;
   playGameText.x = (maxWidth - playGameText.getBounds().width) / 2;
-
+  sound.play('baceLine', { loop: true, volume: 0.2, speed: 0.7 });
   playGameText.visible = false;
   gameOverText.visible = false;
   mainTitleText.visible = false;
@@ -216,6 +222,8 @@ PIXI.Assets.loadBundle("fonts").then(() => {
 
 
   levelText.text = "level : " + 1;
+
+
 
   app.ticker.add(() => {
     if (gameState === "menu") {
@@ -285,6 +293,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       if (tor.isLevelEmpty) {
         transferTimer = 100;
         gameState = "avoid-spikes";
+        sound.play('levelUp', { loop: false, volume: 0.8, speed: 1, end: 2.8 });
       }
     }
     if (gameState === "avoid-spikes") {
@@ -294,6 +303,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
+      //sound.play('levelUp', {volume: 1, speed: 1, end:1});
 
       if (transferTimer <= 0) {
         transferTimer = 40;
@@ -304,6 +314,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     }
     if (gameState === "transfer") {
       tor.move();
+      //sound.play('levelUp', { loop: false, volume: 1, speed: 1 });
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
@@ -323,6 +334,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     if (gameState === "over") {
       gracz.visible = false;
       gameOverText.visible = true;
+      //sound.play('crashTwo', { speed: 0.5, end: 1, volume: 2 });
 
 
 
@@ -359,6 +371,8 @@ PIXI.Assets.loadBundle("fonts").then(() => {
 });
 
 
+
+
 function moveExplosions(explosions, stage) {
   explosions.forEach((element) => {
     element.move();
@@ -383,7 +397,7 @@ function checkCollisionPlayerOpponentsBullets(player, opponents, stage, explosio
         let wybuch = new Wybuch(tor, player.slot, player.distance);
         explosions.add(wybuch);
         stage.addChild(wybuch.graphics);
-
+        sound.play('crash', { volume: 1000, speed: 2, end: 1.5 });
         opponent.clearBullets();
         opponents.delete(opponent);
         stage.removeChild(opponent.graphics);
@@ -400,7 +414,7 @@ function checkCollisionPlayerOpponentsBullets(player, opponents, stage, explosio
           let wybuch = new Wybuch(tor, player.slot, player.distance);
           explosions.add(wybuch);
           stage.addChild(wybuch.graphics);
-
+          sound.play('crashTwo', { volume: 0.1, speed: 2, end: 1 });
           opponent.bullets.delete(ob);
           stage.removeChild(ob.graphics);
           ob.slot = -1;
@@ -421,7 +435,7 @@ function checkCollisionAllBullets(bullets, opponents, stage, explosions) {
             let wybuch = new Wybuch(tor, b.slot, b.distance);
             explosions.add(wybuch);
             stage.addChild(wybuch.graphics);
-
+            sound.play('crashTwo', { volume: 0.1, speed: 2, end: 1 });
             bullets.delete(b);
             stage.removeChild(b.graphics);
             b.slot = -1;
@@ -448,7 +462,7 @@ function checkCollisionBulletsNets(bullets, nets) {
           net.decreaseDistance();
           bullets.delete(bullet);
           app.stage.removeChild(bullet.graphics);
-
+          sound.play('crashTwo', { volume: 0.1, speed: 2, end: 1 });
           let wybuch = new Wybuch(tor, bullet.slot, bullet.distance);
           exposionSet.add(wybuch);
           app.stage.addChild(wybuch.graphics);
@@ -480,13 +494,17 @@ function checkCollision(player, opponents) {
         opponent.clearBullets();
         tankerTransformation(opponent, opponents);
         opponent.slot = -1;
-
+        sound.play('crashTwo', { volume: 0.1, speed: 2, end: 1 });
         player.bullets.delete(bullet);
         app.stage.removeChild(bullet.graphics);
       }
     });
   });
 }
+
+
+
+
 
 function tankerTransformation(opponent, opponents) {
   if (opponent instanceof Tankers) {
@@ -506,6 +524,8 @@ function levelUp() {
   console.log(`tor nr: ${tor.trackIndex}`);
   levelNumber++;
   levelText.text = "level : " + levelNumber;
+
+
 }
 /*
 function graczWybuch() {

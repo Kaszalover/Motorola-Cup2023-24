@@ -1,5 +1,7 @@
 import * as PIXI from "pixi.js";
 import { Pocisk } from "./pocisk";
+import { sound } from '@pixi/sound';
+sound.add(`shote`, 'assets/shote.mp3');
 
 export class Gracz {
   #graphic;
@@ -150,6 +152,7 @@ export class Gracz {
       let pocisk = new Pocisk(this.#currentSlot, this.#tor, 0);
       stage.addChild(pocisk.graphics);
       this.#bullets.add(pocisk);
+      sound.play('shote', { volume: 0.1, speed: 0.8 });
 
       pocisk = new Pocisk(this.#currentSlot, this.#tor, 0.2);
       stage.addChild(pocisk.graphics);
