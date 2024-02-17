@@ -1,8 +1,8 @@
 # MotorolaScienceCup2023
 
 
-# Uruchomienie gier
-## Instalacja 
+## Uruchomienie gier
+### Instalacja 
 aby odpalić gre należy wpisać do terminala => npm run start
 link do strony : 	http://localhost:8080/
 
