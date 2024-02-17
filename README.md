@@ -10,7 +10,9 @@ link do strony : 	http://localhost:8080/
 link do dysku z muzyką i grafiką do gier+:
 
 https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
+
  +zdjęcia szblonowe
+ 
 [Zdjęcia z procesu twożenia gry]([https://linktodocumentation](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing))
 
 # Asteroids - game
