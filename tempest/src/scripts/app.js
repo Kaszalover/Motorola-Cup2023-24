@@ -243,6 +243,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       tor.trackIndex = 0;
       levelText.text = "level : " + 1;
       tor.maxLevelOpponentsCount = 3;
+      xCount = 0;
     }
 
     if (gameState === "play") {
