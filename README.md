@@ -1,38 +1,38 @@
 # MotorolaScienceCup2023
 
 
-## Uruchomienie gier
-### Instalacja 
+### Uruchomienie gier
+#### Instalacja 
 aby odpalić gre należy wpisać do terminala => npm run start
 link do strony : 	http://localhost:8080/
 
-## O pzrebiegu tworzenia gier (+zdj)
+### O pzrebiegu tworzenia gier (+zdj)
  - [Link do dysku z muzyką i grafiką do gier](https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda)
 		 +zdjęcia szblonowe
  
  - [Zdjęcia z procesu twożenia gry](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing)
 
 # Asteroids - game
-## Przewodnik po klawiszach
+### Przewodnik po klawiszach
   | **strzałka w lewo <=**| obrót w lewo            |
   |:-----------------------|:------------------------|
   |**strzałka w prawo =>**|obrót w prawo            |
   |**strzałka w górę**     | poruszanie się do przodu|
   |**spacja**              |wystrzelenie pocisku     |
   
-## linki do wiadomości o Asteroids(reference):
+### linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
 
 
 # Tempest
-## Przewodnik po klawiszach
+### Przewodnik po klawiszach
   | **strzałka w lewo <=**| obrót w lewo             |
   |:-------------------|:-------------------------|
   |**strzałka w prawo =>**|obrót w prawo             |
   |**klawisz x**       | Uruchomienie Superzappera|
   |**spacja**          |wystrzelenie pocisku      |
   
-## linki do wiadomosci o Tempest :
+### linki do wiadomosci o Tempest :
 1)	https://www.mobygames.com/game/23846/tempest/screenshots/
 2)	https://strategywiki.org/wiki/Tempest/Gameplay
 3)	https://youtu.be/AiTgA3ZOoSo?feature=shared
@@ -41,7 +41,7 @@ link do strony : 	http://localhost:8080/
    
 # Battlezone
 
-## linki do Battlezone :
+### linki do Battlezone :
 1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
 2)	https://gamesnostalgia.com/game/battlezone_#download-section
 3)	https://videogamehistory.fandom.com/wiki/Battlezone
