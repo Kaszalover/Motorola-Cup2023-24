@@ -27,6 +27,7 @@ https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 # Tempest
 ## Przewodnik po klawiszach
   | **strzałka w lewo**| obrót w lewo             |
+  |:-------------------|:-------------------------|
   |**strzałka w prawo**|obrót w prawo             |
   |**klawisz x**       | Uruchomienie Superzappera|
   |**spacja**          |wystrzelenie pocisku      |
