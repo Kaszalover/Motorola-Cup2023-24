@@ -1,4 +1,4 @@
-# motorola-cup2023
+# MotorolaScienceCup2023
 
 
 # Uruchomienie gier
@@ -14,13 +14,15 @@ https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 
 # Asteroids - game
 
-gra (arteroids)	:
-    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
+## linki do wiadomości o Asteroids(reference):
+
+1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
 
 
 # Tempest
 
-linki do wiadomosci o Tempest :
+## linki do wiadomosci o Tempest :
+
 1)	https://www.mobygames.com/game/23846/tempest/screenshots/
 2)	https://strategywiki.org/wiki/Tempest/Gameplay
 3)	https://youtu.be/AiTgA3ZOoSo?feature=shared
@@ -29,7 +31,8 @@ linki do wiadomosci o Tempest :
    
 # Battlezone
 
-linko do Battlezone :
+## linki do Battlezone :
+
 1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
 2)	https://gamesnostalgia.com/game/battlezone_#download-section
 3)	https://videogamehistory.fandom.com/wiki/Battlezone
