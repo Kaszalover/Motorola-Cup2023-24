@@ -49,7 +49,7 @@ https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 5)	https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html
 6)	https://6502disassembly.com/va-battlezone/objects.html
 
-##[Zdjęcia z procesu twożenia gry]([https://linktodocumentation](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing))
+## [Zdjęcia z procesu twożenia gry]([https://linktodocumentation](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing))
 
 
 <h3 align="left">Languages and Tools:</h3>
