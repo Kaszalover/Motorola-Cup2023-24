@@ -7,8 +7,7 @@ aby odpalić gre należy wpisać do terminala => npm run start
 link do strony : 	http://localhost:8080/
 
 ## O pzrebiegu tworzenia gier (+zdj)
-link do dysku z muzyką i grafiką do gier+:
-
+link do dysku z muzyką i grafiką do gier:
 https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 
  +zdjęcia szblonowe
