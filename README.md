@@ -14,9 +14,13 @@ https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 
 # Asteroids - game
 ## Przewodnik po klawiszach
-  | strzałka w lewo | obrót w lewo  |
+  | **strzałka w lewo** | obrót w lewo  |
   |:---------------|:---------------|
-  |strzałka w prawo|obrót w prawo |
+  |**strzałka w prawo**|obrót w prawo |
+  |:---------------|:---------------|
+  |**strzałka w górę**| poruszanie się do przodu |
+  |:---------------|:---------------|
+  |**spacja**|wystrzelenie pocisku |
   
 ## linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
