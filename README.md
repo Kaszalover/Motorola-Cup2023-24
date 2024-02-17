@@ -6,11 +6,12 @@
 aby odpalić gre należy wpisać do terminala => npm run start
 link do strony : 	http://localhost:8080/
 
+## O pzrebiegu tworzenia gier (+zdj)
+*link do dysku z muzyką i grafiką do gier+:
 
-link do dysku z muzyką i grafiką :
-
-https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
-
+  https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
+  +zdjęcia szblonowe
+*[Zdjęcia z procesu twożenia gry]([https://linktodocumentation](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing))
 
 # Asteroids - game
 ## Przewodnik po klawiszach
@@ -49,7 +50,6 @@ https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda
 5)	https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html
 6)	https://6502disassembly.com/va-battlezone/objects.html
 
-## [Zdjęcia z procesu twożenia gry]([https://linktodocumentation](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing))
 
 
 <h3 align="left">Languages and Tools:</h3>
