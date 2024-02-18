@@ -125,9 +125,9 @@ let gracz = new Gracz(tor, zyciaText);
 app.stage.addChild(gracz.graphic);
 
 
-// new MotionBlurFilter([3, 13], 10),
+let blur = new MotionBlurFilter([3, 4], 10);
 
-//app.stage.filters = [zoomBlur];
+app.stage.filters = [blur];
 
 let levelText;
 levelText = new PIXI.Text(
