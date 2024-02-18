@@ -17,8 +17,8 @@ PIXI.Assets.addBundle("fonts", {
     'https://pixijs.com/assets/webfont-loader/Crosterian.woff2',
 });
 
-const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
-const maxHeight = 800;
+const app = new PIXI.Application({ antialias: true, width: 800, height: 600 });
+const maxHeight = 600;
 const minHeight = -50;
 const maxWidth = 800;
 const minWidth = -50;
@@ -31,6 +31,25 @@ let gameOverTimeout = 100;
 let exposionSet = new Set();
 let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
 app.stage.addChild(tor.graphics);
+
+
+let radar = new PIXI.Graphics();
+
+radar.lineStyle(1, 0xFFFFFF, 1);
+radar.drawCircle(400, 70, 60);
+radar.moveTo(400, 70);
+radar.lineTo(354, 30);
+radar.moveTo(400, 70);
+radar.lineTo(446, 30);
+radar.moveTo(340, 70);
+radar.lineTo(330, 70);
+radar.moveTo(460, 70);
+radar.lineTo(470, 70);
+radar.moveTo(400, 10);
+radar.lineTo(400, 0);
+radar.moveTo(400, 130);
+radar.lineTo(400, 140);
+app.stage.addChild(radar);
 
 document.addEventListener("keyup", (e) => {
   if (e.key === " " && gameState === "menu") {
@@ -48,8 +67,8 @@ document.addEventListener("keyup", (e) => {
 
 document.body.appendChild(app.view);
 
-let gracz = new Gracz(tor);
-app.stage.addChild(gracz.graphic);
+// let gracz = new Gracz(tor);
+// app.stage.addChild(gracz.graphic);
 
 // new MotionBlurFilter([3, 13], 10),
 //app.stage.filters = [zoomBlur];
@@ -65,7 +84,7 @@ zyciaText = new PIXI.Text(
 )
 zyciaText.y = 50;
 zyciaText.x = minWidth + zyciaText.getBounds().width - 10;
-gracz.zyciaText = zyciaText;
+//gracz.zyciaText = zyciaText;
 
 
 let scoreText, mainTitleText, gameOverText, playGameText;
