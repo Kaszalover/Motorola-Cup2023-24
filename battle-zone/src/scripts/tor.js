@@ -2,7 +2,7 @@ import * as PIXI from "pixi.js";
 import * as MathCalc from "./mathCalculations.js";
 import { Vec3, Matrix4 } from "@jingwood/graphics-math";
 import { VectorsData } from "./vectorsData.js";
-import { Net } from "./net";
+import { Landscape } from "./landscape.js";
 
 export class Tor {
   #graphics;
@@ -16,6 +16,9 @@ export class Tor {
   #stage;
   #opponents = new Set();
   #currentColor = 0x11bb11;
+
+  #landscape;
+
   #timerFlicking = 0;
   #levelUp;
 
@@ -37,8 +40,10 @@ export class Tor {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
     this.#graphics = new PIXI.Graphics();
     this.#stage = stage;
-
     this.generateArena();
+
+    this.#landscape = new Landscape();
+    stage.addChild(this.#landscape.graphics);
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") {
@@ -143,6 +148,7 @@ export class Tor {
     if (zDist < 0) {
       return;
     }
+
     graphics.lineStyle(1, this.#currentColor, 0.8);
     currentVector.forEach((surface) => {
       surface.forEach((v, index) => {
@@ -153,7 +159,7 @@ export class Tor {
         v1.y += 0.5;
         let p = MathCalc.multPointMatrix(v1, cameraView);
         p.x = (p.x + 1) * 0.5 * 800;
-        p.y = (1 - (p.y + 1) * 0.5) * 800;
+        p.y = (1 - (p.y + 1) * 0.5) * 800 - 150;
         if (index == 0) {
           graphics.moveTo(p.x, p.y);
           return;
@@ -171,7 +177,7 @@ export class Tor {
           v1.y += 0.5;
           p = MathCalc.multPointMatrix(v1, cameraView);
           p.x = (p.x + 1) * 0.5 * 800;
-          p.y = (1 - (p.y + 1) * 0.5) * 800;
+          p.y = (1 - (p.y + 1) * 0.5) * 800 - 150;
           graphics.lineTo(p.x, p.y);
         }
       });
@@ -191,6 +197,7 @@ export class Tor {
   }
 
   move() {
+    this.#landscape.move(this.#playerRotation);
     this.#graphics.clear();
     this.#cameraRotation += 0.01;
     this.#objectRotation++;
@@ -225,7 +232,6 @@ export class Tor {
       renderedObject++;
       this.drawObject(this.#graphics, e.geometry, p);
     });
-    console.log("rendered:" + renderedObject);
     this.#graphics.x = 0; //this.#position.x;
     this.#graphics.y = 0; //this.#position.y;
   }
