@@ -18,13 +18,13 @@ sound.add(`crashTwo`, 'assets/crashTwo.mp3');
 
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
-    "https://pixijs.com/assets/webfont-loader/Dotrice-Regular.woff",
+    "assets/dotriceRegular.woff",
 
   "Lineal":
-    "https://pixijs.com/assets/webfont-loader/Lineal.otf",
+    "assets/Lineal.otf",
 
   "Crosterian":
-    'https://pixijs.com/assets/webfont-loader/Crosterian.woff2',
+    'assets/Crosterian.woff2',
 });
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });

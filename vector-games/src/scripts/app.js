@@ -19,7 +19,7 @@ sound.add('levelUp', 'assets/levelUp.mp3');
 
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
-    "https://pixijs.com/assets/webfont-loader/Dotrice-Regular.woff",
+    "assets/Dotrice-Regular.woff",
 });
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 800 });
