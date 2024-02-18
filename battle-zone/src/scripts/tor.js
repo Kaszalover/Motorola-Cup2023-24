@@ -4,6 +4,7 @@ import { Vec3, Matrix4 } from "@jingwood/graphics-math";
 import { VectorsData } from "./vectorsData.js";
 import { Landscape } from "./landscape.js";
 import { Hud } from "./hud.js";
+import { tan } from "mathjs";
 
 export class Tor {
   #graphics;
@@ -20,6 +21,8 @@ export class Tor {
 
   #landscape;
   #hud;
+  #ufo;
+  #tank;
 
   #timerFlicking = 0;
   #levelUp;
@@ -27,7 +30,7 @@ export class Tor {
   #tankOne = VectorsData[0];
   #radar = VectorsData[1];
   #rocket = VectorsData[2];
-  #ufo = VectorsData[3];
+  #ufoGeometry = VectorsData[3];
   #tankTwo = VectorsData[4];
   #blockOne = VectorsData[5];
   #blockTwo = VectorsData[6];
@@ -44,6 +47,16 @@ export class Tor {
     this.#stage = stage;
     this.generateArena();
 
+    this.#tank = {
+      geometry: this.#tankOne,
+      position: new Vec3(100, 0, 100),
+      //direction: true
+    }
+    this.#ufo = {
+      geometry: this.#ufoGeometry,
+      position: new Vec3(100, 0, 100),
+      direction: true
+    };
     this.#landscape = new Landscape();
     stage.addChild(this.#landscape.graphics);
     this.#hud = new Hud();
@@ -207,6 +220,7 @@ export class Tor {
     this.#cameraRotation += 0.01;
     this.#objectRotation++;
 
+
     let mr = new Matrix4().loadIdentity();
     mr.rotateY(this.#objectRotation * 4);
     let radar = this.calculateGeometry(
@@ -226,6 +240,13 @@ export class Tor {
     mr = new Matrix4().loadIdentity();
     mr.rotateY(this.#playerRotation);
 
+    let tr = new Matrix4().loadIdentity();
+    tr.rotateY(-this.#playerRotation);
+
+
+    this.drawUfo(mr);
+    this.drawTank(mr);
+
     this.#arena.forEach((e) => {
       let p = new Vec3(e.x, e.y, e.z);
       p = p.sub(this.#playerPosition);
@@ -234,11 +255,100 @@ export class Tor {
         return;
       }
 
+      let eRotated = this.calculateGeometry(e.geometry, new Vec3(0, 0, 0), tr, false);
+
       renderedObject++;
-      this.drawObject(this.#graphics, e.geometry, p);
+      this.drawObject(this.#graphics, eRotated, p);
     });
     this.#graphics.x = 0; //this.#position.x;
     this.#graphics.y = 0; //this.#position.y;
+  }
+
+  drawUfo(mr) {
+    let p1 = new Vec3(
+      Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
+      0,
+      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 5);
+    let p2 = new Vec3(
+      Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -105,
+      0,
+      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 105);
+
+    let pu = new Vec3(this.#ufo.position);
+
+    let pt = p1;
+    if (this.#ufo.direction) {
+      pt = p2;
+    }
+
+    let ditance = pt.sub(pu);
+    if (ditance.length() < 3) {
+      this.#ufo.direction = !this.#ufo.direction;
+    }
+    let moveVector = ditance.normalize().mul(0.1);
+    this.#ufo.position = this.#ufo.position.add(moveVector);
+
+
+
+    let p = new Vec3(this.#ufo.position);
+    p = p.sub(this.#playerPosition);
+    p = p.mulMat(mr);
+    if (p.z >= 5) {
+      let mr = new Matrix4().loadIdentity();
+      mr.rotateY(this.#objectRotation * 4);
+      let ufoRotated = this.calculateGeometry(
+        this.#ufo.geometry,
+        new Vec3(0, 50, 0),
+        mr
+      );
+      this.drawObject(this.#graphics, ufoRotated, p);
+    }
+
+  }
+
+  drawTank(mr) {
+    let p1 = new Vec3(
+      Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
+      0,
+      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 5);
+    let p2 = new Vec3(
+      Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -105,
+      0,
+      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 105);
+
+    let pu = new Vec3(this.#tank.position);
+
+    let pt = p1;
+    if (this.#tank.direction) {
+      pt = p2;
+    }
+
+    let ditance = pt.sub(pu);
+    if (ditance.length() < 3) {
+      //this.#tank.direction = !this.#ufo.direction;
+    }
+    let moveVector = ditance.normalize().mul(0.1);
+    // this.#ufo.position = this.#ufo.position.add(moveVector);
+
+    let tr = new Matrix4().loadIdentity();
+    tr.rotateY(-this.#playerRotation);
+    let tankRotated = this.calculateGeometry(this.#tank.geometry, new Vec3(0, 0, 0), tr, false);
+
+
+    let p = new Vec3(this.#tank.position);
+    p = p.sub(this.#playerPosition);
+    p = p.mulMat(mr);
+    if (p.z >= 5) {
+      let mr = new Matrix4().loadIdentity();
+      mr.rotateY(this.#objectRotation * 4);
+      // let tankRotated = this.calculateGeometry(
+      //   this.#ufo.geometry,
+      //   new Vec3(0, 50, 0),
+      //   mr
+      // );
+      this.drawObject(this.#graphics, tankRotated, p);
+    }
+
   }
 
   get graphics() {
