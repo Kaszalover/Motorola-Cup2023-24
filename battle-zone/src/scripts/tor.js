@@ -3,6 +3,7 @@ import * as MathCalc from "./mathCalculations.js";
 import { Vec3, Matrix4 } from "@jingwood/graphics-math";
 import { VectorsData } from "./vectorsData.js";
 import { Landscape } from "./landscape.js";
+import { Hud } from "./hud.js";
 
 export class Tor {
   #graphics;
@@ -18,6 +19,7 @@ export class Tor {
   #currentColor = 0x11bb11;
 
   #landscape;
+  #hud;
 
   #timerFlicking = 0;
   #levelUp;
@@ -44,6 +46,8 @@ export class Tor {
 
     this.#landscape = new Landscape();
     stage.addChild(this.#landscape.graphics);
+    this.#hud = new Hud();
+    stage.addChild(this.#hud.graphics);
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") {
@@ -198,6 +202,7 @@ export class Tor {
 
   move() {
     this.#landscape.move(this.#playerRotation);
+    this.#hud.move();
     this.#graphics.clear();
     this.#cameraRotation += 0.01;
     this.#objectRotation++;
