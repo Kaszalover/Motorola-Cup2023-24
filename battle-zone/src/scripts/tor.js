@@ -202,7 +202,7 @@ export class Tor {
 
   move() {
     this.#landscape.move(this.#playerRotation);
-    this.#hud.move();
+    this.#hud.move("damage");
     this.#graphics.clear();
     this.#cameraRotation += 0.01;
     this.#objectRotation++;
