@@ -17,7 +17,7 @@ export class Tor {
   #tracks;
   #stage;
   #opponents = new Set();
-  #currentColor = 0x11bb11;
+  #currentColor =  0xFF22FF;
 
   #landscape;
   #hud;
@@ -246,6 +246,7 @@ export class Tor {
 
     this.drawUfo(mr);
     this.drawTank(mr);
+    this.#currentColor = 0xFF22FF;
 
     this.#arena.forEach((e) => {
       let p = new Vec3(e.x, e.y, e.z);
@@ -264,7 +265,10 @@ export class Tor {
     this.#graphics.y = 0; //this.#position.y;
   }
 
+  
+
   drawUfo(mr) {
+    this.#currentColor = 0xFFFFFF;
     let p1 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
       0,
@@ -307,6 +311,7 @@ export class Tor {
   }
 
   drawTank(mr) {
+    this.#currentColor = 0xFFFFFF;
     let p1 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
       0,
