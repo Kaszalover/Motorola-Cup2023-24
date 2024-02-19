@@ -41,6 +41,16 @@ link do strony : 	http://localhost:8080/
    
 # Battlezone
 
+### Przewodnik po klawiszach
+  | **strzałka w lewo**| obrót w lewo            |
+  |:-------------------|:------------------------|
+  |**strzałka w prawo**|obrót w prawo            |
+  |**strzałka w górę** | poruszanie się do przodu|
+  |**strzałka w dòl**  |wystrzelenie pocisku     |
+	|:-------------------|:------------------------|
+  |**spacja**          |wystrzelenie pocisku     |
+	
+
 ### linki do Battlezone :
 1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
 2)	https://gamesnostalgia.com/game/battlezone_#download-section
