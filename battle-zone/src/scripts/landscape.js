@@ -16,7 +16,7 @@ export class Landscape {
     }
 
     buildGeometry(graphics, offsetX) {
-        graphics.lineStyle(0.5, 0xFF22FF, 0.8);
+        graphics.lineStyle(0.3, 0xFF22FF, 0.8);
 
         this.vectors.forEach((multiLine) => {
             multiLine.forEach((p, index) => {

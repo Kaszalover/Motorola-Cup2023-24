@@ -17,7 +17,8 @@ export class Tor {
   #tracks;
   #stage;
   #opponents = new Set();
-  #currentColor =  0xFF22FF;
+  #currentColor = 0xFF22FF;
+  #keyMap = {};
 
   #landscape;
   #hud;
@@ -62,32 +63,28 @@ export class Tor {
     this.#hud = new Hud();
     stage.addChild(this.#hud.graphics);
 
+    let localKeyMap = this.#keyMap;
+
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") {
-        this.#playerRotation -= 0.5;
-        return;
-      }
-      if (e.key === "ArrowRight") {
-        this.#playerRotation += 0.5;
-        return;
-      }
-      if (e.key === "ArrowUp") {
-        let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
-        let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
-        console.log(`x: ${x} z: ${z} r: ${this.#playerRotation}`);
-        this.#playerPosition.x += x;
-        this.#playerPosition.z += z;
-        return;
-      }
-      if (e.key === "ArrowDown") {
-        let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * 1;
-        let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * -1;
-        this.#playerPosition.x += x;
-        this.#playerPosition.z += z;
-        return;
-      }
+      localKeyMap[e.key] = true;
+    });
+
+    document.addEventListener("keyup", (e) => {
+      localKeyMap[e.key] = false;
     });
   }
+
+
+
+  readKeyPress(key) {
+    if (this.#keyMap[key]) {
+      return true;
+    }
+    return false;
+  }
+
+
 
   generateArena() {
     this.#arena.clear();
@@ -263,9 +260,34 @@ export class Tor {
     });
     this.#graphics.x = 0; //this.#position.x;
     this.#graphics.y = 0; //this.#position.y;
+
+    if (this.readKeyPress("ArrowLeft")) {
+      this.#playerRotation -= 0.5;
+      return;
+    }
+    if (this.readKeyPress("ArrowRight")) {
+      this.#playerRotation += 0.5;
+      return;
+    }
+    if (this.readKeyPress("ArrowUp")) {
+      let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
+      let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
+      console.log(`x: ${x} z: ${z} r: ${this.#playerRotation}`);
+      this.#playerPosition.x += x;
+      this.#playerPosition.z += z;
+      return;
+    }
+    if (this.readKeyPress("ArrowDown")) {
+      let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * 1;
+      let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * -1;
+      this.#playerPosition.x += x;
+      this.#playerPosition.z += z;
+      return;
+    }
+
   }
 
-  
+
 
   drawUfo(mr) {
     this.#currentColor = 0xFFFFFF;
