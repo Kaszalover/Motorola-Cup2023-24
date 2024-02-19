@@ -1,4 +1,4 @@
-# MotorolaScienceCup2023
+# MotorolaScienceCup2023/24
 
 
 ## Uruchomienie gier
@@ -46,7 +46,7 @@ link do strony : 	http://localhost:8080/
   |:-------------------|:------------------------|
   |**strzałka w prawo**|obrót w prawo            |
   |**strzałka w górę** | poruszanie się do przodu|
-  |**strzałka w dòl**  |wystrzelenie pocisku     |
+  |**strzałka w dòl**  | poruszanie się do tyłu	 |
   |**spacja**          |wystrzelenie pocisku     |
 	
 
