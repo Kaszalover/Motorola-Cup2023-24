@@ -104,9 +104,7 @@ export class Tor {
 
       this.#arena.add({
         geometry: possibleElements[elementIndex],
-        x: x,
-        z: z,
-        y: -10,
+        position: new Vec3(x, -10, z)
       });
     }
   }
@@ -246,10 +244,10 @@ export class Tor {
     this.#currentColor = 0xFF22FF;
 
     this.#arena.forEach((e) => {
-      let p = new Vec3(e.x, e.y, e.z);
+      let p = new Vec3(e.position);
       p = p.sub(this.#playerPosition);
       p = p.mulMat(mr);
-      if (p.z < 5) {
+      if (p.z < 3) {
         return;
       }
 
@@ -270,9 +268,25 @@ export class Tor {
     if (this.readKeyPress("ArrowUp")) {
       let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
       let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
-      console.log(`x: ${x} z: ${z} r: ${this.#playerRotation}`);
-      this.#playerPosition.x += x;
-      this.#playerPosition.z += z;
+
+      let xc = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -2.5;
+      let zc = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 2.5;
+
+      let newPosition = this.#playerPosition.add(new Vec3(xc, 0, zc));
+      if (!this.collisionRockCheck(newPosition)) {
+        this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, z));
+      } else {
+        newPosition = this.#playerPosition.add(new Vec3(xc, 0, 0));
+        if (!this.collisionRockCheck(newPosition)) {
+          this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, 0));
+        } else {
+          newPosition = this.#playerPosition.add(new Vec3(0, 0, zc));
+          if (!this.collisionRockCheck(newPosition)) {
+            this.#playerPosition = this.#playerPosition.add(new Vec3(0, 0, z));
+          }
+        }
+
+      }
     }
     if (this.readKeyPress("ArrowDown")) {
       let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * 1;
@@ -293,7 +307,20 @@ export class Tor {
 
   }
 
-
+  collisionRockCheck(position) {
+    let collided = false;
+    position = new Vec3(position);
+    position.y = -10;
+    this.#arena.forEach((rock) => {
+      if (collided) {
+        return;
+      }
+      if (position.sub(rock.position).length() < 2) {
+        collided = true;
+      }
+    });
+    return collided;
+  }
 
   drawUfo(mr) {
     this.#currentColor = 0xFFFFFF;
