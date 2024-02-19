@@ -263,11 +263,9 @@ export class Tor {
 
     if (this.readKeyPress("ArrowLeft")) {
       this.#playerRotation -= 0.5;
-      return;
     }
     if (this.readKeyPress("ArrowRight")) {
       this.#playerRotation += 0.5;
-      return;
     }
     if (this.readKeyPress("ArrowUp")) {
       let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
@@ -275,14 +273,22 @@ export class Tor {
       console.log(`x: ${x} z: ${z} r: ${this.#playerRotation}`);
       this.#playerPosition.x += x;
       this.#playerPosition.z += z;
-      return;
     }
     if (this.readKeyPress("ArrowDown")) {
       let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * 1;
       let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * -1;
       this.#playerPosition.x += x;
       this.#playerPosition.z += z;
-      return;
+    }
+
+    let radarPoint = this.#tank.position.sub(this.#playerPosition);
+    radarPoint = radarPoint.div(300).mul(60);
+    let radarRotation = new Matrix4(Matrix4.Identity);
+    radarRotation.rotateY(this.#playerRotation - 180);
+    radarPoint = radarPoint.mulMat(radarRotation);
+    if (radarPoint.length() < 65) {
+      this.#graphics.lineStyle(4, 0xFFFFFF, 1);
+      this.#graphics.drawCircle(400 + radarPoint.x, 70 + radarPoint.z, 1.5);
     }
 
   }
