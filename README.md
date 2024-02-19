@@ -47,7 +47,6 @@ link do strony : 	http://localhost:8080/
   |**strzałka w prawo**|obrót w prawo            |
   |**strzałka w górę** | poruszanie się do przodu|
   |**strzałka w dòl**  |wystrzelenie pocisku     |
-	|:-------------------|:------------------------|
   |**spacja**          |wystrzelenie pocisku     |
 	
 
