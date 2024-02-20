@@ -14,23 +14,23 @@ link do strony : 	http://localhost:8080/
 
 # Asteroids - game
 ### Przewodnik po klawiszach
-  | **strzałka w lewo <=**| obrót w lewo            |
-  |:-----------------------|:------------------------|
-  |**strzałka w prawo =>**|obrót w prawo            |
-  |**strzałka w górę**     | poruszanie się do przodu|
-  |**spacja**              |wystrzelenie pocisku     |
+  | **strzałka w lewo**| obrót w lewo            |
+  |:-------------------|:------------------------|
+  |**strzałka w prawo**|obrót w prawo            |
+  |**strzałka w górę** | poruszanie się do przodu|
+  |**spacja**          |wystrzelenie pocisku     |
 
 
-### Tworzenie gray:
+### Tworzenie gry:
 - [x] stworzenie garfiki(gracz, asteroidy, ufo, wybuch, pocisk)
 - [x] dodanie ruchu do gry-poruszanie statkiem za pomocą klawiszy
-- [ ] dodanie funkcji losującej rodzaj i wielkość asteroidy(+wprowadzenie ruchu asteroidy)
-- [ ] dodanie poruszającego się ufo
-- [ ] dodanie strzelania (ufo,gracz)
-- [ ] stworzenie funkcji sprtawdzającej koliz na podstawie Boud boxów(+dodanie wybuchów )
-- [ ] wykończenie gry => stworzenie menu, dodanie muzyki, nałorzenie filtra 
-- [ ]  dodanie punktacji i żyć
-- [ ]  ulepszenie funkcji losującej asteroidy tak by utworzyć levele
+- [x] dodanie funkcji losującej rodzaj i wielkość asteroidy(+wprowadzenie ruchu asteroidy)
+- [x] dodanie poruszającego się ufo
+- [x] dodanie strzelania (ufo,gracz)
+- [x] stworzenie funkcji sprtawdzającej koliz na podstawie Boud boxów(+dodanie wybuchów )
+- [x] wykończenie gry => stworzenie menu, dodanie muzyki nagranej przez olę, nałorzenie filtra(blur)
+- [x]  dodanie punktacji i żyć
+- [x]  ulepszenie funkcji losującej asteroidy tak by utworzyć levele
   
 ### linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
@@ -38,17 +38,20 @@ link do strony : 	http://localhost:8080/
 
 # Tempest
 ### Przewodnik po klawiszach
-  | **strzałka w lewo <=**| obrót w lewo             |
+  | **strzałka w lewo**| obrót w lewo             |
   |:-------------------|:-------------------------|
-  |**strzałka w prawo =>**|obrót w prawo             |
+  |**strzałka w prawo**|obrót w prawo             |
   |**klawisz x**       | Uruchomienie Superzappera|
   |**spacja**          |wystrzelenie pocisku      |
+
+  ### Tworzenie gry:
   
-### linki do wiadomosci o Tempest :
-1)	https://www.mobygames.com/game/23846/tempest/screenshots/
-2)	https://strategywiki.org/wiki/Tempest/Gameplay
-3)	https://youtu.be/AiTgA3ZOoSo?feature=shared
-4)	https://youtu.be/AMto2HJJSSA?si=r-r6ywOCELkQBW1G
+  
+  ### linki do wiadomosci o Tempest :
+ 1)	https://www.mobygames.com/game/23846/tempest/screenshots/
+ 2)	https://strategywiki.org/wiki/Tempest/Gameplay
+ 3)	https://youtu.be/AiTgA3ZOoSo?feature=shared
+ 4)	https://youtu.be/AMto2HJJSSA?si=r-r6ywOCELkQBW1G
 
    
 # Battlezone
@@ -62,13 +65,13 @@ link do strony : 	http://localhost:8080/
   |**spacja**          |wystrzelenie pocisku     |
 	
 
-### linki do Battlezone :
-1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
-2)	https://gamesnostalgia.com/game/battlezone_#download-section
-3)	https://videogamehistory.fandom.com/wiki/Battlezone
-4)	https://thegamehoard.com/2020/03/26/battlezone-arcade/
-5)	https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html
-6)	https://6502disassembly.com/va-battlezone/objects.html
+  ### linki do Battlezone :
+ 1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
+ 2)	https://gamesnostalgia.com/game/battlezone_#download-section
+ 3)	https://videogamehistory.fandom.com/wiki/Battlezone
+ 4)	https://thegamehoard.com/2020/03/26/battlezone-arcade/
+ 5)	https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html
+ 6)	https://6502disassembly.com/va-battlezone/objects.html
 
 
 
