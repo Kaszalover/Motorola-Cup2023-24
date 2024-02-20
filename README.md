@@ -19,6 +19,18 @@ link do strony : 	http://localhost:8080/
   |**strzałka w prawo =>**|obrót w prawo            |
   |**strzałka w górę**     | poruszanie się do przodu|
   |**spacja**              |wystrzelenie pocisku     |
+
+
+### Tworzenie gray:
+- [x] stworzenie garfiki(gracz, asteroidy, ufo, wybuch, pocisk)
+- [x] dodanie ruchu do gry-poruszanie statkiem za pomocą klawiszy
+- [ ] dodanie funkcji losującej rodzaj i wielkość asteroidy(+wprowadzenie ruchu asteroidy)
+- [ ] dodanie poruszającego się ufo
+- [ ] dodanie strzelania (ufo,gracz)
+- [ ] stworzenie funkcji sprtawdzającej koliz na podstawie Boud boxów(+dodanie wybuchów )
+- [ ] wykończenie gry => stworzenie menu, dodanie muzyki, nałorzenie filtra 
+- [ ]  dodanie punktacji i żyć
+- [ ]  ulepszenie funkcji losującej asteroidy tak by utworzyć levele
   
 ### linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
