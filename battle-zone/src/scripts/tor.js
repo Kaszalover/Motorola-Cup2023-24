@@ -24,6 +24,8 @@ export class Tor {
   #hud;
   #ufo;
   #tank;
+  #reloadTime = 50;
+  #bullet;
 
   #timerFlicking = 0;
   #levelUp;
@@ -52,7 +54,7 @@ export class Tor {
       geometry: this.#tankOne,
       position: new Vec3(100, 0, 100),
       //direction: true
-    }
+    };
     this.#ufo = {
       geometry: this.#ufoGeometry,
       position: new Vec3(100, 0, 100),
@@ -64,6 +66,13 @@ export class Tor {
     stage.addChild(this.#hud.graphics);
 
     let localKeyMap = this.#keyMap;
+
+    this.#bullet = {
+      position: new Vec3(0, 0, 0),
+      geometry: [],
+      direction: new Vec3(0, 0, 0),
+      visible: false
+    };
 
 
     document.addEventListener("keydown", (e) => {
@@ -214,7 +223,7 @@ export class Tor {
     this.#graphics.clear();
     this.#cameraRotation += 0.01;
     this.#objectRotation++;
-
+    this.#reloadTime = this.#reloadTime > 0 ? this.#reloadTime - 1 : this.#reloadTime;
 
     let mr = new Matrix4().loadIdentity();
     mr.rotateY(this.#objectRotation * 4);
@@ -241,7 +250,14 @@ export class Tor {
 
     this.drawUfo(mr);
     this.drawTank(mr);
+    this.drawBullets(mr);
     this.#currentColor = 0xFF22FF;
+    if (this.#bullet.visible) {
+      this.#bullet.position = this.#bullet.position.add(this.#bullet.direction);
+      if (this.#bullet.position.sub(this.#playerPosition).length() > 200) {
+        this.#bullet.visible = false;
+      }
+    }
 
     this.#arena.forEach((e) => {
       let p = new Vec3(e.position);
@@ -294,6 +310,23 @@ export class Tor {
       this.#playerPosition.x += x;
       this.#playerPosition.z += z;
     }
+    if (this.readKeyPress(" ") && this.#reloadTime === 0) {
+      console.log("shot")
+      this.#reloadTime = 50;
+      this.#bullet.position = new Vec3(this.#playerPosition);
+      this.#bullet.visible = true;
+      let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
+      let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
+      this.#bullet.position.x += x * 3;
+      this.#bullet.position.z += z * 3;
+      this.#bullet.position.y = -50;
+      this.#bullet.direction.x = x;
+      this.#bullet.direction.z = z;
+
+    }
+
+
+
 
     let radarPoint = this.#tank.position.sub(this.#playerPosition);
     radarPoint = radarPoint.div(300).mul(60);
@@ -307,6 +340,70 @@ export class Tor {
 
   }
 
+  drawBullets(mr) {
+    if (!this.#bullet.visible) {
+      return;
+    }
+
+    let p = new Vec3(this.#bullet.position);
+    p = p.sub(this.#playerPosition);
+    p = p.mulMat(mr);
+
+    this.drawObject(this.#graphics, [
+      [
+        { x: -5, y: 40, z: 0 },
+        { x: 5, y: 40, z: 0 },
+        { x: 5, y: 50, z: 0 },
+        { x: -5, y: 50, z: 0 },
+      ],
+      [
+        { x: -5, y: 40, z: 0 },
+        { x: 0, y: 45, z: 5 },
+        { x: 5, y: 40, z: 0 },
+      ],
+      [
+        { x: 5, y: 40, z: 0 },
+        { x: 0, y: 45, z: 5 },
+        { x: 5, y: 50, z: 0 },
+      ],
+      [
+        { x: 5, y: 50, z: 0 },
+        { x: 0, y: 45, z: 5 },
+        { x: -5, y: 50, z: 0 },
+      ],
+      [
+        { x: -5, y: 50, z: 0 },
+        { x: 0, y: 45, z: 5 },
+        { x: -5, y: 40, z: 0 },
+      ]
+    ], p);
+
+    // let cameraView = new Matrix4(Matrix4.Identity);
+    // MathCalc.initProjectionMatrix(120, 0.1, 200, cameraView);
+    // let mr = new Matrix4().loadIdentity();
+    // mr.rotateZ(180);
+
+    // let zDist = this.#bullet.position.z;
+    // let xDist = this.#bullet.position.x;
+    // console.log(`${p}`);
+    // // if (zDist < 0) {
+    // //   return;
+    // // }
+
+    // this.#graphics.lineStyle(1, this.#currentColor, 0.8);
+    // let v1 = new Vec3(0 / 90, 10 / 90, 0);
+    // v1 = v1.mulMat(mr);
+    // v1.z += zDist;
+    // v1.x += xDist;
+    // v1.y += 0.5;
+
+    // p = MathCalc.multPointMatrix(v1, cameraView);
+    // p.x = (p.x + 1) * 0.5 * 800;
+    // p.y = (1 - (p.y + 1) * 0.5) * 800 - 150;
+
+    // this.#graphics.drawRect(p.x, p.y, 10, 10);
+    // console.log(`x:${p.x}, y: ${p.y}`);
+  }
   collisionRockCheck(position) {
     let collided = false;
     position = new Vec3(position);
