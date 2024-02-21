@@ -230,6 +230,7 @@ export class Tor {
     this.#cameraRotation += 0.01;
     this.#objectRotation++;
     this.#reloadTime = this.#reloadTime > 0 ? this.#reloadTime - 1 : this.#reloadTime;
+    this.collisionTankAndUfo(this.#bullet.position, 1.5);
 
     let mr = new Matrix4().loadIdentity();
     mr.rotateY(this.#objectRotation * 4);
@@ -409,6 +410,21 @@ export class Tor {
     return collided;
   }
 
+  collisionTankAndUfo(position, sensitiveRadius) {
+    position = new Vec3(position);
+    position.y = 0;
+    if (this.#tank.position.sub(position).length() < sensitiveRadius) {
+      console.log("trafiony czolg");
+      return true;
+    }
+    if (this.#ufo.position.sub(position).length() < sensitiveRadius) {
+      console.log("trafione ufo");
+      return true;
+    }
+  }
+
+
+
   drawUfo(mr) {
     this.#currentColor = 0xFFFFFF;
     let p1 = new Vec3(
@@ -499,7 +515,7 @@ export class Tor {
   }
 
   drawExposion(mr) {
-    if(!this.#explosion.visible) {
+    if (!this.#explosion.visible) {
       return;
     }
     this.#explosion.couter++;
