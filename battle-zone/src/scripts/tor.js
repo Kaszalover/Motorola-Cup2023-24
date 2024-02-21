@@ -26,6 +26,7 @@ export class Tor {
   #tank;
   #reloadTime = 50;
   #bullet;
+  #explosion;
 
   #timerFlicking = 0;
   #levelUp;
@@ -59,6 +60,11 @@ export class Tor {
       geometry: this.#ufoGeometry,
       position: new Vec3(100, 0, 100),
       direction: true
+    };
+    this.#explosion = {
+      position: new Vec3(0, 0, 0),
+      visible: false,
+      couter: 0
     };
     this.#landscape = new Landscape();
     stage.addChild(this.#landscape.graphics);
@@ -248,6 +254,7 @@ export class Tor {
     tr.rotateY(-this.#playerRotation);
 
 
+    this.drawExposion(mr);
     this.drawUfo(mr);
     this.drawTank(mr);
     this.drawBullets(mr);
@@ -289,15 +296,15 @@ export class Tor {
       let zc = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 2.5;
 
       let newPosition = this.#playerPosition.add(new Vec3(xc, 0, zc));
-      if (!this.collisionRockCheck(newPosition)) {
+      if (!this.collisionRockCheck(newPosition, 2)) {
         this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, z));
       } else {
         newPosition = this.#playerPosition.add(new Vec3(xc, 0, 0));
-        if (!this.collisionRockCheck(newPosition)) {
+        if (!this.collisionRockCheck(newPosition, 2)) {
           this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, 0));
         } else {
           newPosition = this.#playerPosition.add(new Vec3(0, 0, zc));
-          if (!this.collisionRockCheck(newPosition)) {
+          if (!this.collisionRockCheck(newPosition, 2)) {
             this.#playerPosition = this.#playerPosition.add(new Vec3(0, 0, z));
           }
         }
@@ -320,8 +327,8 @@ export class Tor {
       this.#bullet.position.x += x * 3;
       this.#bullet.position.z += z * 3;
       this.#bullet.position.y = -50;
-      this.#bullet.direction.x = x;
-      this.#bullet.direction.z = z;
+      this.#bullet.direction.x = x * 2;
+      this.#bullet.direction.z = z * 2;
 
     }
 
@@ -342,6 +349,15 @@ export class Tor {
 
   drawBullets(mr) {
     if (!this.#bullet.visible) {
+      return;
+    }
+
+    if (this.collisionRockCheck(this.#bullet.position, 1)) {
+      console.log("wybuch o skale");
+      this.#explosion.position = new Vec3(this.#bullet.position);
+      this.#explosion.visible = true;
+      this.#explosion.couter = 0;
+      this.#bullet.visible = false;
       return;
     }
 
@@ -377,34 +393,8 @@ export class Tor {
         { x: -5, y: 40, z: 0 },
       ]
     ], p);
-
-    // let cameraView = new Matrix4(Matrix4.Identity);
-    // MathCalc.initProjectionMatrix(120, 0.1, 200, cameraView);
-    // let mr = new Matrix4().loadIdentity();
-    // mr.rotateZ(180);
-
-    // let zDist = this.#bullet.position.z;
-    // let xDist = this.#bullet.position.x;
-    // console.log(`${p}`);
-    // // if (zDist < 0) {
-    // //   return;
-    // // }
-
-    // this.#graphics.lineStyle(1, this.#currentColor, 0.8);
-    // let v1 = new Vec3(0 / 90, 10 / 90, 0);
-    // v1 = v1.mulMat(mr);
-    // v1.z += zDist;
-    // v1.x += xDist;
-    // v1.y += 0.5;
-
-    // p = MathCalc.multPointMatrix(v1, cameraView);
-    // p.x = (p.x + 1) * 0.5 * 800;
-    // p.y = (1 - (p.y + 1) * 0.5) * 800 - 150;
-
-    // this.#graphics.drawRect(p.x, p.y, 10, 10);
-    // console.log(`x:${p.x}, y: ${p.y}`);
   }
-  collisionRockCheck(position) {
+  collisionRockCheck(position, sensitiveRadius) {
     let collided = false;
     position = new Vec3(position);
     position.y = -10;
@@ -412,7 +402,7 @@ export class Tor {
       if (collided) {
         return;
       }
-      if (position.sub(rock.position).length() < 2) {
+      if (position.sub(rock.position).length() < sensitiveRadius) {
         collided = true;
       }
     });
@@ -506,6 +496,54 @@ export class Tor {
       this.drawObject(this.#graphics, tankRotated, p);
     }
 
+  }
+
+  drawExposion(mr) {
+    if(!this.#explosion.visible) {
+      return;
+    }
+    this.#explosion.couter++;
+    if (this.#explosion.couter > 20) {
+      this.#explosion.couter = 0;
+      this.#explosion.visible = false;
+      return;
+    }
+    let p = new Vec3(this.#explosion.position);
+    p = p.sub(this.#playerPosition);
+    p = p.mulMat(mr);
+
+    let cameraView = new Matrix4(Matrix4.Identity);
+    MathCalc.initProjectionMatrix(120, 0.1, 200, cameraView);
+    mr = new Matrix4().loadIdentity();
+    mr.rotateZ(180);
+
+    let zDist = p.z;
+    let xDist = p.x;
+    if (zDist < 0) {
+      return;
+    }
+
+    let v1 = new Vec3(0, 0, 0);
+    v1 = v1.mulMat(mr);
+    v1.z += zDist;
+    v1.x += xDist;
+    v1.y += 0;
+    p = MathCalc.multPointMatrix(v1, cameraView);
+    p.x = (p.x + 1) * 0.5 * 800;
+    p.y = (1 - (p.y + 1) * 0.5) * 800 - 150;
+
+
+    let move = this.#explosion.couter;
+    let x = p.x;
+    let y = p.y;
+    this.#graphics.lineStyle(2, 0xFF0000, 1);
+    this.#graphics.drawCircle(0 + x + move * 2, 0 + y + move * 2, 1);
+    this.#graphics.drawCircle(1 + x + move * 0.5, 1 + y + move * 3, 1);
+    this.#graphics.drawCircle(3 + x + move, -1 + y - move, 1);
+    this.#graphics.drawCircle(-4 + x - move * 2, -2 + y - move * 3, 1);
+    this.#graphics.drawCircle(-2 + x - move, 4 + y + move, 1);
+    this.#graphics.drawCircle(-5 + x - move, -1 + y - move, 1);
+    this.#graphics.drawCircle(-4 + x - move * 2, 2 + y + move * 2, 1);
   }
 
   get graphics() {

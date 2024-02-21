@@ -14,7 +14,7 @@ PIXI.Assets.addBundle("fonts", {
     "assets/Lineal.otf",
 
   "Crosterian":
-    'assets/Crosterian.woff2',
+    'assets/Crosterian.woff2',  
 });
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 600 });
