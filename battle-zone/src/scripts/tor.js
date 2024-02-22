@@ -17,9 +17,9 @@ export class Tor {
   #tracks;
   #stage;
   #opponents = new Set();
-  #currentColor = 0xFF22FF;
+  #currentColor = 0xff22ff;
   #keyMap = {};
-
+  #isTargetInCross;
   #landscape;
   #hud;
   #ufo;
@@ -59,12 +59,12 @@ export class Tor {
     this.#ufo = {
       geometry: this.#ufoGeometry,
       position: new Vec3(100, 0, 100),
-      direction: true
+      direction: true,
     };
     this.#explosion = {
       position: new Vec3(0, 0, 0),
       visible: false,
-      couter: 0
+      couter: 0,
     };
     this.#landscape = new Landscape();
     stage.addChild(this.#landscape.graphics);
@@ -77,9 +77,8 @@ export class Tor {
       position: new Vec3(0, 0, 0),
       geometry: [],
       direction: new Vec3(0, 0, 0),
-      visible: false
+      visible: false,
     };
-
 
     document.addEventListener("keydown", (e) => {
       localKeyMap[e.key] = true;
@@ -90,16 +89,12 @@ export class Tor {
     });
   }
 
-
-
   readKeyPress(key) {
     if (this.#keyMap[key]) {
       return true;
     }
     return false;
   }
-
-
 
   generateArena() {
     this.#arena.clear();
@@ -119,7 +114,7 @@ export class Tor {
 
       this.#arena.add({
         geometry: possibleElements[elementIndex],
-        position: new Vec3(x, -10, z)
+        position: new Vec3(x, -10, z),
       });
     }
   }
@@ -173,8 +168,10 @@ export class Tor {
     let zDist = move.z;
     let xDist = move.x;
     if (zDist < 0) {
-      return;
+      return false;
     }
+
+    let isUnderCross = false;
 
     graphics.lineStyle(1, this.#currentColor, 0.8);
     currentVector.forEach((surface) => {
@@ -189,6 +186,7 @@ export class Tor {
         p.y = (1 - (p.y + 1) * 0.5) * 800 - 150;
         if (index == 0) {
           graphics.moveTo(p.x, p.y);
+          isUnderCross = isUnderCross | this.isInCross(p.x, p.y);
           return;
         }
         graphics.lineTo(p.x, p.y);
@@ -206,9 +204,15 @@ export class Tor {
           p.x = (p.x + 1) * 0.5 * 800;
           p.y = (1 - (p.y + 1) * 0.5) * 800 - 150;
           graphics.lineTo(p.x, p.y);
+          isUnderCross = isUnderCross | this.isInCross(p.x, p.y);
         }
       });
     });
+    return isUnderCross;
+  }
+
+  isInCross(x, y) {
+    return x > 350 && x < 450 && y > 200 && y < 300;
   }
 
   flicking() {
@@ -224,12 +228,14 @@ export class Tor {
   }
 
   move() {
+    this.#isTargetInCross = false;
     this.#landscape.move(this.#playerRotation);
-    this.#hud.move("cross");
+
     this.#graphics.clear();
     this.#cameraRotation += 0.01;
     this.#objectRotation++;
-    this.#reloadTime = this.#reloadTime > 0 ? this.#reloadTime - 1 : this.#reloadTime;
+    this.#reloadTime =
+      this.#reloadTime > 0 ? this.#reloadTime - 1 : this.#reloadTime;
     this.collisionTankAndUfo(this.#bullet.position, 1.5);
 
     let mr = new Matrix4().loadIdentity();
@@ -254,12 +260,13 @@ export class Tor {
     let tr = new Matrix4().loadIdentity();
     tr.rotateY(-this.#playerRotation);
 
-
     this.drawExposion(mr);
     this.drawUfo(mr);
     this.drawTank(mr);
     this.drawBullets(mr);
-    this.#currentColor = 0xFF22FF;
+    this.#hud.move(this.#isTargetInCross ? "cross-hit" : "cross");
+
+    this.#currentColor = 0xff22ff;
     if (this.#bullet.visible) {
       this.#bullet.position = this.#bullet.position.add(this.#bullet.direction);
       if (this.#bullet.position.sub(this.#playerPosition).length() > 200) {
@@ -275,7 +282,12 @@ export class Tor {
         return;
       }
 
-      let eRotated = this.calculateGeometry(e.geometry, new Vec3(0, 0, 0), tr, false);
+      let eRotated = this.calculateGeometry(
+        e.geometry,
+        new Vec3(0, 0, 0),
+        tr,
+        false
+      );
 
       renderedObject++;
       this.drawObject(this.#graphics, eRotated, p);
@@ -309,7 +321,6 @@ export class Tor {
             this.#playerPosition = this.#playerPosition.add(new Vec3(0, 0, z));
           }
         }
-
       }
     }
     if (this.readKeyPress("ArrowDown")) {
@@ -319,7 +330,7 @@ export class Tor {
       this.#playerPosition.z += z;
     }
     if (this.readKeyPress(" ") && this.#reloadTime === 0) {
-      console.log("shot")
+      console.log("shot");
       this.#reloadTime = 50;
       this.#bullet.position = new Vec3(this.#playerPosition);
       this.#bullet.visible = true;
@@ -330,11 +341,7 @@ export class Tor {
       this.#bullet.position.y = -50;
       this.#bullet.direction.x = x * 2;
       this.#bullet.direction.z = z * 2;
-
     }
-
-
-
 
     let radarPoint = this.#tank.position.sub(this.#playerPosition);
     radarPoint = radarPoint.div(300).mul(60);
@@ -342,10 +349,9 @@ export class Tor {
     radarRotation.rotateY(this.#playerRotation - 180);
     radarPoint = radarPoint.mulMat(radarRotation);
     if (radarPoint.length() < 65) {
-      this.#graphics.lineStyle(4, 0xFFFFFF, 1);
+      this.#graphics.lineStyle(4, 0xffffff, 1);
       this.#graphics.drawCircle(400 + radarPoint.x, 70 + radarPoint.z, 1.5);
     }
-
   }
 
   drawBullets(mr) {
@@ -366,34 +372,38 @@ export class Tor {
     p = p.sub(this.#playerPosition);
     p = p.mulMat(mr);
 
-    this.drawObject(this.#graphics, [
+    this.drawObject(
+      this.#graphics,
       [
-        { x: -5, y: 40, z: 0 },
-        { x: 5, y: 40, z: 0 },
-        { x: 5, y: 50, z: 0 },
-        { x: -5, y: 50, z: 0 },
+        [
+          { x: -5, y: 40, z: 0 },
+          { x: 5, y: 40, z: 0 },
+          { x: 5, y: 50, z: 0 },
+          { x: -5, y: 50, z: 0 },
+        ],
+        [
+          { x: -5, y: 40, z: 0 },
+          { x: 0, y: 45, z: 5 },
+          { x: 5, y: 40, z: 0 },
+        ],
+        [
+          { x: 5, y: 40, z: 0 },
+          { x: 0, y: 45, z: 5 },
+          { x: 5, y: 50, z: 0 },
+        ],
+        [
+          { x: 5, y: 50, z: 0 },
+          { x: 0, y: 45, z: 5 },
+          { x: -5, y: 50, z: 0 },
+        ],
+        [
+          { x: -5, y: 50, z: 0 },
+          { x: 0, y: 45, z: 5 },
+          { x: -5, y: 40, z: 0 },
+        ],
       ],
-      [
-        { x: -5, y: 40, z: 0 },
-        { x: 0, y: 45, z: 5 },
-        { x: 5, y: 40, z: 0 },
-      ],
-      [
-        { x: 5, y: 40, z: 0 },
-        { x: 0, y: 45, z: 5 },
-        { x: 5, y: 50, z: 0 },
-      ],
-      [
-        { x: 5, y: 50, z: 0 },
-        { x: 0, y: 45, z: 5 },
-        { x: -5, y: 50, z: 0 },
-      ],
-      [
-        { x: -5, y: 50, z: 0 },
-        { x: 0, y: 45, z: 5 },
-        { x: -5, y: 40, z: 0 },
-      ]
-    ], p);
+      p
+    );
   }
   collisionRockCheck(position, sensitiveRadius) {
     let collided = false;
@@ -423,18 +433,18 @@ export class Tor {
     }
   }
 
-
-
   drawUfo(mr) {
-    this.#currentColor = 0xFFFFFF;
+    this.#currentColor = 0xffffff;
     let p1 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
       0,
-      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 5);
+      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 5
+    );
     let p2 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -105,
       0,
-      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 105);
+      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 105
+    );
 
     let pu = new Vec3(this.#ufo.position);
 
@@ -450,8 +460,6 @@ export class Tor {
     let moveVector = ditance.normalize().mul(0.1);
     this.#ufo.position = this.#ufo.position.add(moveVector);
 
-
-
     let p = new Vec3(this.#ufo.position);
     p = p.sub(this.#playerPosition);
     p = p.mulMat(mr);
@@ -465,19 +473,20 @@ export class Tor {
       );
       this.drawObject(this.#graphics, ufoRotated, p);
     }
-
   }
 
   drawTank(mr) {
-    this.#currentColor = 0xFFFFFF;
+    this.#currentColor = 0xffffff;
     let p1 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
       0,
-      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 5);
+      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 5
+    );
     let p2 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -105,
       0,
-      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 105);
+      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 105
+    );
 
     let pu = new Vec3(this.#tank.position);
 
@@ -495,8 +504,12 @@ export class Tor {
 
     let tr = new Matrix4().loadIdentity();
     tr.rotateY(-this.#playerRotation);
-    let tankRotated = this.calculateGeometry(this.#tank.geometry, new Vec3(0, 0, 0), tr, false);
-
+    let tankRotated = this.calculateGeometry(
+      this.#tank.geometry,
+      new Vec3(0, 0, 0),
+      tr,
+      false
+    );
 
     let p = new Vec3(this.#tank.position);
     p = p.sub(this.#playerPosition);
@@ -504,14 +517,8 @@ export class Tor {
     if (p.z >= 5) {
       let mr = new Matrix4().loadIdentity();
       mr.rotateY(this.#objectRotation * 4);
-      // let tankRotated = this.calculateGeometry(
-      //   this.#ufo.geometry,
-      //   new Vec3(0, 50, 0),
-      //   mr
-      // );
-      this.drawObject(this.#graphics, tankRotated, p);
+      this.#isTargetInCross = this.drawObject(this.#graphics, tankRotated, p);
     }
-
   }
 
   drawExposion(mr) {
@@ -548,11 +555,10 @@ export class Tor {
     p.x = (p.x + 1) * 0.5 * 800;
     p.y = (1 - (p.y + 1) * 0.5) * 800 - 150;
 
-
     let move = this.#explosion.couter;
     let x = p.x;
     let y = p.y;
-    this.#graphics.lineStyle(2, 0xFF0000, 1);
+    this.#graphics.lineStyle(2, 0xff0000, 1);
     this.#graphics.drawCircle(0 + x + move * 2, 0 + y + move * 2, 1);
     this.#graphics.drawCircle(1 + x + move * 0.5, 1 + y + move * 3, 1);
     this.#graphics.drawCircle(3 + x + move, -1 + y - move, 1);
