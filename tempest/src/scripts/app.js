@@ -278,7 +278,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       checkCollisionAllBullets(gracz.bullets, tor.opponents, app.stage, exposionSet);
       checkCollision(gracz, tor.opponents);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
-
+      //
       if (checkCollisionPlayerOpponentsBullets(gracz, tor.opponents, app.stage, exposionSet)) {
         gracz.oneLiveDeath();
         let wybuch = new Wybuch(tor, gracz.slot, gracz.distance, true);
@@ -304,6 +304,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
+      // checkCollisionPlayerNets(gracz, tor.nets);
       //sound.play('levelUp', {volume: 1, speed: 1, end:1});
 
       if (transferTimer <= 0) {
@@ -319,6 +320,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
+      //checkCollisionPlayerNets(gracz, tor.nets);
       transferTimer--;
       if (transferTimer == 20) {
         gracz.clearBullets();
@@ -472,6 +474,38 @@ function checkCollisionBulletsNets(bullets, nets) {
     });
   });
 }
+
+// function checkCollisionPlayerNets(player, nets) {
+//   nets.forEach((net) => {
+//     if (net.isEmpty) {
+//       return;
+//     }
+
+//     if (player.slot === net.slot  ) {
+//       if ((net.distance - 0.2 < player.distance) && (net.distance + 0.2 > player.distance)) {
+//         let wybuch = new Wybuch(tor, player.slot, player.distance);
+//         explosions.add(wybuch);
+//         stage.addChild(wybuch.graphics);
+//         sound.play('crash', { volume: 1000, speed: 2, end: 1.5 });
+//         isPlayerHit = true;
+
+//       }
+//     }
+//     // if (player.slot === net.slot) {
+//     //   if ((net.distance === player.distance) && (net.distance === player.distance)) {
+//     //     net.decreaseDistance();
+//     //     let wybuch = new Wybuch(tor, player.slot, player.distance);
+//     //     explosions.add(wybuch);
+//     //     stage.addChild(wybuch.graphics);
+//     //     sound.play('crash', { volume: 1000, speed: 2, end: 1.5 });
+//     //     isPlayerHit = true;
+
+//     //   }
+
+//     // }
+//   }
+//   )
+// };
 
 function checkCollision(player, opponents) {
   opponents.forEach((opponent) => {
