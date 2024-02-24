@@ -26,6 +26,7 @@ export class Tor {
   #tank;
   #reloadTime = 50;
   #bullet;
+  #enemyBullets = new Set();
   #explosion;
 
   #timerFlicking = 0;
@@ -40,6 +41,7 @@ export class Tor {
   #blockTwo = VectorsData[6];
   #pyramidOne = VectorsData[7];
   #pyramidTwo = VectorsData[8];
+  #bulletGeometry = VectorsData[9];
 
   #arena = new Set();
   #playerPosition = new Vec3(0, 0, 0);
@@ -54,7 +56,11 @@ export class Tor {
     this.#tank = {
       geometry: this.#tankOne,
       position: new Vec3(100, 0, 100),
-      //direction: true
+      rotation: 0,
+      targetRotation: 0,
+      state: "rotation",
+      stateCount: 50,
+      reloadCount: 150,
     };
     this.#ufo = {
       geometry: this.#ufoGeometry,
@@ -106,11 +112,11 @@ export class Tor {
       this.#pyramidTwo,
     ];
 
-    for (let index = 0; index < 400; index++) {
+    for (let index = 0; index < 100; index++) {
       let elementIndex = Math.floor(Math.random() * 4);
       elementIndex = elementIndex % 4;
-      let x = Math.random() * 300 - 150;
-      let z = Math.random() * 300 - 150;
+      let x = Math.random() * 500 - 150;
+      let z = Math.random() * 500 - 150;
 
       this.#arena.add({
         geometry: possibleElements[elementIndex],
@@ -245,14 +251,7 @@ export class Tor {
       new Vec3(-70, 60, 0),
       mr
     );
-    /*
-    this.drawObject(this.#graphics, radar, { x: 0, y: 0, z: 5 });
-    this.drawObject(this.#graphics, VectorsData[this.#trackIndex], {
-      x: 0,
-      y: 0,
-      z: 5,
-    });
-*/
+
     let renderedObject = 0;
     mr = new Matrix4().loadIdentity();
     mr.rotateY(this.#playerRotation);
@@ -260,19 +259,13 @@ export class Tor {
     let tr = new Matrix4().loadIdentity();
     tr.rotateY(-this.#playerRotation);
 
-    this.drawExposion(mr);
+    this.drawExplosion(mr);
     this.drawUfo(mr);
     this.drawTank(mr);
     this.drawBullets(mr);
     this.#hud.move(this.#isTargetInCross ? "cross-hit" : "cross");
 
     this.#currentColor = 0xff22ff;
-    if (this.#bullet.visible) {
-      this.#bullet.position = this.#bullet.position.add(this.#bullet.direction);
-      if (this.#bullet.position.sub(this.#playerPosition).length() > 200) {
-        this.#bullet.visible = false;
-      }
-    }
 
     this.#arena.forEach((e) => {
       let p = new Vec3(e.position);
@@ -329,6 +322,11 @@ export class Tor {
       this.#playerPosition.x += x;
       this.#playerPosition.z += z;
     }
+
+    if (this.readKeyPress("x")) {
+      this.initializeTank();
+    }
+
     if (this.readKeyPress(" ") && this.#reloadTime === 0) {
       console.log("shot");
       this.#reloadTime = 50;
@@ -341,6 +339,7 @@ export class Tor {
       this.#bullet.position.y = -50;
       this.#bullet.direction.x = x * 2;
       this.#bullet.direction.z = z * 2;
+      this.#bullet.rotation = this.#playerRotation;
     }
 
     let radarPoint = this.#tank.position.sub(this.#playerPosition);
@@ -354,57 +353,67 @@ export class Tor {
     }
   }
 
+  addEnemyBullet(rotation, position) {
+    let z = Math.sin((rotation / 360) * 2 * Math.PI) * -1;
+    let x = Math.cos((rotation / 360) * 2 * Math.PI) * -1;
+
+    let bullet = {
+      position: new Vec3(position),
+      visible: true,
+      direction: new Vec3(x * 1, 0, z * 1),
+      rotation: (rotation + 90) % 360,
+    };
+
+    bullet.position.y = -50;
+
+    this.#enemyBullets.add(bullet);
+  }
+
   drawBullets(mr) {
-    if (!this.#bullet.visible) {
+    this.drawSingleBullet(mr, this.#bullet);
+    this.#enemyBullets.forEach((b) => {
+      this.drawSingleBullet(mr, b);
+      if (!b.visible) {
+        this.#enemyBullets.delete(b);
+      }
+    });
+  }
+
+  drawSingleBullet(mr, bullet) {
+    if (!bullet.visible) {
       return;
     }
 
-    if (this.collisionRockCheck(this.#bullet.position, 1)) {
+    let tr = new Matrix4().loadIdentity();
+    tr.rotateY(bullet.rotation);
+    let bulletRotated = this.calculateGeometry(
+      this.#bulletGeometry,
+      new Vec3(0, 0, 0),
+      tr,
+      false
+    );
+
+    bullet.position = bullet.position.add(bullet.direction);
+    if (bullet.position.sub(this.#playerPosition).length() > 200) {
+      bullet.visible = false;
+    }
+
+    if (this.collisionRockCheck(bullet.position, 1)) {
       console.log("wybuch o skale");
-      this.#explosion.position = new Vec3(this.#bullet.position);
+      this.#explosion.position = new Vec3(bullet.position);
       this.#explosion.visible = true;
       this.#explosion.couter = 0;
-      this.#bullet.visible = false;
+      bullet.visible = false;
       return;
     }
 
-    let p = new Vec3(this.#bullet.position);
+    let p = new Vec3(bullet.position);
     p = p.sub(this.#playerPosition);
     p = p.mulMat(mr);
 
-    this.drawObject(
-      this.#graphics,
-      [
-        [
-          { x: -5, y: 40, z: 0 },
-          { x: 5, y: 40, z: 0 },
-          { x: 5, y: 50, z: 0 },
-          { x: -5, y: 50, z: 0 },
-        ],
-        [
-          { x: -5, y: 40, z: 0 },
-          { x: 0, y: 45, z: 5 },
-          { x: 5, y: 40, z: 0 },
-        ],
-        [
-          { x: 5, y: 40, z: 0 },
-          { x: 0, y: 45, z: 5 },
-          { x: 5, y: 50, z: 0 },
-        ],
-        [
-          { x: 5, y: 50, z: 0 },
-          { x: 0, y: 45, z: 5 },
-          { x: -5, y: 50, z: 0 },
-        ],
-        [
-          { x: -5, y: 50, z: 0 },
-          { x: 0, y: 45, z: 5 },
-          { x: -5, y: 40, z: 0 },
-        ],
-      ],
-      p
-    );
+    this.drawObject(this.#graphics, bulletRotated, p);
   }
+
   collisionRockCheck(position, sensitiveRadius) {
     let collided = false;
     position = new Vec3(position);
@@ -475,35 +484,83 @@ export class Tor {
     }
   }
 
+  initializeTank() {
+    let positionFree = false;
+    while (!positionFree) {
+      let initRotation = Math.random() * 180 - 90 + this.#playerRotation;
+      let distance = 130;
+
+      let position = new Vec3(0, 0, distance);
+      let mr = new Matrix4().loadIdentity();
+      mr.rotateY(-initRotation);
+      position = position.mulMat(mr).add(this.#playerPosition);
+
+      this.#tank.position = position;
+
+      positionFree = !this.collisionRockCheck(position, 2);
+    }
+  }
+
+  moveTank() {
+    this.#tank.stateCount--;
+    if (this.#tank.stateCount < 0) {
+      this.#tank.stateCount = 50;
+      switch (this.#tank.state) {
+        case "rotation":
+          this.#tank.state = "move";
+          break;
+
+        default:
+          this.#tank.state = "rotation";
+          let direction = this.#tank.position.sub(this.#playerPosition);
+          this.#tank.targetRotation =
+            (Math.atan2(direction.z, direction.x) * 180) / Math.PI;
+          this.#tank.stateCount = 150;
+
+          break;
+      }
+      // console.log(`dx: ${direction.x} dz: ${direction.z}`);
+      console.log(
+        `target: ${this.#tank.targetRotation} c: ${this.#tank.rotation}`
+      );
+    }
+
+    this.#tank.reloadCount--;
+    if (this.#tank.reloadCount < 0) {
+      this.#tank.reloadCount = 150;
+      this.addEnemyBullet(this.#tank.rotation, this.#tank.position);
+    }
+
+    switch (this.#tank.state) {
+      case "rotation":
+        if (Math.abs(this.#tank.rotation - this.#tank.targetRotation) > 1) {
+          this.#tank.rotation +=
+            this.#tank.rotation - this.#tank.targetRotation < 0 ? 1 : -1;
+        } else {
+          this.#tank.state = "move";
+        }
+        break;
+      default:
+        let normalizedRotation = (360 + this.#tank.rotation) % 360;
+        let z = Math.sin((normalizedRotation / 360) * 2 * Math.PI) * 0.2;
+        let x = Math.cos((normalizedRotation / 360) * 2 * Math.PI) * 0.2;
+        let newPosition = this.#tank.position.sub(new Vec3(x, 0, z));
+        if (!this.collisionRockCheck(newPosition, 2)) {
+          this.#tank.position = newPosition;
+        } else {
+          this.#tank.state = "rotation";
+          this.#tank.targetRotation = this.#tank.targetRotation + 90;
+        }
+        break;
+    }
+  }
+
   drawTank(mr) {
+    this.moveTank();
     this.#currentColor = 0xffffff;
-    let p1 = new Vec3(
-      Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
-      0,
-      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 5
-    );
-    let p2 = new Vec3(
-      Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -105,
-      0,
-      Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 105
-    );
-
-    let pu = new Vec3(this.#tank.position);
-
-    let pt = p1;
-    if (this.#tank.direction) {
-      pt = p2;
-    }
-
-    let ditance = pt.sub(pu);
-    if (ditance.length() < 3) {
-      //this.#tank.direction = !this.#ufo.direction;
-    }
-    let moveVector = ditance.normalize().mul(0.1);
-    // this.#ufo.position = this.#ufo.position.add(moveVector);
 
     let tr = new Matrix4().loadIdentity();
-    tr.rotateY(-this.#playerRotation);
+    tr.rotateY(-this.#playerRotation + this.#tank.rotation);
     let tankRotated = this.calculateGeometry(
       this.#tank.geometry,
       new Vec3(0, 0, 0),
@@ -521,7 +578,7 @@ export class Tor {
     }
   }
 
-  drawExposion(mr) {
+  drawExplosion(mr) {
     if (!this.#explosion.visible) {
       return;
     }
@@ -570,173 +627,5 @@ export class Tor {
 
   get graphics() {
     return this.#graphics;
-  }
-
-  calculateFar(distance) {
-    let farFront = 0.5 + this.#far;
-    let farBack = 8 + this.#far;
-
-    return farFront + (farBack - farFront) * (distance / 10);
-  }
-
-  calculateDistance(far) {
-    let farFront = 0.5 + 1;
-    let farBack = 8 + 1;
-    let result = (-(this.#far - farFront) / (farBack - farFront)) * 10;
-    console.log(`d: ${result} f: ${this.#far}`);
-    return result;
-  }
-
-  getPosition(trackIndex, distance, edge) {
-    let cameraView = new Matrix4(Matrix4.Identity);
-    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
-    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
-
-    MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
-    let farFront = 0.5 + this.#far;
-
-    farFront = this.calculateFar(distance);
-
-    let currentTrack = this.#tracks[this.#trackIndex];
-    const v1 = new Vec3(
-      currentTrack[trackIndex].x,
-      currentTrack[trackIndex].y,
-      farFront
-    );
-
-    const v2 = new Vec3(
-      currentTrack[trackIndex + 1].x,
-      currentTrack[trackIndex + 1].y,
-      farFront
-    );
-
-    let p1 = MathCalc.multPointMatrix(v1, cameraView);
-    let p2 = MathCalc.multPointMatrix(v2, cameraView);
-
-    if (edge) {
-      p1.x = p1.x + this.#position.x;
-      p1.y = p1.y + this.#position.y;
-      return p1;
-    }
-    p1.x = (p1.x + p2.x) / 2 + this.#position.x;
-    p1.y = (p1.y + p2.y) / 2 + this.#position.y;
-    return p1;
-  }
-
-  getRotation(trackIndex) {
-    let cameraView = new Matrix4(Matrix4.Identity);
-    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
-    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
-
-    MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
-    let farFront = 0.5 + this.#far;
-
-    let currentTrack = this.#tracks[this.#trackIndex];
-    const v1 = new Vec3(
-      currentTrack[trackIndex].x,
-      currentTrack[trackIndex].y,
-      farFront
-    );
-    const v2 = new Vec3(
-      currentTrack[trackIndex + 1].x,
-      currentTrack[trackIndex + 1].y,
-      farFront
-    );
-
-    let p1 = MathCalc.multPointMatrix(v1, cameraView);
-    let p2 = MathCalc.multPointMatrix(v2, cameraView);
-
-    let angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-
-    return angle;
-  }
-
-  getScale(trackIndex, distance) {
-    let cameraView = new Matrix4(Matrix4.Identity);
-    cameraView.d2 = 10 * Math.sin(this.#cameraRotation);
-    cameraView.d1 = 10 * Math.cos(this.#cameraRotation);
-
-    MathCalc.initProjectionMatrix(-110, 0.1, 0.4, cameraView);
-    let farFront = 0.5 + this.#far;
-
-    let farCurrent = this.calculateFar(distance);
-
-    let currentTrack = this.#tracks[this.#trackIndex];
-    const v1 = new Vec3(
-      currentTrack[trackIndex].x,
-      currentTrack[trackIndex].y,
-      farFront
-    );
-    const v2 = new Vec3(
-      currentTrack[trackIndex + 1].x,
-      currentTrack[trackIndex + 1].y,
-      farFront
-    );
-
-    let p1 = MathCalc.multPointMatrix(v1, cameraView);
-    let p2 = MathCalc.multPointMatrix(v2, cameraView);
-
-    const v11 = new Vec3(
-      currentTrack[trackIndex].x,
-      currentTrack[trackIndex].y,
-      farCurrent
-    );
-    const v22 = new Vec3(
-      currentTrack[trackIndex + 1].x,
-      currentTrack[trackIndex + 1].y,
-      farCurrent
-    );
-
-    let p11 = MathCalc.multPointMatrix(v11, cameraView);
-    let p22 = MathCalc.multPointMatrix(v22, cameraView);
-
-    let length1 = Math.sqrt(
-      (p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y)
-    );
-    let length11 = Math.sqrt(
-      (p11.x - p22.x) * (p11.x - p22.x) + (p11.y - p22.y) * (p11.y - p22.y)
-    );
-
-    return length11 / length1;
-  }
-
-  get slotCount() {
-    return 1;
-  }
-
-  get isTrackLoop() {
-    let currentTrack = this.#tracks[this.#trackIndex];
-    return (
-      currentTrack[0].x === currentTrack[currentTrack.length - 1].x &&
-      currentTrack[0].y === currentTrack[currentTrack.length - 1].y
-    );
-  }
-
-  nextLeftSlot(slotIndex) {
-    slotIndex--;
-    if (slotIndex < 0) {
-      slotIndex = this.isTrackLoop ? this.slotCount - 1 : 0;
-    }
-    return slotIndex;
-  }
-
-  nextRightSlot(slotIndex) {
-    slotIndex++;
-    if (slotIndex > this.slotCount - 1) {
-      slotIndex = this.isTrackLoop ? 0 : this.slotCount - 1;
-    }
-    return slotIndex;
-  }
-
-  validateSlot(slotIndex) {
-    return slotIndex >= this.slotCount ? 0 : slotIndex;
-  }
-
-  set currentSlot(slotIndex) {
-    this.#highlightSlot = slotIndex;
-  }
-
-  get far() {
-    return this.#far;
   }
 }
