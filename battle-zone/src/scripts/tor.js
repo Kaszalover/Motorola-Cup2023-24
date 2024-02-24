@@ -276,7 +276,7 @@ export class Tor {
       this.#hud.move("damage");
     } else {
       this.#hud.move(this.#isTargetInCross ? "cross-hit" : "cross");
-    } 
+    }
 
     this.drawExplosionTank(mr);
 
@@ -313,10 +313,10 @@ export class Tor {
       if (this.readKeyPress("ArrowUp")) {
         let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
         let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
-  
+
         let xc = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -2.5;
         let zc = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 2.5;
-  
+
         let newPosition = this.#playerPosition.add(new Vec3(xc, 0, zc));
         if (!this.collisionRockCheck(newPosition, 2)) {
           this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, z));
@@ -338,11 +338,11 @@ export class Tor {
         this.#playerPosition.x += x;
         this.#playerPosition.z += z;
       }
-  
+
       if (this.readKeyPress("x")) {
         this.initializeTank();
       }
-  
+
       if (this.readKeyPress(" ") && this.#reloadTime === 0) {
         console.log("shot");
         this.#reloadTime = 50;
@@ -363,15 +363,16 @@ export class Tor {
     if (this.collisionObject2Objectk(this.#playerPosition, this.#tank.position, 3)) {
       this.#playerExplosion = 64;
     }
-
-    let radarPoint = this.#tank.position.sub(this.#playerPosition);
-    radarPoint = radarPoint.div(300).mul(60);
-    let radarRotation = new Matrix4(Matrix4.Identity);
-    radarRotation.rotateY(this.#playerRotation - 180);
-    radarPoint = radarPoint.mulMat(radarRotation);
-    if (radarPoint.length() < 65) {
-      this.#graphics.lineStyle(4, 0xffffff, 1);
-      this.#graphics.drawCircle(400 + radarPoint.x, 70 + radarPoint.z, 1.5);
+    if (this.#tank.visible) {
+      let radarPoint = this.#tank.position.sub(this.#playerPosition);
+      radarPoint = radarPoint.div(300).mul(60);
+      let radarRotation = new Matrix4(Matrix4.Identity);
+      radarRotation.rotateY(this.#playerRotation - 180);
+      radarPoint = radarPoint.mulMat(radarRotation);
+      if (radarPoint.length() < 65) {
+        this.#graphics.lineStyle(4, 0xffffff, 1);
+        this.#graphics.drawCircle(400 + radarPoint.x, 70 + radarPoint.z, 1.5);
+      }
     }
   }
 
@@ -522,12 +523,22 @@ export class Tor {
       position = position.mulMat(mr).add(this.#playerPosition);
 
       this.#tank.position = position;
-
+      this.#tank.readyToShowCount = 50;
       positionFree = !this.collisionRockCheck(position, 2);
     }
   }
 
   moveTank() {
+    if (this.#tank.readyToShowCount > 0) {
+      this.#tank.readyToShowCount--;
+      if (this.#tank.readyToShowCount === 0) {
+        this.#tank.visible = true;
+      }
+    }
+
+    if (!this.#tank.visible) {
+      return;
+    }
     this.#tank.stateCount--;
     if (this.#tank.stateCount < 0) {
       this.#tank.stateCount = 50;
@@ -616,6 +627,7 @@ export class Tor {
     if (this.#explosionTank.currentFrame > 14) {
       this.#explosionTank.visible = false;
       this.#explosionTank.currentFrame = 0;
+      this.initializeTank();
       return;
     }
     let p = new Vec3(this.#explosionTank.position);
@@ -683,7 +695,7 @@ export class Tor {
     positionA.y = 0;
     positionB = new Vec3(positionB);
     positionB.y = 0;
-    
+
     if (positionA.sub(positionB).length() < sensitiveRadius) {
       console.log("czolg zgnieciony")
       return true;
