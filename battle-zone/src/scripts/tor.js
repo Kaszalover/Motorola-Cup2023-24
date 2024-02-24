@@ -47,6 +47,7 @@ export class Tor {
   #arena = new Set();
   #playerPosition = new Vec3(0, 0, 0);
   #playerRotation = 0;
+  #playerExplosion = 0;
 
   constructor(workingArea, stage) {
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
@@ -270,8 +271,14 @@ export class Tor {
     this.drawUfo(mr);
     this.drawTank(mr);
     this.drawBullets(mr);
+    if (this.#playerExplosion > 0) {
+      this.#playerExplosion--;
+      this.#hud.move("damage");
+    } else {
+      this.#hud.move(this.#isTargetInCross ? "cross-hit" : "cross");
+    } 
+
     this.drawExplosionTank(mr);
-    this.#hud.move(this.#isTargetInCross ? "cross-hit" : "cross");
 
     this.#currentColor = 0xff22ff;
 
@@ -296,58 +303,65 @@ export class Tor {
     this.#graphics.x = 0; //this.#position.x;
     this.#graphics.y = 0; //this.#position.y;
 
-    if (this.readKeyPress("ArrowLeft")) {
-      this.#playerRotation -= 0.5;
-    }
-    if (this.readKeyPress("ArrowRight")) {
-      this.#playerRotation += 0.5;
-    }
-    if (this.readKeyPress("ArrowUp")) {
-      let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
-      let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
-
-      let xc = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -2.5;
-      let zc = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 2.5;
-
-      let newPosition = this.#playerPosition.add(new Vec3(xc, 0, zc));
-      if (!this.collisionRockCheck(newPosition, 2)) {
-        this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, z));
-      } else {
-        newPosition = this.#playerPosition.add(new Vec3(xc, 0, 0));
+    if (this.#playerExplosion <= 0) {
+      if (this.readKeyPress("ArrowLeft")) {
+        this.#playerRotation -= 0.5;
+      }
+      if (this.readKeyPress("ArrowRight")) {
+        this.#playerRotation += 0.5;
+      }
+      if (this.readKeyPress("ArrowUp")) {
+        let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
+        let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
+  
+        let xc = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -2.5;
+        let zc = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 2.5;
+  
+        let newPosition = this.#playerPosition.add(new Vec3(xc, 0, zc));
         if (!this.collisionRockCheck(newPosition, 2)) {
-          this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, 0));
+          this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, z));
         } else {
-          newPosition = this.#playerPosition.add(new Vec3(0, 0, zc));
+          newPosition = this.#playerPosition.add(new Vec3(xc, 0, 0));
           if (!this.collisionRockCheck(newPosition, 2)) {
-            this.#playerPosition = this.#playerPosition.add(new Vec3(0, 0, z));
+            this.#playerPosition = this.#playerPosition.add(new Vec3(x, 0, 0));
+          } else {
+            newPosition = this.#playerPosition.add(new Vec3(0, 0, zc));
+            if (!this.collisionRockCheck(newPosition, 2)) {
+              this.#playerPosition = this.#playerPosition.add(new Vec3(0, 0, z));
+            }
           }
         }
       }
-    }
-    if (this.readKeyPress("ArrowDown")) {
-      let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * 1;
-      let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * -1;
-      this.#playerPosition.x += x;
-      this.#playerPosition.z += z;
+      if (this.readKeyPress("ArrowDown")) {
+        let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * 1;
+        let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * -1;
+        this.#playerPosition.x += x;
+        this.#playerPosition.z += z;
+      }
+  
+      if (this.readKeyPress("x")) {
+        this.initializeTank();
+      }
+  
+      if (this.readKeyPress(" ") && this.#reloadTime === 0) {
+        console.log("shot");
+        this.#reloadTime = 50;
+        this.#bullet.position = new Vec3(this.#playerPosition);
+        this.#bullet.visible = true;
+        let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
+        let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
+        this.#bullet.position.x += x * 3;
+        this.#bullet.position.z += z * 3;
+        this.#bullet.position.y = -50;
+        this.#bullet.direction.x = x * 2;
+        this.#bullet.direction.z = z * 2;
+        this.#bullet.rotation = this.#playerRotation;
+      }
     }
 
-    if (this.readKeyPress("x")) {
-      this.initializeTank();
-    }
 
-    if (this.readKeyPress(" ") && this.#reloadTime === 0) {
-      console.log("shot");
-      this.#reloadTime = 50;
-      this.#bullet.position = new Vec3(this.#playerPosition);
-      this.#bullet.visible = true;
-      let x = Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -1;
-      let z = Math.cos((this.#playerRotation / 360) * 2 * Math.PI) * 1;
-      this.#bullet.position.x += x * 3;
-      this.#bullet.position.z += z * 3;
-      this.#bullet.position.y = -50;
-      this.#bullet.direction.x = x * 2;
-      this.#bullet.direction.z = z * 2;
-      this.#bullet.rotation = this.#playerRotation;
+    if (this.collisionObject2Objectk(this.#playerPosition, this.#tank.position, 3)) {
+      this.#playerExplosion = 64;
     }
 
     let radarPoint = this.#tank.position.sub(this.#playerPosition);
@@ -663,4 +677,18 @@ export class Tor {
   get graphics() {
     return this.#graphics;
   }
+
+  collisionObject2Objectk(positionA, positionB, sensitiveRadius) {
+    positionA = new Vec3(positionA);
+    positionA.y = 0;
+    positionB = new Vec3(positionB);
+    positionB.y = 0;
+    
+    if (positionA.sub(positionB).length() < sensitiveRadius) {
+      console.log("czolg zgnieciony")
+      return true;
+    }
+    return false;
+  }
+
 }

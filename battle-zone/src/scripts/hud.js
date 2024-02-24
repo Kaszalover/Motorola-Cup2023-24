@@ -16,11 +16,11 @@ export class Hud {
         this.#graphics.position.y = 250;
     }
 
-    buildGeometry(graphics, geometryIndex) {
+    buildGeometry(graphics, geometryIndex, isCrash) {
         graphics.lineStyle(1, 0xFFFFFF, 0.8);
         this.vectors[geometryIndex].forEach((multiLine) => {
             multiLine.forEach((p, index) => {
-                if (index + 1 > this.#crashCount / 4) {
+                if (index + 1 > this.#crashCount / 4 && isCrash) {
                     return;
                 }
 
@@ -38,28 +38,28 @@ export class Hud {
 
         switch (state) {
             case "cross":
+                this.#crashCount = 0;
                 this.#graphics.scale.x = 2;
                 this.#graphics.scale.y = 2;
-                        this.#crashCount = 100;
-                this.buildGeometry(this.#graphics, 0);                
+                this.buildGeometry(this.#graphics, 0, false);                
                 break;
             case "cross-hit":
+                this.#crashCount = 0;
                 this.#graphics.scale.x = 2;
                 this.#graphics.scale.y = 2;
-                this.#crashCount = 100;
-                this.buildGeometry(this.#graphics, 1);                
+                this.buildGeometry(this.#graphics, 1, false);                
                 break;
             case "damage":
                 this.#graphics.scale.x = 4;
                 this.#graphics.scale.y = 4;
-                this.buildGeometry(this.#graphics, 2);                
+                this.buildGeometry(this.#graphics, 2, true);                
                 break;
             default:
                 break;
         }
         this.#crashCount++;
         if (this.#crashCount > 64) {
-            this.#crashCount = 0;
+            this.#crashCount = 64;
         }
     }
 
