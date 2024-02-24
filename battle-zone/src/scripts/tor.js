@@ -29,7 +29,8 @@ export class Tor {
   #enemyBullets = new Set();
   #explosion;
   #explosionTank;
-
+  #lifeCount = 4;
+  #score;
   #timerFlicking = 0;
   #levelUp;
 
@@ -48,17 +49,23 @@ export class Tor {
   #playerPosition = new Vec3(0, 0, 0);
   #playerRotation = 0;
   #playerExplosion = 0;
+  #lifeText;
 
-  constructor(workingArea, stage) {
+  constructor(workingArea, stage, lifeText) {
+
     this.#position = { x: workingArea.width / 2, y: workingArea.height / 2 };
     this.#graphics = new PIXI.Graphics();
     this.#stage = stage;
+    this.#lifeText = lifeText;
     this.generateArena();
     this.#explosionTank = {
       position: new Vec3(0, 0, 0),
       visible: true,
       currentFrame: 0,
     };
+    this.#hud = {
+      visible: true,
+    }
 
     this.#tank = {
       geometry: this.#tankOne,
@@ -140,6 +147,14 @@ export class Tor {
     }
   }
 
+  set score(value) {
+    this.#score = value;
+  }
+
+  get score() {
+    return this.#score;
+  }
+
   get trackIndex() {
     return this.#trackIndex;
   }
@@ -150,6 +165,18 @@ export class Tor {
 
   get opponents() {
     return this.#opponents;
+  }
+
+  get tank() {
+    return this.#tank;
+  }
+
+  get ufo() {
+    return this.#ufo;
+  }
+
+  get hud() {
+    return this.#hud.graphics;
   }
 
   levelUp() {
@@ -244,7 +271,7 @@ export class Tor {
   move() {
     this.#isTargetInCross = false;
     this.#landscape.move(this.#playerRotation);
-
+    this.#lifeText.text = "".padStart(this.#lifeCount, "♡");
     this.#graphics.clear();
     this.#cameraRotation += 0.01;
     this.#objectRotation++;
@@ -360,9 +387,15 @@ export class Tor {
     }
 
 
-    if (this.collisionObject2Objectk(this.#playerPosition, this.#tank.position, 3)) {
+    if (this.collisionObject2Objectk(this.#playerPosition, this.#tank.position, 3) && this.#playerExplosion <= 0) {
       this.#playerExplosion = 64;
+      this.#tank.visible = false;
+      this.#explosionTank.visible = true;
+      this.#explosionTank.position = new Vec3(this.#tank.position);
+      this.#lifeCount = this.#lifeCount - 1;
+      console.log(`zycia: ${this.#lifeCount}`)
     }
+
     if (this.#tank.visible) {
       let radarPoint = this.#tank.position.sub(this.#playerPosition);
       radarPoint = radarPoint.div(300).mul(60);
@@ -460,11 +493,14 @@ export class Tor {
       this.#tank.visible = false;
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#tank.position);
+      this.#score = this.#score + 1000;
+
 
       return true;
     }
     if (this.#ufo.position.sub(position).length() < sensitiveRadius) {
       console.log("trafione ufo");
+      this.#score = this.#score + 5000;
       return true;
     }
   }
@@ -703,4 +739,15 @@ export class Tor {
     return false;
   }
 
+  set lifeCount(value) {
+    this.#lifeCount = value;
+  }
+
+  get lifeCount() {
+    return this.#lifeCount;
+  }
+
+  hasPlayerLifes() {
+    return this.#lifeCount > 0 || this.#playerExplosion > 0;
+  }
 }

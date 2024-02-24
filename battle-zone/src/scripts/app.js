@@ -14,7 +14,7 @@ PIXI.Assets.addBundle("fonts", {
     "assets/Lineal.otf",
 
   "Crosterian":
-    'assets/Crosterian.woff2',  
+    'assets/Crosterian.woff2',
 });
 
 const app = new PIXI.Application({ antialias: true, width: 800, height: 600 });
@@ -24,13 +24,13 @@ const maxWidth = 800;
 const minWidth = -50;
 
 let transferTimer;
-let score = 0;
 let gameState = "menu";
 let liveCount = 3;
 let gameOverTimeout = 100;
 let exposionSet = new Set();
-let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage);
-app.stage.addChild(tor.graphics);
+let sizeTitle = 60;
+let zoomDirectionTitle = 1;
+
 
 
 let radar = new PIXI.Graphics();
@@ -50,6 +50,7 @@ radar.lineTo(400, 0);
 radar.moveTo(400, 130);
 radar.lineTo(400, 140);
 app.stage.addChild(radar);
+radar.visible = false;
 
 document.addEventListener("keyup", (e) => {
   if (e.key === " " && gameState === "menu") {
@@ -61,6 +62,10 @@ document.addEventListener("keyup", (e) => {
     mainTitleText.visible = false;
     playGameText.visible = false;
     gameState = "play";
+  }
+  if (e.key === " " && gameState === "over") {
+    gameState = "menu";
+    tor.lifeCount = 4;
   }
 }
 );
@@ -75,7 +80,7 @@ document.body.appendChild(app.view);
 
 let zyciaText;
 zyciaText = new PIXI.Text(
-  "♡♡♡",
+  "♡♡♡♡",
   new PIXI.TextStyle({
     fontFamily: "Dotrice Regular",
     fontSize: 50,
@@ -83,8 +88,11 @@ zyciaText = new PIXI.Text(
   })
 )
 zyciaText.y = 50;
-zyciaText.x = minWidth + zyciaText.getBounds().width - 10;
+zyciaText.x = 10;
 //gracz.zyciaText = zyciaText;
+
+let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage, zyciaText);
+app.stage.addChild(tor.graphics);
 
 
 let scoreText, mainTitleText, gameOverText, playGameText;
@@ -98,29 +106,34 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     })
   );
   scoreText.y = 1;
-  scoreText.x = minWidth + scoreText.getBounds().width - 100;
+  scoreText.x = 10;
 
   mainTitleText = new PIXI.Text(
-    "TEMPEST",
+    "BATTLEZONE",
     new PIXI.TextStyle({
       fontFamily: "Lineal",
-      fontSize: 220,
+      fontSize: 100,
       lineJoin: 'round',
-      stroke: '#EFFD5F',
-      fill: "#CA3433",
-      strokeThickness: 8,
+      stroke: '#00A36C',
+      fill: "#00FF00",
+      strokeThickness: 15,
     })
   );
+  mainTitleText.anchor.x = 0.5;
+  mainTitleText.anchor.y = 0.5;
 
-  mainTitleText.y = 100;
-  mainTitleText.x = (maxWidth - mainTitleText.getBounds().width) / 2;
+  mainTitleText.y = 190;
+  mainTitleText.x = maxWidth / 2;
 
   gameOverText = new PIXI.Text(
     "GAME OVER",
     new PIXI.TextStyle({
-      fontFamily: "Dotrice Regular",
-      fontSize: 50,
+      fontFamily: "Lineal",
+      fontSize: 180,
       fill: "#ff1111",
+      lineJoin: 'round',
+      stroke: '#640b0b',
+      strokeThickness: 10,
     })
   );
   gameOverText.y = (maxHeight - gameOverText.getBounds().height) / 2;
@@ -130,8 +143,11 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     "P L A Y   G A M E",
     new PIXI.TextStyle({
       fontFamily: "Lineal",
-      fontSize: 80,
+      fontSize: 60,
       fill: "#FFFFFF",
+      stroke: '#00A36C',
+      lineJoin: 'round',
+      strokeThickness: 1.5,
     })
   );
   playGameText.y = (maxHeight - playGameText.getBounds().height) / 2 + 50;
@@ -141,17 +157,58 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   gameOverText.visible = false;
   mainTitleText.visible = false;
 
-  /*
+
   app.stage.addChild(playGameText);
   app.stage.addChild(gameOverText);
   app.stage.addChild(mainTitleText);
   app.stage.addChild(scoreText);
   app.stage.addChild(zyciaText);
-*/
+
 
   app.ticker.add(() => {
+    if (gameState === "menu") {
+      tor.score = 0;
+      mainTitleText.visible = true;
+      playGameText.visible = true;
+      gameOverText.visible = false;
+      scoreText.visible = false;
+      zyciaText.visible = false;
+      //tor.move();
+      tor.hud.visible = false;
+      updateTitleScale(mainTitleText);
+    }
+    if (gameState === "play") {
+      tor.move();
+      tor.hud.visible = true;
+      radar.visible = true;
+      scoreText.visible = true;
+      scoreText.text = ("" + tor.score).padStart(10, "0");
+      zyciaText.visible = true;
+      if (!tor.hasPlayerLifes()) {
+        gameState = "over";
+      }
+    }
+    if (gameState === "over") {
+      tor.move();
+      gameOverText.visible = true;
+      zyciaText.visible = false;
+      tor.hud.visible = false;
+      radar.visible = false;
 
-    tor.move();
 
+    }
   });
 });
+
+function updateTitleScale(text) {
+  sizeTitle += zoomDirectionTitle
+  text.scale.x = sizeTitle / 40;
+  text.scale.y = sizeTitle / 40;
+  if (sizeTitle > 70) {
+    zoomDirectionTitle = -1;
+  }
+  if (sizeTitle < 30) {
+    zoomDirectionTitle = 1;
+  }
+
+}
