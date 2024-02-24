@@ -5,7 +5,7 @@ import { VectorsData } from "./vectorsData.js";
 import { Landscape } from "./landscape.js";
 import { Hud } from "./hud.js";
 import { tan } from "mathjs";
-
+import { VectorsExplosionTank } from "./explosion.js";
 export class Tor {
   #graphics;
   #position;
@@ -28,6 +28,7 @@ export class Tor {
   #bullet;
   #enemyBullets = new Set();
   #explosion;
+  #explosionTank;
 
   #timerFlicking = 0;
   #levelUp;
@@ -52,6 +53,11 @@ export class Tor {
     this.#graphics = new PIXI.Graphics();
     this.#stage = stage;
     this.generateArena();
+    this.#explosionTank = {
+      position: new Vec3(0, 0, 0),
+      visible: true,
+      currentFrame: 0,
+    };
 
     this.#tank = {
       geometry: this.#tankOne,
@@ -61,6 +67,7 @@ export class Tor {
       state: "rotation",
       stateCount: 50,
       reloadCount: 150,
+      visible: true,
     };
     this.#ufo = {
       geometry: this.#ufoGeometry,
@@ -263,6 +270,7 @@ export class Tor {
     this.drawUfo(mr);
     this.drawTank(mr);
     this.drawBullets(mr);
+    this.drawExplosionTank(mr);
     this.#hud.move(this.#isTargetInCross ? "cross-hit" : "cross");
 
     this.#currentColor = 0xff22ff;
@@ -434,6 +442,10 @@ export class Tor {
     position.y = 0;
     if (this.#tank.position.sub(position).length() < sensitiveRadius) {
       console.log("trafiony czolg");
+      this.#tank.visible = false;
+      this.#explosionTank.visible = true;
+      this.#explosionTank.position = new Vec3(this.#tank.position);
+
       return true;
     }
     if (this.#ufo.position.sub(position).length() < sensitiveRadius) {
@@ -558,7 +570,9 @@ export class Tor {
   drawTank(mr) {
     this.moveTank();
     this.#currentColor = 0xffffff;
-
+    if (!this.#tank.visible) {
+      return;
+    }
     let tr = new Matrix4().loadIdentity();
     tr.rotateY(-this.#playerRotation + this.#tank.rotation);
     let tankRotated = this.calculateGeometry(
@@ -575,6 +589,27 @@ export class Tor {
       let mr = new Matrix4().loadIdentity();
       mr.rotateY(this.#objectRotation * 4);
       this.#isTargetInCross = this.drawObject(this.#graphics, tankRotated, p);
+    }
+  };
+
+  drawExplosionTank(mr) {
+    if (!this.#explosionTank.visible) {
+      return;
+    }
+
+    this.#currentColor = 0xffffff;
+    this.#explosionTank.currentFrame = (this.#explosionTank.currentFrame + 1);
+    if (this.#explosionTank.currentFrame > 14) {
+      this.#explosionTank.visible = false;
+      this.#explosionTank.currentFrame = 0;
+      return;
+    }
+    let p = new Vec3(this.#explosionTank.position);
+    p = p.sub(this.#playerPosition);
+    p = p.mulMat(mr);
+    if (p.z >= 5) {
+      let mr = new Matrix4().loadIdentity();
+      this.drawObject(this.#graphics, VectorsExplosionTank[Math.floor(this.#explosionTank.currentFrame / 5)], p);
     }
   }
 
