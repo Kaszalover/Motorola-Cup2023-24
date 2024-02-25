@@ -4,8 +4,9 @@ import { Vec3, Matrix4 } from "@jingwood/graphics-math";
 import { VectorsData } from "./vectorsData.js";
 import { Landscape } from "./landscape.js";
 import { Hud } from "./hud.js";
-import { tan } from "mathjs";
+import { e, tan } from "mathjs";
 import { VectorsExplosionTank } from "./explosion.js";
+
 export class Tor {
   #graphics;
   #position;
@@ -30,6 +31,7 @@ export class Tor {
   #enemyBullets = new Set();
   #explosion;
   #explosionTank;
+  #explosionMissile;
   #lifeCount = 4;
   #score;
   #timerFlicking = 0;
@@ -64,6 +66,11 @@ export class Tor {
       visible: true,
       currentFrame: 0,
     };
+    this.#explosionMissile = {
+      position: new Vec3(0, 0, 0),
+      visible: true,
+      currentFrame: 0,
+    };
     this.#hud = {
       visible: true,
     }
@@ -77,6 +84,7 @@ export class Tor {
       state: "rotation",
       stateCount: 50,
       zygzak: 30,
+      readyToShowCount: 0,
     }
     this.#tank = {
       geometry: this.#tankOne,
@@ -160,6 +168,7 @@ export class Tor {
       this.#trackIndex = 0;
     }
   }
+
 
   set score(value) {
     this.#score = value;
@@ -320,7 +329,8 @@ export class Tor {
       this.#hud.move(this.#isTargetInCross ? "cross-hit" : "cross");
     }
 
-    this.drawExplosionTank(mr);
+    this.drawExplosionTank(mr, this.#explosionTank, true);
+    this.drawExplosionTank(mr, this.#explosionMissile, false);
 
     this.#currentColor = 0xff22ff;
 
@@ -383,6 +393,7 @@ export class Tor {
 
       if (this.readKeyPress("x")) {
         this.initializeTank();
+        this.initializeMissile();
       }
 
       if (this.readKeyPress(" ") && this.#reloadTime === 0) {
@@ -407,6 +418,15 @@ export class Tor {
       this.#tank.visible = false;
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#tank.position);
+      this.#lifeCount = this.#lifeCount - 1;
+      console.log(`zycia: ${this.#lifeCount}`)
+    }
+
+    if (this.collisionObject2Objectk(this.#playerPosition, this.#missile.position, 3) && this.#playerExplosion <= 0 && this.#missile.visible) {
+      this.#playerExplosion = 64;
+      this.#missile.visible = false;
+      this.#explosionTank.visible = true;
+      this.#explosionTank.position = new Vec3(this.#missile.position);
       this.#lifeCount = this.#lifeCount - 1;
       console.log(`zycia: ${this.#lifeCount}`)
     }
@@ -543,6 +563,7 @@ export class Tor {
     this.moveMissile();
     this.#currentColor = 0xffffff;
     if (!this.#missile.visible) {
+
       return;
     }
     let tr = new Matrix4().loadIdentity();
@@ -566,6 +587,7 @@ export class Tor {
   }
 
   drawUfo(mr) {
+
     this.#currentColor = 0xffffff;
     if (this.#ufo.deadCount > 0) {
       this.#ufo.deadCount++;
@@ -644,8 +666,30 @@ export class Tor {
     this.#tank.isAdvanced = isAdvancedTank;
   }
 
-  moveMissile() {
+  initializeMissile() {
+    //if (this.#missile.readyToShowCount <= 0) {
+    let initRotation = this.#playerRotation;
+    let distance = 130;
 
+    let position = new Vec3(0, 0, distance);
+    let mr = new Matrix4().loadIdentity();
+    mr.rotateY(-initRotation);
+    position = position.mulMat(mr).add(this.#playerPosition);
+
+    this.#missile.position = position;
+    this.#missile.readyToShowCount = 1000;
+    this.#missile.visible = true;
+    //}
+  }
+
+
+  moveMissile() {
+    if (!this.#missile.visible) {
+      this.#missile.readyToShowCount--;
+      if (this.#missile.readyToShowCount < 0) {
+        this.initializeMissile();
+      }
+    }
     if (!this.#missile.visible) {
       return;
     }
@@ -800,25 +844,30 @@ export class Tor {
     }
   };
 
-  drawExplosionTank(mr) {
-    if (!this.#explosionTank.visible) {
+  drawExplosionTank(mr, explosion, isTank) {
+    if (!explosion.visible) {
       return;
     }
 
     this.#currentColor = 0xffffff;
-    this.#explosionTank.currentFrame = (this.#explosionTank.currentFrame + 1);
-    if (this.#explosionTank.currentFrame > 14) {
-      this.#explosionTank.visible = false;
-      this.#explosionTank.currentFrame = 0;
-      this.initializeTank();
+    explosion.currentFrame = (this.#explosionTank.currentFrame + 1);
+    if (explosion.currentFrame > 14) {
+      explosion.visible = false;
+      explosion.currentFrame = 0;
+      if (isTank) {
+        this.initializeTank();
+      }
+      if (!isTank) {
+        this.initializeMissile();
+      }
       return;
     }
-    let p = new Vec3(this.#explosionTank.position);
+    let p = new Vec3(explosion.position);
     p = p.sub(this.#playerPosition);
     p = p.mulMat(mr);
     if (p.z >= 5) {
       let mr = new Matrix4().loadIdentity();
-      this.drawObject(this.#graphics, VectorsExplosionTank[Math.floor(this.#explosionTank.currentFrame / 5)], p);
+      this.drawObject(this.#graphics, VectorsExplosionTank[Math.floor(explosion.currentFrame / 5)], p);
     }
   }
 
