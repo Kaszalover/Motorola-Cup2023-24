@@ -76,6 +76,7 @@ export class Tor {
       stateCount: 50,
       reloadCount: 150,
       visible: true,
+      isAdvanced: false,
     };
     this.#ufo = {
       geometry: this.#ufoGeometry,
@@ -500,7 +501,7 @@ export class Tor {
       this.#tank.visible = false;
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#tank.position);
-      this.#score = this.#score + 1000;
+      this.#score += this.#tank.isAdvanced ? 3000 : 1000;
       bullet.visible = false;
       return true;
     }
@@ -588,6 +589,9 @@ export class Tor {
       this.#tank.readyToShowCount = 50;
       positionFree = !this.collisionRockCheck(position, 2);
     }
+    let isAdvancedTank = Math.random() > 0.5;
+    this.#tank.geometry = isAdvancedTank ? this.#tankTwo : this.#tankOne;
+    this.#tank.isAdvanced = isAdvancedTank;
   }
 
   moveTank() {
@@ -626,23 +630,25 @@ export class Tor {
 
     this.#tank.reloadCount--;
     if (this.#tank.reloadCount < 0) {
-      this.#tank.reloadCount = 150;
+      this.#tank.reloadCount = this.#tank.isAdvanced ? 150 : 300;
       this.addEnemyBullet(this.#tank.rotation, this.#tank.position);
     }
+    let rotationSpeed = this.#tank.isAdvanced ? 1.2 : 0.8;
+    let moveSpeed = this.#tank.isAdvanced ? 0.8 : 0.2;
 
     switch (this.#tank.state) {
       case "rotation":
         if (Math.abs(this.#tank.rotation - this.#tank.targetRotation) > 1) {
           this.#tank.rotation +=
-            this.#tank.rotation - this.#tank.targetRotation < 0 ? 1 : -1;
+            this.#tank.rotation - this.#tank.targetRotation < 0 ? rotationSpeed : -rotationSpeed;
         } else {
           this.#tank.state = "move";
         }
         break;
       default:
         let normalizedRotation = (360 + this.#tank.rotation) % 360;
-        let z = Math.sin((normalizedRotation / 360) * 2 * Math.PI) * 0.2;
-        let x = Math.cos((normalizedRotation / 360) * 2 * Math.PI) * 0.2;
+        let z = Math.sin((normalizedRotation / 360) * 2 * Math.PI) * moveSpeed;
+        let x = Math.cos((normalizedRotation / 360) * 2 * Math.PI) * moveSpeed;
         let newPosition = this.#tank.position.sub(new Vec3(x, 0, z));
         if (!this.collisionRockCheck(newPosition, 2)) {
           this.#tank.position = newPosition;
