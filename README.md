@@ -10,7 +10,7 @@ link do strony : 	http://localhost:8080/
  - [Link do dysku z muzyką i grafiką do gier](https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda)
 		 +zdjęcia szblonowe
  
- - [Zdjęcia z procesu twożenia gry](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing) <= warto zajrzeć
+ - [Zdjęcia z procesu twożenia gry](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing) <= warto zajrzeć;)
 
 # Asteroids - game
 ### Przewodnik po klawiszach
@@ -59,12 +59,17 @@ link do strony : 	http://localhost:8080/
 - [x] Dodanie funkcji zmieniającej tor po usunięciu wszystkich przeciwników
 - [x] Zaimplementowanie funkcji tworzącej levele oraz zwiększającej trudność gry
 - [x] To danie do kolizji grafiki wybuchu, jednej odpowiadającej wybuchowi statku, a jednej wybuchowi przeciwnika
+- [x] Podpięcie klawisz x do Superzapper
 - [x] Zrobienie przyjść pomiędzy Levelami(ala 3d) + dodanie "avoid spikes"
 - [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
 - [x] Dodanie tekstów
 - [x] Podpięcie muzyki
+
+#### !!!
+- na klawiszy x uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie 
+
   
-  ### linki do wiadomosci o Tempest :
+### linki do wiadomosci o Tempest :
  1)	https://www.mobygames.com/game/23846/tempest/screenshots/
  2)	https://strategywiki.org/wiki/Tempest/Gameplay
  3)	https://youtu.be/AiTgA3ZOoSo?feature=shared
