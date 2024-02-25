@@ -53,6 +53,7 @@ export class Hud {
             case "damage":
                 this.#graphics.scale.x = 4;
                 this.#graphics.scale.y = 4;
+                this.#graphics.lineStyle(1, 0xFFFFFF, 0.8);
                 this.buildGeometry(this.#graphics, 2, true);                
                 break;
             default:
