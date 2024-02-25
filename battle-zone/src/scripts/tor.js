@@ -24,6 +24,7 @@ export class Tor {
   #hud;
   #ufo;
   #tank;
+  #missile;
   #reloadTime = 50;
   #bullet;
   #enemyBullets = new Set();
@@ -66,7 +67,13 @@ export class Tor {
     this.#hud = {
       visible: true,
     }
-
+    this.#missile = {
+      geometry: this.#rocket,
+      position: new Vec3(100, 0, 100),
+      rotation: 0,
+      targetRotation: 0,
+      visible: true,
+    }
     this.#tank = {
       geometry: this.#tankOne,
       position: new Vec3(100, 0, 100),
@@ -301,6 +308,7 @@ export class Tor {
     this.drawUfo(mr);
     this.drawTank(mr);
     this.drawBullets(mr);
+    this.drawMissile(mr);
     if (this.#playerExplosion > 0) {
       this.#playerExplosion--;
       this.#hud.move("damage");
@@ -512,6 +520,32 @@ export class Tor {
       bullet.visible = false;
       this.#ufo.deadCount = 1;
       return true;
+    }
+  };
+
+  drawMissile(mr) {
+    this.#currentColor = 0xffffff;
+    // if (!this.#tank.visible) {
+    //   return;
+    // }
+    let tr = new Matrix4().loadIdentity();
+    tr.rotateY(-this.#playerRotation + this.#missile.rotation);
+    let tankRotated = this.calculateGeometry(
+      this.#missile.geometry,
+      new Vec3(0, 30, 0),
+      tr,
+      false,
+    );
+
+
+    let p = new Vec3(this.#missile.position);
+    p = p.sub(this.#playerPosition);
+    p = p.mulMat(mr);
+    p.y += 50;
+    if (p.z >= 5) {
+      let mr = new Matrix4().loadIdentity();
+      mr.rotateY(this.#objectRotation * 4);
+      this.#isTargetInCross = this.drawObject(this.#graphics, tankRotated, p);
     }
   }
 
