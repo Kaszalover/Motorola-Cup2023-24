@@ -330,7 +330,7 @@ export class Tor {
     this.#graphics.x = 0; //this.#position.x;
     this.#graphics.y = 0; //this.#position.y;
 
-    if (this.#playerExplosion <= 0) {
+    if (this.#playerExplosion <= 0 && this.hasPlayerLifes()) {
       if (this.readKeyPress("ArrowLeft")) {
         this.#playerRotation -= 0.5;
       }
@@ -396,13 +396,13 @@ export class Tor {
       console.log(`zycia: ${this.#lifeCount}`)
     }
 
-    if (this.#tank.visible) {
+    if (this.#tank.visible && this.hasPlayerLifes()) {
       let radarPoint = this.#tank.position.sub(this.#playerPosition);
       radarPoint = radarPoint.div(300).mul(60);
       let radarRotation = new Matrix4(Matrix4.Identity);
       radarRotation.rotateY(this.#playerRotation - 180);
       radarPoint = radarPoint.mulMat(radarRotation);
-      if (radarPoint.length() < 65) {
+      if (radarPoint.length() < 65 ) {
         this.#graphics.lineStyle(4, 0xffffff, 1);
         this.#graphics.drawCircle(400 + radarPoint.x, 70 + radarPoint.z, 1.5);
       }
@@ -749,5 +749,11 @@ export class Tor {
 
   hasPlayerLifes() {
     return this.#lifeCount > 0 || this.#playerExplosion > 0;
+  }
+
+  initializerGame() {
+    this.#lifeCount = 4;
+    this.#reloadTime = 50;
+    this.#score = 0;
   }
 }

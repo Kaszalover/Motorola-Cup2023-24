@@ -55,6 +55,7 @@ radar.visible = false;
 document.addEventListener("keyup", (e) => {
   if (e.key === " " && gameState === "menu") {
     e.stopPropagation();
+    tor.initializerGame();
     /*    
     gracz.restart();
     asteroidyRestart(asteroidy, app.stage);
@@ -65,7 +66,7 @@ document.addEventListener("keyup", (e) => {
   }
   if (e.key === " " && gameState === "over") {
     gameState = "menu";
-    tor.lifeCount = 4;
+
   }
 }
 );
@@ -173,7 +174,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       gameOverText.visible = false;
       scoreText.visible = false;
       zyciaText.visible = false;
-      //tor.move();
       tor.hud.visible = false;
       updateTitleScale(mainTitleText);
     }
