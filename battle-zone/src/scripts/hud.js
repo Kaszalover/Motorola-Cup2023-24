@@ -17,7 +17,6 @@ export class Hud {
     }
 
     buildGeometry(graphics, geometryIndex, isCrash) {
-        graphics.lineStyle(1, 0xFFFFFF, 0.8);
         this.vectors[geometryIndex].forEach((multiLine) => {
             multiLine.forEach((p, index) => {
                 if (index + 1 > this.#crashCount / 4 && isCrash) {
@@ -41,12 +40,14 @@ export class Hud {
                 this.#crashCount = 0;
                 this.#graphics.scale.x = 2;
                 this.#graphics.scale.y = 2;
+                this.#graphics.lineStyle(1, 0xFFFFFF, 0.8);
                 this.buildGeometry(this.#graphics, 0, false);                
                 break;
             case "cross-hit":
                 this.#crashCount = 0;
                 this.#graphics.scale.x = 2;
                 this.#graphics.scale.y = 2;
+                this.#graphics.lineStyle(1, 0xFF3333, 0.8);
                 this.buildGeometry(this.#graphics, 1, false);                
                 break;
             case "damage":
@@ -74,7 +75,7 @@ export class Hud {
             { x: -30, y: -10 },
             { x: -30, y: -30 },
             { x: 0, y: -30 },
-            { x: 0, y: -60 },
+            { x: 0, y: -50 },
             { x: 0, y: -30 },
             { x: 30, y: -30 },
             { x: 30, y: -10 },
@@ -83,7 +84,7 @@ export class Hud {
             { x: -30, y: 10 },
             { x: -30, y: 30 },
             { x: 0, y: 30 },
-            { x: 0, y: 60 },
+            { x: 0, y: 50 },
             { x: 0, y: 30 },
             { x: 30, y: 30 },
             { x: 30, y: 10 },
@@ -95,7 +96,7 @@ export class Hud {
             { x: -10, y: -10 },
             { x: -30, y: -30 },
             { x: 0, y: -30 },
-            { x: 0, y: -60 },
+            { x: 0, y: -50 },
             { x: 0, y: -30 },
             { x: 30, y: -30 },
             { x: 10, y: -10 },
@@ -104,7 +105,7 @@ export class Hud {
             { x: -10, y: 10 },
             { x: -30, y: 30 },
             { x: 0, y: 30 },
-            { x: 0, y: 60 },
+            { x: 0, y: 50 },
             { x: 0, y: 30 },
             { x: 30, y: 30 },
             { x: 10, y: 10 },
