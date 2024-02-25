@@ -31,6 +31,11 @@ link do strony : 	http://localhost:8080/
 - [x] wykończenie gry => stworzenie menu, dodanie muzyki nagranej przez olę, nałorzenie filtra(blur)
 - [x]  dodanie punktacji i żyć
 - [x]  ulepszenie funkcji losującej asteroidy tak by utworzyć levele
+
+#### !!!
+- gracz jest nieśmiertelny zaraz po rozpoczęciu gry lub po utracię życia
+- gracz rozpoczyna z trzema życiami lecz za zdobytę punkty mogą mu dodać żyć(sześć żyć to max)
+- na tatek działa bezwładność;)
   
 ### linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
