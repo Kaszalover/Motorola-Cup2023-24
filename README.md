@@ -66,7 +66,7 @@ link do strony : 	http://localhost:8080/
 - [x] Podpięcie muzyki
 
 #### !!!
-- na klawiszy x uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie 
+- na klawiszy x uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie. Urzycie go jest możliwe tylko raz na poziom!!!
 
   
 ### linki do wiadomosci o Tempest :
