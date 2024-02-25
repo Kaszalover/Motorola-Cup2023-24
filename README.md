@@ -10,7 +10,7 @@ link do strony : 	http://localhost:8080/
  - [Link do dysku z muzyką i grafiką do gier](https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda)
 		 +zdjęcia szblonowe
  
- - [Zdjęcia z procesu twożenia gry](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing)
+ - [Zdjęcia z procesu twożenia gry](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing) <= warto zajrzeć;)
 
 # Asteroids - game
 ### Przewodnik po klawiszach
@@ -31,6 +31,11 @@ link do strony : 	http://localhost:8080/
 - [x] wykończenie gry => stworzenie menu, dodanie muzyki nagranej przez olę, nałorzenie filtra(blur)
 - [x]  dodanie punktacji i żyć
 - [x]  ulepszenie funkcji losującej asteroidy tak by utworzyć levele
+
+#### !!!
+- gracz jest nieśmiertelny zaraz po rozpoczęciu gry lub po utracię życia
+- gracz rozpoczyna z trzema życiami lecz za zdobytę punkty mogą mu dodać żyć(sześć żyć to max)
+- na tatek działa bezwładność;)
   
 ### linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
@@ -45,9 +50,26 @@ link do strony : 	http://localhost:8080/
   |**spacja**          |wystrzelenie pocisku      |
 
   ### Tworzenie gry:
+- [x] Stworzenie grafiki postaci(4 x przeciwnicy, gracz)
+- [x] Stworzenie 16 torów oraz **dodanie ruchu kamery by tory wyglądały jak w 3d**
+- [x] Dodanie ruchu poszczególnym przeciwniką oraz graczowi po slotach toru
+- [x] Stworzenie funkcji strzelania, podpięcie jej do przeciwników oraz gracz
+- [x] Dopisanie kolizji poszczególnych elementów gry
+- [x] Uwzględnienie specjalnych właściwości poszczególnych przeciwników ich ruchu
+- [x] Dodanie funkcji zmieniającej tor po usunięciu wszystkich przeciwników
+- [x] Zaimplementowanie funkcji tworzącej levele oraz zwiększającej trudność gry
+- [x] To danie do kolizji grafiki wybuchu, jednej odpowiadającej wybuchowi statku, a jednej wybuchowi przeciwnika
+- [x] Podpięcie klawisz x do Superzapper
+- [x] Zrobienie przyjść pomiędzy Levelami(ala 3d) + dodanie "avoid spikes"
+- [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
+- [x] Dodanie tekstów
+- [x] Podpięcie muzyki
+
+#### !!!
+- na klawiszy x uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie. Urzycie go jest możliwe tylko raz na poziom!!!
+
   
-  
-  ### linki do wiadomosci o Tempest :
+### linki do wiadomosci o Tempest :
  1)	https://www.mobygames.com/game/23846/tempest/screenshots/
  2)	https://strategywiki.org/wiki/Tempest/Gameplay
  3)	https://youtu.be/AiTgA3ZOoSo?feature=shared
@@ -64,6 +86,9 @@ link do strony : 	http://localhost:8080/
   |**strzałka w dòl**  | poruszanie się do tyłu	 |
   |**spacja**          |wystrzelenie pocisku     |
 	
+ ### Tworzenie gry;
+- [x] Stworzenie grafiki wektorowej(3d) wszystkich elementów
+
 
   ### linki do Battlezone :
  1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
