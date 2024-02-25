@@ -6,6 +6,11 @@ import { Landscape } from "./landscape.js";
 import { Hud } from "./hud.js";
 import { e, tan } from "mathjs";
 import { VectorsExplosionTank } from "./explosion.js";
+import { sound } from '@pixi/sound';
+sound.add('czolg', 'assets/czolg.mp3');
+sound.add('shot', 'assets/shot.mp3')
+sound.add('something', 'assets/something.mp3');
+sound.add('radar', 'assets/radar.mp3')
 
 export class Tor {
   #graphics;
@@ -36,7 +41,7 @@ export class Tor {
   #score;
   #timerFlicking = 0;
   #levelUp;
-
+  #radarCount = 0;
   #tankOne = VectorsData[0];
   #radar = VectorsData[1];
   #rocket = VectorsData[2];
@@ -398,6 +403,7 @@ export class Tor {
 
       if (this.readKeyPress(" ") && this.#reloadTime === 0) {
         console.log("shot");
+        sound.play('shot', { volume: 1, speed: 1 });
         this.#reloadTime = 50;
         this.#bullet.position = new Vec3(this.#playerPosition);
         this.#bullet.visible = true;
@@ -418,6 +424,7 @@ export class Tor {
       this.#tank.visible = false;
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#tank.position);
+      sound.play('shot', { volume: 2, speed: 0.6 });
       this.#lifeCount = this.#lifeCount - 1;
       console.log(`zycia: ${this.#lifeCount}`)
     }
@@ -427,6 +434,7 @@ export class Tor {
       this.#missile.visible = false;
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#missile.position);
+      sound.play('shot', { volume: 2, speed: 0.6 });
       this.#lifeCount = this.#lifeCount - 1;
       console.log(`zycia: ${this.#lifeCount}`)
     }
@@ -438,6 +446,11 @@ export class Tor {
       radarRotation.rotateY(this.#playerRotation - 180);
       radarPoint = radarPoint.mulMat(radarRotation);
       if (radarPoint.length() < 65) {
+        this.#radarCount++;
+        if ((this.#radarCount) % 50 === 0) {
+          sound.play('radar', { volume: 0.1, speed: 0.8 });
+        }
+
         this.#graphics.lineStyle(4, 0xffffff, 1);
         this.#graphics.drawCircle(400 + radarPoint.x, 70 + radarPoint.z, 1.5);
       }
@@ -533,6 +546,7 @@ export class Tor {
     position.y = 0;
     if (this.#tank.position.sub(position).length() < sensitiveRadius) {
       console.log("trafiony czolg");
+      sound.play('shot', { volume: 1, speed: 0.6 });
       this.#tank.visible = false;
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#tank.position);
@@ -542,6 +556,7 @@ export class Tor {
     }
     if (this.#ufo.position.sub(position).length() < sensitiveRadius) {
       console.log("trafione ufo");
+      sound.play('shot', { volume: 1, speed: 0.6 });
       this.simpleExplosion(this.#ufo.position);
       this.#score = this.#score + 5000;
       bullet.visible = false;
@@ -550,6 +565,7 @@ export class Tor {
     }
     if (this.#missile.position.sub(position).length() < sensitiveRadius) {
       console.log("pocisk trafiony");
+      sound.play('shot', { volume: 1, speed: 0.6 });
       this.#missile.visible = false;
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#missile.position);
@@ -670,6 +686,7 @@ export class Tor {
     //if (this.#missile.readyToShowCount <= 0) {
     let initRotation = this.#playerRotation;
     let distance = 130;
+    sound.play('something', { volume: 0.4, speed: 3, start: 0.7 });
 
     let position = new Vec3(0, 0, distance);
     let mr = new Matrix4().loadIdentity();

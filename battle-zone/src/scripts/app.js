@@ -5,6 +5,10 @@ import { Gracz } from "./gracz";
 import { Tor } from "./tor";
 import { Wybuch } from "./wybuch";
 import * as math from "mathjs";
+import { sound } from '@pixi/sound';
+
+
+
 
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
@@ -31,7 +35,9 @@ let exposionSet = new Set();
 let sizeTitle = 60;
 let zoomDirectionTitle = 1;
 
-
+sound.add('background', 'assets/background.mp3');
+// sound.add('something', 'assets/something.mp3');
+sound.play('background', { loop: true, volume: 0.6, speed: 0.7 });
 
 let radar = new PIXI.Graphics();
 
@@ -56,6 +62,9 @@ document.addEventListener("keyup", (e) => {
   if (e.key === " " && gameState === "menu") {
     e.stopPropagation();
     tor.initializerGame();
+    sound.play('something', { volume: 0.2, speed: 0.7, start: 0.7 });
+
+
     /*    
     gracz.restart();
     asteroidyRestart(asteroidy, app.stage);
@@ -186,6 +195,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       zyciaText.visible = true;
       if (!tor.hasPlayerLifes()) {
         gameState = "over";
+        sound.play('something', { volume: 0.2, speed: 0.7, start: 0.7 });
       }
     }
     if (gameState === "over") {
@@ -194,6 +204,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       zyciaText.visible = false;
       tor.hud.visible = false;
       radar.visible = false;
+      
 
 
     }
