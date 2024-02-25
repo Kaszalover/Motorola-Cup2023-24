@@ -81,6 +81,8 @@ export class Tor {
       geometry: this.#ufoGeometry,
       position: new Vec3(100, 0, 100),
       direction: true,
+      deadCount: 0,
+      visible: true,
     };
     this.#explosion = {
       position: new Vec3(0, 0, 0),
@@ -402,7 +404,7 @@ export class Tor {
       let radarRotation = new Matrix4(Matrix4.Identity);
       radarRotation.rotateY(this.#playerRotation - 180);
       radarPoint = radarPoint.mulMat(radarRotation);
-      if (radarPoint.length() < 65 ) {
+      if (radarPoint.length() < 65) {
         this.#graphics.lineStyle(4, 0xffffff, 1);
         this.#graphics.drawCircle(400 + radarPoint.x, 70 + radarPoint.z, 1.5);
       }
@@ -457,9 +459,7 @@ export class Tor {
 
     if (this.collisionRockCheck(bullet.position, 1)) {
       console.log("wybuch o skale");
-      this.#explosion.position = new Vec3(bullet.position);
-      this.#explosion.visible = true;
-      this.#explosion.couter = 0;
+      this.simpleExplosion(bullet.position);
       bullet.visible = false;
       return;
     }
@@ -469,6 +469,12 @@ export class Tor {
     p = p.mulMat(mr);
 
     this.drawObject(this.#graphics, bulletRotated, p);
+  }
+
+  simpleExplosion(position) {
+    this.#explosion.position = new Vec3(position);
+    this.#explosion.visible = true;
+    this.#explosion.couter = 0;
   }
 
   collisionRockCheck(position, sensitiveRadius) {
@@ -500,13 +506,31 @@ export class Tor {
     }
     if (this.#ufo.position.sub(position).length() < sensitiveRadius) {
       console.log("trafione ufo");
+      this.simpleExplosion(this.#ufo.position);
       this.#score = this.#score + 5000;
+      bullet.visible = false;
+      this.#ufo.deadCount = 1;
       return true;
     }
   }
 
   drawUfo(mr) {
     this.#currentColor = 0xffffff;
+    if (this.#ufo.deadCount > 0) {
+      this.#ufo.deadCount++;
+      if (this.#ufo.deadCount >= 30) {
+        this.#ufo.visible = false;
+        if (this.#ufo.deadCount >= 500) {
+          this.#ufo.deadCount = 0;
+          this.#ufo.visible = true;
+        }
+      }
+      const colors = [0xfeeb77, 0xffffff, 0x00ffff, 0xff0f0f];
+      this.#currentColor = colors[(this.#ufo.deadCount / 4) % 4];
+      // if (this.#ufo.deadCount === 30) {
+      //   this.#currentColor = 0xffffff;
+      // }
+    }
     let p1 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
       0,
@@ -543,7 +567,9 @@ export class Tor {
         new Vec3(0, 50, 0),
         mr
       );
-      this.drawObject(this.#graphics, ufoRotated, p);
+      if (this.#ufo.visible) {
+        this.drawObject(this.#graphics, ufoRotated, p);
+      }
     }
   }
 
@@ -756,6 +782,6 @@ export class Tor {
     this.#reloadTime = 50;
     this.#score = 0;
     this.#enemyBullets.clear();
-    
+
   }
 }
