@@ -755,5 +755,7 @@ export class Tor {
     this.#lifeCount = 4;
     this.#reloadTime = 50;
     this.#score = 0;
+    this.#enemyBullets.clear();
+    
   }
 }
