@@ -277,7 +277,7 @@ export class Tor {
     this.#objectRotation++;
     this.#reloadTime =
       this.#reloadTime > 0 ? this.#reloadTime - 1 : this.#reloadTime;
-    this.collisionTankAndUfo(this.#bullet.position, 1.5);
+    this.collisionTankAndUfo(this.#bullet, 1.5);
 
     let mr = new Matrix4().loadIdentity();
     mr.rotateY(this.#objectRotation * 4);
@@ -426,16 +426,16 @@ export class Tor {
   }
 
   drawBullets(mr) {
-    this.drawSingleBullet(mr, this.#bullet);
+    this.handleSingleBullet(mr, this.#bullet);
     this.#enemyBullets.forEach((b) => {
-      this.drawSingleBullet(mr, b);
+      this.handleSingleBullet(mr, b);
       if (!b.visible) {
         this.#enemyBullets.delete(b);
       }
     });
   }
 
-  drawSingleBullet(mr, bullet) {
+  handleSingleBullet(mr, bullet) {
     if (!bullet.visible) {
       return;
     }
@@ -452,6 +452,7 @@ export class Tor {
     bullet.position = bullet.position.add(bullet.direction);
     if (bullet.position.sub(this.#playerPosition).length() > 200) {
       bullet.visible = false;
+      return;
     }
 
     if (this.collisionRockCheck(bullet.position, 1)) {
@@ -485,8 +486,8 @@ export class Tor {
     return collided;
   }
 
-  collisionTankAndUfo(position, sensitiveRadius) {
-    position = new Vec3(position);
+  collisionTankAndUfo(bullet, sensitiveRadius) {
+    let position = new Vec3(bullet.position);
     position.y = 0;
     if (this.#tank.position.sub(position).length() < sensitiveRadius) {
       console.log("trafiony czolg");
@@ -494,8 +495,7 @@ export class Tor {
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#tank.position);
       this.#score = this.#score + 1000;
-
-
+      bullet.visible = false;
       return true;
     }
     if (this.#ufo.position.sub(position).length() < sensitiveRadius) {
