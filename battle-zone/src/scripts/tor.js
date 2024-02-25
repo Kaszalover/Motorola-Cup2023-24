@@ -24,6 +24,7 @@ export class Tor {
   #hud;
   #ufo;
   #tank;
+  #missile;
   #reloadTime = 50;
   #bullet;
   #enemyBullets = new Set();
@@ -66,7 +67,13 @@ export class Tor {
     this.#hud = {
       visible: true,
     }
-
+    this.#missile = {
+      geometry: this.#rocket,
+      position: new Vec3(100, 0, 100),
+      rotation: 0,
+      targetRotation: 0,
+      visible: true,
+    }
     this.#tank = {
       geometry: this.#tankOne,
       position: new Vec3(100, 0, 100),
@@ -76,11 +83,14 @@ export class Tor {
       stateCount: 50,
       reloadCount: 150,
       visible: true,
+      isAdvanced: false,
     };
     this.#ufo = {
       geometry: this.#ufoGeometry,
       position: new Vec3(100, 0, 100),
       direction: true,
+      deadCount: 0,
+      visible: true,
     };
     this.#explosion = {
       position: new Vec3(0, 0, 0),
@@ -298,6 +308,7 @@ export class Tor {
     this.drawUfo(mr);
     this.drawTank(mr);
     this.drawBullets(mr);
+    this.drawMissile(mr);
     if (this.#playerExplosion > 0) {
       this.#playerExplosion--;
       this.#hud.move("damage");
@@ -402,7 +413,7 @@ export class Tor {
       let radarRotation = new Matrix4(Matrix4.Identity);
       radarRotation.rotateY(this.#playerRotation - 180);
       radarPoint = radarPoint.mulMat(radarRotation);
-      if (radarPoint.length() < 65 ) {
+      if (radarPoint.length() < 65) {
         this.#graphics.lineStyle(4, 0xffffff, 1);
         this.#graphics.drawCircle(400 + radarPoint.x, 70 + radarPoint.z, 1.5);
       }
@@ -457,9 +468,7 @@ export class Tor {
 
     if (this.collisionRockCheck(bullet.position, 1)) {
       console.log("wybuch o skale");
-      this.#explosion.position = new Vec3(bullet.position);
-      this.#explosion.visible = true;
-      this.#explosion.couter = 0;
+      this.simpleExplosion(bullet.position);
       bullet.visible = false;
       return;
     }
@@ -469,6 +478,12 @@ export class Tor {
     p = p.mulMat(mr);
 
     this.drawObject(this.#graphics, bulletRotated, p);
+  }
+
+  simpleExplosion(position) {
+    this.#explosion.position = new Vec3(position);
+    this.#explosion.visible = true;
+    this.#explosion.couter = 0;
   }
 
   collisionRockCheck(position, sensitiveRadius) {
@@ -487,6 +502,9 @@ export class Tor {
   }
 
   collisionTankAndUfo(bullet, sensitiveRadius) {
+    if (!bullet.visible) {
+      return;
+    }
     let position = new Vec3(bullet.position);
     position.y = 0;
     if (this.#tank.position.sub(position).length() < sensitiveRadius) {
@@ -494,19 +512,71 @@ export class Tor {
       this.#tank.visible = false;
       this.#explosionTank.visible = true;
       this.#explosionTank.position = new Vec3(this.#tank.position);
-      this.#score = this.#score + 1000;
+      this.#score += this.#tank.isAdvanced ? 3000 : 1000;
       bullet.visible = false;
       return true;
     }
     if (this.#ufo.position.sub(position).length() < sensitiveRadius) {
       console.log("trafione ufo");
+      this.simpleExplosion(this.#ufo.position);
       this.#score = this.#score + 5000;
+      bullet.visible = false;
+      this.#ufo.deadCount = 1;
       return true;
+    }
+    if (this.#missile.position.sub(position).length() < sensitiveRadius) {
+      console.log("pocisk trafiony");
+      this.#missile.visible = false;
+      this.#explosionTank.visible = true;
+      this.#explosionTank.position = new Vec3(this.#missile.position);
+      this.#score += 2000;
+      bullet.visible = false;
+      return true;
+    }
+  };
+
+  drawMissile(mr) {
+    this.#currentColor = 0xffffff;
+    if (!this.#missile.visible) {
+      return;
+    }
+    let tr = new Matrix4().loadIdentity();
+    tr.rotateY(-this.#playerRotation + this.#missile.rotation);
+    let tankRotated = this.calculateGeometry(
+      this.#missile.geometry,
+      new Vec3(0, 30, 0),
+      tr,
+      false,
+    );
+
+
+    let p = new Vec3(this.#missile.position);
+    p = p.sub(this.#playerPosition);
+    p = p.mulMat(mr);
+    if (p.z >= 5) {
+      let mr = new Matrix4().loadIdentity();
+      mr.rotateY(this.#objectRotation * 4);
+      this.#isTargetInCross = this.drawObject(this.#graphics, tankRotated, p);
     }
   }
 
   drawUfo(mr) {
     this.#currentColor = 0xffffff;
+    if (this.#ufo.deadCount > 0) {
+      this.#ufo.deadCount++;
+      if (this.#ufo.deadCount >= 30) {
+        this.#ufo.visible = false;
+        if (this.#ufo.deadCount >= 500) {
+          this.#ufo.deadCount = 0;
+          this.#ufo.visible = true;
+        }
+      }
+      const colors = [0xfeeb77, 0xffffff, 0x00ffff, 0xff0f0f];
+      this.#currentColor = colors[(this.#ufo.deadCount / 4) % 4];
+      // if (this.#ufo.deadCount === 30) {
+      //   this.#currentColor = 0xffffff;
+      // }
+    }
     let p1 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
       0,
@@ -543,7 +613,9 @@ export class Tor {
         new Vec3(0, 50, 0),
         mr
       );
-      this.drawObject(this.#graphics, ufoRotated, p);
+      if (this.#ufo.visible) {
+        this.drawObject(this.#graphics, ufoRotated, p);
+      }
     }
   }
 
@@ -562,6 +634,9 @@ export class Tor {
       this.#tank.readyToShowCount = 50;
       positionFree = !this.collisionRockCheck(position, 2);
     }
+    let isAdvancedTank = Math.random() > 0.5;
+    this.#tank.geometry = isAdvancedTank ? this.#tankTwo : this.#tankOne;
+    this.#tank.isAdvanced = isAdvancedTank;
   }
 
   moveTank() {
@@ -600,23 +675,25 @@ export class Tor {
 
     this.#tank.reloadCount--;
     if (this.#tank.reloadCount < 0) {
-      this.#tank.reloadCount = 150;
+      this.#tank.reloadCount = this.#tank.isAdvanced ? 150 : 300;
       this.addEnemyBullet(this.#tank.rotation, this.#tank.position);
     }
+    let rotationSpeed = this.#tank.isAdvanced ? 1.2 : 0.8;
+    let moveSpeed = this.#tank.isAdvanced ? 0.8 : 0.2;
 
     switch (this.#tank.state) {
       case "rotation":
         if (Math.abs(this.#tank.rotation - this.#tank.targetRotation) > 1) {
           this.#tank.rotation +=
-            this.#tank.rotation - this.#tank.targetRotation < 0 ? 1 : -1;
+            this.#tank.rotation - this.#tank.targetRotation < 0 ? rotationSpeed : -rotationSpeed;
         } else {
           this.#tank.state = "move";
         }
         break;
       default:
         let normalizedRotation = (360 + this.#tank.rotation) % 360;
-        let z = Math.sin((normalizedRotation / 360) * 2 * Math.PI) * 0.2;
-        let x = Math.cos((normalizedRotation / 360) * 2 * Math.PI) * 0.2;
+        let z = Math.sin((normalizedRotation / 360) * 2 * Math.PI) * moveSpeed;
+        let x = Math.cos((normalizedRotation / 360) * 2 * Math.PI) * moveSpeed;
         let newPosition = this.#tank.position.sub(new Vec3(x, 0, z));
         if (!this.collisionRockCheck(newPosition, 2)) {
           this.#tank.position = newPosition;
@@ -755,5 +832,7 @@ export class Tor {
     this.#lifeCount = 4;
     this.#reloadTime = 50;
     this.#score = 0;
+    this.#enemyBullets.clear();
+
   }
 }
