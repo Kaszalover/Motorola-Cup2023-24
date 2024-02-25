@@ -86,6 +86,9 @@ link do strony : 	http://localhost:8080/
   |**strzałka w dòl**  | poruszanie się do tyłu	 |
   |**spacja**          |wystrzelenie pocisku     |
 	
+ ### Tworzenie gry;
+- [x] Stworzenie grafiki wektorowej(3d) wszystkich elementów
+
 
   ### linki do Battlezone :
  1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
