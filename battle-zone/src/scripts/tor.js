@@ -502,6 +502,9 @@ export class Tor {
   }
 
   collisionTankAndUfo(bullet, sensitiveRadius) {
+    if (!bullet.visible) {
+      return;
+    }
     let position = new Vec3(bullet.position);
     position.y = 0;
     if (this.#tank.position.sub(position).length() < sensitiveRadius) {
@@ -521,13 +524,22 @@ export class Tor {
       this.#ufo.deadCount = 1;
       return true;
     }
+    if (this.#missile.position.sub(position).length() < sensitiveRadius) {
+      console.log("pocisk trafiony");
+      this.#missile.visible = false;
+      this.#explosionTank.visible = true;
+      this.#explosionTank.position = new Vec3(this.#missile.position);
+      this.#score += 2000;
+      bullet.visible = false;
+      return true;
+    }
   };
 
   drawMissile(mr) {
     this.#currentColor = 0xffffff;
-    // if (!this.#tank.visible) {
-    //   return;
-    // }
+    if (!this.#missile.visible) {
+      return;
+    }
     let tr = new Matrix4().loadIdentity();
     tr.rotateY(-this.#playerRotation + this.#missile.rotation);
     let tankRotated = this.calculateGeometry(
@@ -541,7 +553,6 @@ export class Tor {
     let p = new Vec3(this.#missile.position);
     p = p.sub(this.#playerPosition);
     p = p.mulMat(mr);
-    p.y += 50;
     if (p.z >= 5) {
       let mr = new Matrix4().loadIdentity();
       mr.rotateY(this.#objectRotation * 4);
