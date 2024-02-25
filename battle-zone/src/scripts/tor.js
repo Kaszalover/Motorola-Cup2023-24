@@ -73,6 +73,10 @@ export class Tor {
       rotation: 0,
       targetRotation: 0,
       visible: true,
+      targetRotation: 0,
+      state: "rotation",
+      stateCount: 50,
+      zygzak: 30,
     }
     this.#tank = {
       geometry: this.#tankOne,
@@ -536,12 +540,13 @@ export class Tor {
   };
 
   drawMissile(mr) {
+    this.moveMissile();
     this.#currentColor = 0xffffff;
     if (!this.#missile.visible) {
       return;
     }
     let tr = new Matrix4().loadIdentity();
-    tr.rotateY(-this.#playerRotation + this.#missile.rotation);
+    tr.rotateY(-this.#playerRotation + this.#missile.rotation + 180);
     let tankRotated = this.calculateGeometry(
       this.#missile.geometry,
       new Vec3(0, 30, 0),
@@ -638,6 +643,71 @@ export class Tor {
     this.#tank.geometry = isAdvancedTank ? this.#tankTwo : this.#tankOne;
     this.#tank.isAdvanced = isAdvancedTank;
   }
+
+  moveMissile() {
+
+    if (!this.#missile.visible) {
+      return;
+    }
+    this.#missile.stateCount--;
+    if (this.#missile.stateCount < 0) {
+      this.#missile.stateCount = 15;
+      switch (this.#missile.state) {
+        case "rotation":
+          this.#missile.state = "move";
+          break;
+
+        default:
+          this.#missile.state = "rotation";
+          let direction = this.#missile.position.sub(this.#playerPosition);
+          this.#missile.targetRotation =
+            (Math.atan2(direction.z, direction.x) * 180) / Math.PI;
+          if (direction.length() > 30) {
+            this.#missile.targetRotation += this.#missile.zygzak
+          }
+          this.#missile.zygzak = - this.#missile.zygzak;
+          this.#missile.stateCount = 150;
+
+          break;
+      }
+      // console.log(`dx: ${direction.x} dz: ${direction.z}`);
+      console.log(
+        `target: ${this.#missile.targetRotation} c: ${this.#missile.rotation} sc: ${this.#missile.stateCount} s: ${this.#missile.state}`
+      );
+    }
+
+    this.#missile.reloadCount--;
+    if (this.#missile.reloadCount < 0) {
+      this.#missile.reloadCount = this.#missile.isAdvanced ? 150 : 300;
+      this.addEnemyBullet(this.#missile.rotation, this.#missile.position);
+    }
+    let rotationSpeed = 4;
+    let moveSpeed = 0.7;
+
+    switch (this.#missile.state) {
+      case "rotation":
+        if (Math.abs(this.#missile.rotation - this.#missile.targetRotation) > 4) {
+          this.#missile.rotation +=
+            this.#missile.rotation - this.#missile.targetRotation < 0 ? rotationSpeed : -rotationSpeed;
+        } else {
+          this.#missile.stateCount = 0;
+        }
+        break;
+      default:
+        let normalizedRotation = (360 + this.#missile.rotation) % 360;
+        let z = Math.sin((normalizedRotation / 360) * 2 * Math.PI) * moveSpeed;
+        let x = Math.cos((normalizedRotation / 360) * 2 * Math.PI) * moveSpeed;
+        let newPosition = this.#missile.position.sub(new Vec3(x, 0, z));
+        //if (!this.collisionRockCheck(newPosition, 2)) {
+        this.#missile.position = newPosition;
+        //} else {
+        //  this.#missile.state = "rotation";
+        //  this.#missile.targetRotation = this.#missile.targetRotation + 90;
+        //}
+        break;
+    }
+  }
+
 
   moveTank() {
     if (this.#tank.readyToShowCount > 0) {
