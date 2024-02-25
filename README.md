@@ -56,7 +56,7 @@ link do strony : 	http://localhost:8080/
 - [x] To danie do kolizji grafiki wybuchu, jednej odpowiadającej wybuchowi statku, a jednej wybuchowi przeciwnika
 - [x] Zrobienie przyjść pomiędzy Levelami(ala 3d) + dodanie "avoid spikes"
 - [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
-- [x] To danie tekstów
+- [x] Dodanie tekstów
 - [x] Podpięcie muzyki
   
   ### linki do wiadomosci o Tempest :
