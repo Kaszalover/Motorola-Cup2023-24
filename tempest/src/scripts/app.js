@@ -95,18 +95,6 @@ for (let index = 0; index < 200; index++) {
 }
 gwiazdy.position.x = maxWidth / 2;
 gwiazdy.position.y = maxWidth / 2;
-//app.stage.addChild(gwiazdy);
-
-let zoomBlur = new ZoomBlurFilter();
-
-zoomBlur.center = [maxWidth / 2, maxHeight / 2];
-//zoomBlur.centerX = maxWidth / 2;
-//zoomBlur.centerY = maxHeight / 2;
-zoomBlur.strength = 0.01;
-zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
-// gwiazdy.filters = [zoomBlur];
-
-
 
 let zyciaText;
 zyciaText = new PIXI.Text(
@@ -260,7 +248,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
         gwiazdy.scale.y = 0.5;
       }
 
-      zoomBlur.strength = 0.01 + gwiazdy.scale.x / 10;
       tor.move();
       gracz.move(app.stage);
       tor.opponents.forEach((element) => {
@@ -304,7 +291,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
-      // checkCollisionPlayerNets(gracz, tor.nets);
       //sound.play('levelUp', {volume: 1, speed: 1, end:1});
 
       if (transferTimer <= 0) {
@@ -320,6 +306,12 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
+      if (checkCollisionPlayerNets(gracz, tor.nets,  ((transferTimer - 20)/2))) {
+        gracz.oneLiveDeath();
+        let wybuch = new Wybuch(tor, gracz.slot, gracz.distance, true);
+        exposionSet.add(wybuch);
+        app.stage.addChild(wybuch.graphics);
+      };
       //checkCollisionPlayerNets(gracz, tor.nets);
       transferTimer--;
       if (transferTimer == 20) {
@@ -473,6 +465,25 @@ function checkCollisionBulletsNets(bullets, nets) {
       }
     });
   });
+}
+
+function checkCollisionPlayerNets(player, nets, distance) {
+  if (player.isDeathless) {
+    return;
+  }
+  let isPlayerHit = false;
+  nets.forEach((net) => {
+    if (net.isEmpty) {
+      return;
+    }
+    if (player.slot === net.slot) {
+      if ((net.distance - 0.2 < distance) && (net.distance + 0.2 > distance)) {
+        sound.play('crash', { volume: 1000, speed: 2, end: 1.5 });
+        isPlayerHit = true;
+      }
+    }
+  });
+  return isPlayerHit;
 }
 
 // function checkCollisionPlayerNets(player, nets) {
