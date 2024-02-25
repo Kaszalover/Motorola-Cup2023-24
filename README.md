@@ -45,7 +45,19 @@ link do strony : 	http://localhost:8080/
   |**spacja**          |wystrzelenie pocisku      |
 
   ### Tworzenie gry:
-  
+- [x] Stworzenie grafiki postaci(4 x przeciwnicy, gracz)
+- [x] Stworzenie 16 torów oraz **dodanie ruchu kamery by tory wyglądały jak w 3d**
+- [x] Dodanie ruchu poszczególnym przeciwniką oraz graczowi po slotach toru
+- [x] Stworzenie funkcji strzelania, podpięcie jej do przeciwników oraz gracz
+- [x] Dopisanie kolizji poszczególnych elementów gry
+- [x] Uwzględnienie specjalnych właściwości poszczególnych przeciwników ich ruchu
+- [x] Dodanie funkcji zmieniającej tor po usunięciu wszystkich przeciwników
+- [x] Zaimplementowanie funkcji tworzącej levele oraz zwiększającej trudność gry
+- [x] To danie do kolizji grafiki wybuchu, jednej odpowiadającej wybuchowi statku, a jednej wybuchowi przeciwnika
+- [x] Zrobienie przyjść pomiędzy Levelami(ala 3d) + dodanie "avoid spikes"
+- [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
+- [x] To danie tekstów
+- [x] Podpięcie muzyki
   
   ### linki do wiadomosci o Tempest :
  1)	https://www.mobygames.com/game/23846/tempest/screenshots/
