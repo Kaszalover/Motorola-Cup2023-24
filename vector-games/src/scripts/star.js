@@ -37,11 +37,21 @@ export class Star {
         graphics.rotation = Math.PI;
         // graphics.visible = false;
         this.#graphic = graphics;
+        this.#graphic.visible = false;
     }
 
+    resetart() {
+        this.#graphic.visible = true;
+        this.#position = {
+            x: 800 + Math.floor(Math.random() * 50), y: Math.floor(Math.random() * 800)
+        };
+
+    }
 
     move(stage) {
-
+        if (!this.#graphic.visible) {
+            return;
+        }
         this.#graphic.visible = true;
         this.#position.x += -2;
         this.#position.y += -2;
@@ -91,5 +101,11 @@ export class Star {
     set position(newPosition) {
         this.#position = newPosition;
     }
+
+    get isVisible() {
+        return this.#graphic.visible;
+    }
+
+
 }
 
