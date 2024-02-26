@@ -53,7 +53,7 @@ export class Tor {
 
   set trackIndex(newTrackIndex) {
     this.#trackIndex = newTrackIndex;
-    if (this.#trackIndex > 15) {
+    if (this.#trackIndex > 16) {
       this.#trackIndex = 0;
     }
 
@@ -456,6 +456,26 @@ export class Tor {
   initTracks() {
     //1
     let pattern = [
+      [
+        { x: 1370, y: 650 },
+        { x: 1650, y: 400 },
+        { x: 1900, y: 515 },
+        { x: 1990, y: 755 },
+        { x: 1995, y: 1035 },
+        { x: 1875 , y: 1305 },
+        { x: 1760, y: 1540 },
+        { x: 1600, y: 1700 },
+        { x: 1370, y: 1850 },
+        { x: 1125, y: 1700 },
+        { x: 905, y: 1540 },
+        { x: 760, y: 1305 },
+        { x: 710, y: 1035 },
+        { x: 710, y: 755 },
+        { x: 800, y: 515 },
+        { x: 1050, y: 400 },
+        { x: 1370, y: 650 },
+      ],
+      //1
       [
         { x: 1370, y: 295 },
         { x: 1605, y: 360 },
