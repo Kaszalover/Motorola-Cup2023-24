@@ -17,7 +17,7 @@ export class Ufo {
         this.arena = arena;
         this.buildGraphics();
         this.wybuch();
-        // this.#licznikWybuchu = 0;
+        //this.#licznikWybuchu = 0;
 
     }
 
@@ -41,7 +41,7 @@ export class Ufo {
         graphics.lineTo(55, 16);
         graphics.moveTo(0, 31);
         graphics.lineTo(76, 31);
-
+       
         // graphics.visible = false;
         this.#graphic = graphics;
     }
@@ -58,11 +58,28 @@ export class Ufo {
     }
 
     wybuch() {
+
+
         this.#graphic.visible = false;
 
-
-
         this.#czasDoUruchomieniaUfo = 500;
+        // if (this.#czasDoUruchomieniaUfo > 0) {
+        //     this.#graphic.clear();
+        //     this.#graphic.lineStyle(2, 0xfeeb77, 1);
+        //     this.graphic.moveTo(-30, 10);
+        //     this.graphic.lineTo(-10, -5);
+        //     this.graphic.lineTo(-20, -30);
+        //     this.graphic.lineTo(0, -10);
+        //     this.graphic.lineTo(20, -30);
+        //     this.graphic.lineTo(10, -5);
+        //     this.graphic.lineTo(30, 10);
+        //     this.graphic.lineTo(10, 10);
+        //     this.graphic.lineTo(0, 30);
+        //     this.graphic.lineTo(10, -10);
+        //     this.graphic.lineTo(30, 10);
+
+        // }
+
         this.#zmianaPolorzenia++;
         this.#position.x = 800 + Math.floor(Math.random() * 50) + this.#zmianaPolorzenia;
         this.#position.y = Math.floor(Math.random() * 800) + this.#zmianaPolorzenia;
@@ -74,6 +91,7 @@ export class Ufo {
     }
 
     move(stage) {
+
         this.#pociski.forEach(element => {
             element.move();
             if (!element.czyMamEnergie) {
@@ -86,6 +104,10 @@ export class Ufo {
         this.#czasNaladowania--;
         if (this.#czasDoUruchomieniaUfo > 0) {
             this.#czasDoUruchomieniaUfo--;
+            // if (this.#czasDoUruchomieniaUfo >= 0) {
+            //     this.#graphic.clear();
+            //     this.buildGraphics();
+            // }
             return;
         }
         this.#graphic.visible = true;
@@ -142,12 +164,12 @@ export class Ufo {
 
     usunPocisk(pocisk, stage) {
         if (!this.#pociski.has(pocisk)) {
-          return;
+            return;
         }
-    
+
         stage.removeChild(pocisk.graphic);
         this.#pociski.delete(pocisk);
-      }
+    }
 
     get graphic() {
         return this.#graphic;

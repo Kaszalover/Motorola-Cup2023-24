@@ -6,6 +6,7 @@ import { Pocisk } from "./pocisk";
 import { Wybuch } from "./wybuch";
 import { AdvancedBloomFilter } from '@pixi/filter-advanced-bloom';
 import { Container } from 'pixi.js';
+import { Star } from "./star";
 
 // const container = new Container();
 
@@ -30,11 +31,20 @@ const punktyZaTrafienie = 10;
 let stanGry = "menu";
 let gameOverTimeout = 100;
 let bonusZycia = 0;
+let isUfoDead = false;
 
 let filter = new AdvancedBloomFilter();
 //filter.blur = 200;
 filter.bloomScale = 1.4;
 app.stage.filters = [filter];
+
+let asteroidy = new Set();
+let wybuchy = new Set();
+let liczbaAsteroid = 5;
+asteroidyRestart(asteroidy, app.stage);
+
+let star = new Star({ width: maxWidth, height: maxHeight });
+app.stage.addChild(star.graphic);
 
 
 document.addEventListener("keyup", (e) => {
@@ -74,14 +84,13 @@ gracz.zyciaText = zyciaText;
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
 
-let asteroidy = new Set();
-let wybuchy = new Set();
-let liczbaAsteroid = 5;
-asteroidyRestart(asteroidy, app.stage);
+
+
+
 
 
 let score = 0;
-let scoreText, mainTitleText, gameOverText, playGameText;
+let scoreText, mainTitleText, deadlessTitleText, gameOverText, playGameText;
 PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText = new PIXI.Text(
     "0000000",
@@ -104,6 +113,17 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   );
   mainTitleText.y = 200;
   mainTitleText.x = (maxWidth - mainTitleText.getBounds().width) / 2;
+
+  deadlessTitleText = new PIXI.Text(
+    "Player is deathless",
+    new PIXI.TextStyle({
+      fontFamily: "Dotrice Regular",
+      fontSize: 50,
+      fill: "#aaffff",
+    })
+  );
+  deadlessTitleText.y = 300;
+  deadlessTitleText.x = 50;
 
   gameOverText = new PIXI.Text(
     "GAME OVER",
@@ -136,6 +156,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(mainTitleText);
   app.stage.addChild(scoreText);
   app.stage.addChild(zyciaText);
+  app.stage.addChild(deadlessTitleText);
 
   sound.play('podklad', { loop: true, volume: 0.2, speed: 0.5 });
 
@@ -148,9 +169,11 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       asteroidy.forEach((item) => {
         item.move();
       });
+      star.graphic.visible = false;
       ufo.move(app.stage);
       gracz.visible = false;
       ufo.visible = false;
+      deadlessTitleText.visible = false;
     }
 
     if (stanGry === "gra") {
@@ -162,7 +185,8 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       });
       gracz.move(app.stage);
       ufo.move(app.stage);
-
+      star.move(app.stage);
+      star.graphic.visible = true;
 
       sprawdzKolizjeGracza();
       sprawdzKolizjeUfo();
@@ -171,12 +195,10 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       scoreText.text = score.toString().padStart(7, "0").slice(-7);
 
       if (bonusZycia + 10000 < score) {
-
         bonusZycia += 10000;
         gracz.dodajZycie();
 
       }
-
       if (gracz.mamyZycia === false) {
         stanGry = "over";
         gameOverTimeout = 100;
@@ -196,7 +218,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       wybuchy.forEach((item) => {
         item.move();
       });
-
+      star.graphic.visible = false;
       gracz.move(app.stage);
       ufo.move(app.stage);
       gameOverTimeout--;
@@ -217,12 +239,18 @@ function levelUp() {
   asteroidyRestart(asteroidy, app.stage);
   gracz.chwilowoNiesmiertelny(50);
   sound.play('levelUp', { end: 3 });
+  deadlessTitleText.visible = true;
 }
 function graczWybuch() {
   if (gracz.jestNiesmiertelny) {
+    deadlessTitleText.visible = true;
     return;
   }
   gracz.wybuch();
+}
+
+if (!gracz.chwilowoNiesmiertelny()) {
+  deadlessTitleText.visible = false;
 }
 
 function sprawdzKolizjeGracza() {
@@ -256,6 +284,7 @@ function sprawdzKolizjePociski(stage) {
   gracz.wystrzelonePociski.forEach((pocisk) => {
     let ufoBounds = ufo.graphic.getBounds(false);
     let pociskBounds = pocisk.graphic.getBounds(false);
+    let starBouds = star.graphic.getBounds(false);
     let asteroidyKolizyjne = [];
     asteroidy.forEach((item, index) => {
       let astroBounds = item.graphic.getBounds(false);
@@ -269,11 +298,20 @@ function sprawdzKolizjePociski(stage) {
     });
 
     if (ufo.jestWidoczne && testForAABB(pociskBounds, ufoBounds)) {
-
+      isUfoDead = true;
       gracz.usunPocisk(pocisk, stage);
       score += 100;
       ufoWybuch();
       sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
+
+    }
+    if (testForAABB(pociskBounds, starBouds)) {
+      gracz.usunPocisk(pocisk, stage);
+      score += 1000;
+      sound.play('crash', { volume: 0.1, speed: 2, end: 1.5 });
+      app.stage.removeChild(star.graphic);
+      gracz.chwilowoNiesmiertelny(150);
+      deadlessTitleText.visible = true;
 
     }
 
@@ -329,6 +367,7 @@ function sprawdzKolizjeUfo() {
   if (testForAABB(ufoBounds, graczBounds)) {
     ufoWybuch();
     graczWybuch();
+    isUfoDead = true;
     sound.play('crash', { volume: 0.9, speed: 2 });
 
   }
@@ -345,6 +384,8 @@ function sprawdzKolizjeUfo() {
   });
 
 }
+
+
 function sprawdzKolizjeUfoPocisk(stage) {
 
   ufo.wystrzelonePociski.forEach((pocisk) => {
