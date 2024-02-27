@@ -4,12 +4,12 @@
 # Uruchomienie gier
    ## Instalacja 
  1) Wymagany jest nodejs (projekt był tworzony na wersji 18.12.1) `https://nodejs.org/en`
- 2) Należy zklonować repozytorium z `main` gałęzi
+ 2) Należy sklonować repozytorium z `main` gałęzi
  3) Każda z gier posiada podkatalog:
     - vector-games - Asteroids
     - tempest - Tempest
     - battle-zone - Battlezone
- 4) Aby uruchomić pojedyńczą gre należy przejść do podkatalogu gry
+ 4) Aby uruchomić pojedyńczą grę należy przejść do podkatalogu gry
  5) Należ odtworzyć konsole (linia poleceń Windows cmd lub terminal Visual Studio Code) w katalogu gry
  6) W lini poleceń uruchomić instalowanie pakietów komędą `npm install`
  7) Uruchamianie lokalnego serwera gry poprzez komędę `npm run start`
