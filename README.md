@@ -1,8 +1,8 @@
 # MotorolaScienceCup2023/24
 
 
-## Uruchomienie gier
-### Instalacja 
+# Uruchomienie gier
+   ## Instalacja 
 aby odpalić gre należy wpisać do terminala => npm run start
 link do strony : 	http://localhost:8080/
 
@@ -31,11 +31,13 @@ link do strony : 	http://localhost:8080/
 - [x] wykończenie gry => stworzenie menu, dodanie muzyki nagranej przez olę, nałorzenie filtra(blur)
 - [x]  dodanie punktacji i żyć
 - [x]  ulepszenie funkcji losującej asteroidy tak by utworzyć levele
+- [x]  Dodanie dodatku: gwiazdy po ktorej zestrzelenu gracz jest niesmiertelny przez pare sekund 
 
 #### !!!
 - gracz jest nieśmiertelny zaraz po rozpoczęciu gry lub po utracię życia
 - gracz rozpoczyna z trzema życiami lecz za zdobytę punkty mogą mu dodać żyć(sześć żyć to max)
 - na tatek działa bezwładność;)
+- gwiazda pojawia sie raz na jakis czs, by zdobyc chwilowa niesmiertelność trzeba ją zestrzelić 
   
 ### linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
@@ -64,9 +66,11 @@ link do strony : 	http://localhost:8080/
 - [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
 - [x] Dodanie tekstów
 - [x] Podpięcie muzyki
+- [x] Dodanie dodatku: dorobienie trzech autorskich torór do gry(teraz łącznie jest ich 19!) 
 
 #### !!!
 - na klawiszy x uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie. Urzycie go jest możliwe tylko raz na poziom!!!
+- kolizja jest oparta na slotach i dystancie elemętów
 
   
 ### linki do wiadomosci o Tempest :
@@ -87,8 +91,24 @@ link do strony : 	http://localhost:8080/
   |**spacja**          |wystrzelenie pocisku     |
 	
  ### Tworzenie gry;
-- [x] Stworzenie grafiki wektorowej(3d) wszystkich elementów
+- [x] Stworzenie grafiki wektorowej(3d) wszystkich elementów: czołg, super czołg, ufo, pocisk
+- [x] Stworzenie elemętów otoczenia: elemętów za którymi można się kryć, tła
+- [x] Utworzenie areny oraz dodanie elementów otoczenia
+- [x] Dodanie przeciwników oraz stworznie ich róchów
+- [x] Dodanie stzrelania gracza i przeciwników(+grafika pocisku)
+- [x] Podpięcie klawiszy do róchów gracza
+- [x] Dodanie funkcji zwiększającej trudność wraz z ilością pokonanych przeciwników
+- [x] Zrobienie kolizji wszystkich elemętów: przciwnik, garcz, pocisk, elemęty areny
+- [x] Zrobienie grafiki wybuchu x2 (do przeciwników i nieruchomych obiektów)
+- [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
+- [x] Dodanie muzyki
+- [x] Dodanie punktacji
+- [x] Stworzenie radaru
 
+### !!!
+- W tej grze kolizja została zrobiona na kołach (punkt i promien).
+- Była to chba najciekawsza gra do zrobiena z uwagi na grafikę tam wykożystywaną
+- Niestety jest to ostatnia gra, na którą czasu trochę zabrakło by ją okrzątnąc
 
   ### linki do Battlezone :
  1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
