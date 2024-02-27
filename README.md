@@ -11,7 +11,7 @@
     - battle-zone - Battlezone
  4) Aby uruchomić pojedynczą grę należy przejść do podkatalogu gry
  5) Należ odtworzyć konsolę (linia poleceń Windows cmd lub terminal Visual Studio Code) w katalogu gry
- 6) W lini poleceń uruchomić instalowanie pakietów komendą `npm install`
+ 6) W linii poleceń uruchomić instalowanie pakietów komendą `npm install`
  7) Uruchamianie lokalnego serwera gry poprzez komendę `npm run start`
  8) Otwarcie gry w przeglądarce internetowej Firefox poprzez wpisanie adresu `http://localhost:8080/` - miłej zabawy ;)
 
