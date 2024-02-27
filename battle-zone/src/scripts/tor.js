@@ -460,7 +460,7 @@ export class Tor {
       let radarRotation = new Matrix4(Matrix4.Identity);
       radarRotation.rotateY(this.#playerRotation - 180);
       radarPoint = radarPoint.mulMat(radarRotation);
-      if (radarPoint.length() < 65) {
+      if (radarPoint.length() < 65 && this.#lifeCount > 0 ) {
         this.#radarCount++;
         if (this.#radarCount % 50 === 0) {
           sound.play("radar", { volume: 0.1, speed: 0.8 });
