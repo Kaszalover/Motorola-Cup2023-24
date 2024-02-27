@@ -9,17 +9,17 @@
     - vector-games - Asteroids
     - tempest - Tempest
     - battle-zone - Battlezone
- 4) Aby uruchomić pojedyńczą grę należy przejść do podkatalogu gry
- 5) Należ odtworzyć konsole (linia poleceń Windows cmd lub terminal Visual Studio Code) w katalogu gry
- 6) W lini poleceń uruchomić instalowanie pakietów komędą `npm install`
- 7) Uruchamianie lokalnego serwera gry poprzez komędę `npm run start`
- 8) Otwarcię gry w przeglądarcę internetowej Firefox poprzez wpisanie adresu `http://localhost:8080/` - miłej zabawy ;)
+ 4) Aby uruchomić pojedynczą grę należy przejść do podkatalogu gry
+ 5) Należ odtworzyć konsolę (linia poleceń Windows cmd lub terminal Visual Studio Code) w katalogu gry
+ 6) W lini poleceń uruchomić instalowanie pakietów komendą `npm install`
+ 7) Uruchamianie lokalnego serwera gry poprzez komendę `npm run start`
+ 8) Otwarcie gry w przeglądarce internetowej Firefox poprzez wpisanie adresu `http://localhost:8080/` - miłej zabawy ;)
 
-### O przrebiegu tworzenia gier (+zdj)
+### O przebiegu tworzenia gier (+zdj)
  - [Link do dysku z muzyką i grafiką do gier](https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda)
-		 +zdjęcia szblonowe
+		 +zdjęcia szablonowe
  
- - [Zdjęcia z procesu twożenia gry](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing) <= warto zajrzeć;)
+ - [Zdjęcia z procesu tworzenia gry](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing) <= warto zajrzeć;)
 
 # Asteroids - game
 ### Przewodnik po klawiszach
@@ -36,17 +36,17 @@
 - [x] dodanie funkcji losującej rodzaj i wielkość asteroidy(+wprowadzenie ruchu asteroidy)
 - [x] dodanie poruszającego się ufo
 - [x] dodanie strzelania (ufo,gracz)
-- [x] stworzenie funkcji sprtawdzającej koliz na podstawie Boud boxów(+dodanie wybuchów )
-- [x] wykończenie gry => stworzenie menu, dodanie muzyki nagranej przez olę, nałorzenie filtra(blur)
+- [x] stworzenie funkcji sprawdzającej kolize na podstawie Boud boxów(+dodanie wybuchów )
+- [x] wykończenie gry => stworzenie menu, dodanie muzyki nagranej przez Olę, nałożenie filtra(blur)
 - [x]  dodanie punktacji i żyć
 - [x]  ulepszenie funkcji losującej asteroidy tak by utworzyć levele
-- [x]  Dodanie dodatku: gwiazdy po ktorej zestrzelenu gracz jest niesmiertelny przez pare sekund 
+- [x]  Dodanie dodatku: gwiazdy, po której zestrzelenu gracz jest nieśmiertelny przez parę sekund 
 
 #### !!!
 - gracz jest nieśmiertelny zaraz po rozpoczęciu gry lub po utracię życia
-- gracz rozpoczyna z trzema życiami lecz za zdobytę punkty mogą mu dodać żyć(sześć żyć to max)
-- na tatek działa bezwładność;)
-- gwiazda pojawia sie raz na jakis czs, by zdobyc chwilowa niesmiertelność trzeba ją zestrzelić 
+- gracz rozpoczyna z trzema życiami, lecz zdobyte punkty mogą mu dodać żyć(sześć żyć to max)
+- na statek działa bezwładność;)
+- gwiazda pojawia się raz na jakiś czas, by zdobyć chwilową nieśmiertelność trzeba ją zestrzelić 
   
 ### linki do wiadomości o Asteroids(reference):
 1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
@@ -63,27 +63,27 @@
   ### Tworzenie gry:
 - [x] Stworzenie grafiki postaci(4 x przeciwnicy, gracz)
 - [x] Stworzenie 16 torów oraz **dodanie ruchu kamery by tory wyglądały jak w 3d**
-- [x] Dodanie ruchu poszczególnym przeciwniką oraz graczowi po slotach toru
-- [x] Stworzenie funkcji strzelania, podpięcie jej do przeciwników oraz gracz
+- [x] Dodanie ruchu poszczególnym przeciwnikom oraz graczowi po slotach toru
+- [x] Stworzenie funkcji strzelania, podpięcie jej do przeciwników oraz gracza
 - [x] Dopisanie kolizji poszczególnych elementów gry
-- [x] Uwzględnienie specjalnych właściwości poszczególnych przeciwników ich ruchu
+- [x] Uwzględnienie specjalnych właściwości poszczególnych przeciwników i ich ruchu
 - [x] Dodanie funkcji zmieniającej tor po usunięciu wszystkich przeciwników
 - [x] Zaimplementowanie funkcji tworzącej levele oraz zwiększającej trudność gry
-- [x] To danie do kolizji grafiki wybuchu, jednej odpowiadającej wybuchowi statku, a jednej wybuchowi przeciwnika
-- [x] Podpięcie klawisz x do Superzapper
-- [x] Zrobienie przyjść pomiędzy Levelami(ala 3d) + dodanie "avoid spikes"
+- [x] Dodanie do kolizji grafiki wybuchu, jednej odpowiadającej wybuchowi statku, a jednej wybuchowi przeciwnika
+- [x] Podpięcie klawisza "x" do Superzapper
+- [x] Zrobienie przyjść pomiędzy Levelami(a'la 3d) + dodanie "avoid spikes"
 - [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
 - [x] Dodanie tekstów
 - [x] Podpięcie muzyki
-- [x] Dodanie dodatku: trzy autorskie tory (teraz łącznie jest ich 19!)
+- [x] Wymyślenie i realizacja dodatku: trzy autorskie tory (teraz łącznie jest ich 19!)
 
 
 #### !!!
-- na klawiszy x uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie. Urzycie go jest możliwe tylko raz na poziom!!!
-- kolizja jest oparta na slotach i dystancie elemętów
+- na klawiszu "x" uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie. Użycie go jest możliwe tylko raz na jeden poziom!!!
+- kolizja jest oparta na slotach i dystansie elementów
 
   
-### linki do wiadomosci o Tempest :
+### linki do wiadomości o Tempest :
  1)	https://www.mobygames.com/game/23846/tempest/screenshots/
  2)	https://strategywiki.org/wiki/Tempest/Gameplay
  3)	https://youtu.be/AiTgA3ZOoSo?feature=shared
@@ -102,11 +102,11 @@
 	
  ### Tworzenie gry;
 - [x] Stworzenie grafiki wektorowej(3d) wszystkich elementów: czołg, super czołg, ufo, pocisk
-- [x] Stworzenie elemętów otoczenia: elemętów za którymi można się kryć, tła
+- [x] Stworzenie elementów otoczenia: elementów, za którymi można się kryć, tła
 - [x] Utworzenie areny oraz dodanie elementów otoczenia
-- [x] Dodanie przeciwników oraz stworznie ich róchów
-- [x] Dodanie stzrelania gracza i przeciwników(+grafika pocisku)
-- [x] Podpięcie klawiszy do róchów gracza
+- [x] Dodanie przeciwników oraz stworznie ich ruchów
+- [x] Dodanie strzelania gracza i przeciwników(+grafika pocisku)
+- [x] Podpięcie klawiszy do ruchów gracza
 - [x] Dodanie funkcji zwiększającej trudność wraz z ilością pokonanych przeciwników
 - [x] Zrobienie kolizji wszystkich elemętów: przciwnik, garcz, pocisk, elemęty areny
 - [x] Zrobienie grafiki wybuchu x2 (do przeciwników i nieruchomych obiektów)
@@ -114,12 +114,12 @@
 - [x] Dodanie muzyki
 - [x] Dodanie punktacji
 - [x] Stworzenie radaru
-- [x] Dodanie filtra (ala retro)
+- [x] Dodanie filtra (a'la retro)
 
 ### !!!
-- W tej grze kolizja została zrobiona na kołach (punkt i promien).
-- Była to chba najciekawsza gra do zrobiena z uwagi na grafikę tam wykożystywaną
-- Niestety jest to ostatnia gra, na którą czasu trochę zabrakło by ją okrzątnąc
+- W tej grze kolizja została zrobiona na kołach (punkt i promień).
+- Była to chyba najciekawsza gra do zrobiena z uwagi na grafikę tam wykorzystywaną
+- Niestety jest to ostatnia gra, na którą czasu trochę zabrakł,o by ją okrzątnąć, uporządkować
 
   ### linki do Battlezone :
  1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
