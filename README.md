@@ -3,7 +3,7 @@
 
 # Uruchomienie gier
    ## Instalacja 
- 1) Wymagany jest nodejs (projekt był tworzony na wersji 18.12.1)
+ 1) Wymagany jest nodejs (projekt był tworzony na wersji 18.12.1) `https://nodejs.org/en`
  2) Należy zklonować repozytorium z `main` gałęzi
  3) Każda z gier posiada podkatalog:
     - vector-games - Asteroids
