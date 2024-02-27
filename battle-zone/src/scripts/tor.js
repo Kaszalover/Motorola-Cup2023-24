@@ -419,7 +419,7 @@ export class Tor {
     }
 
     if (
-      this.collisionObject2Objectk(
+      this.collisionObject2Object(
         this.#playerPosition,
         this.#tank.position,
         3
@@ -436,7 +436,7 @@ export class Tor {
     }
 
     if (
-      this.collisionObject2Objectk(
+      this.collisionObject2Object(
         this.#playerPosition,
         this.#missile.position,
         3
@@ -444,14 +444,15 @@ export class Tor {
       this.#playerExplosion <= 0 &&
       this.#missile.visible
     ) {
-      this.#playerExplosion = 64;
       this.#missile.visible = false;
-      this.#explosionTank.visible = true;
-      this.#explosionTank.position = new Vec3(this.#missile.position);
+      this.#explosionMissile.visible = true;
+      this.#explosionMissile.position = new Vec3(this.#missile.position);
       sound.play("shot", { volume: 2, speed: 0.6 });
+      this.#playerExplosion = 64;
       this.#lifeCount = this.#lifeCount - 1;
       console.log(`zycia: ${this.#lifeCount}`);
     }
+    this.collisionEnemyBullets();
 
     if (this.#tank.visible && this.hasPlayerLifes()) {
       let radarPoint = this.#tank.position.sub(this.#playerPosition);
@@ -518,7 +519,6 @@ export class Tor {
     }
 
     if (this.collisionRockCheck(bullet.position, 1)) {
-      console.log("wybuch o skale");
       this.simpleExplosion(bullet.position);
       bullet.visible = false;
       return;
@@ -550,6 +550,26 @@ export class Tor {
       }
     });
     return collided;
+  }
+
+  collisionEnemyBullets() {
+    this.#enemyBullets.forEach((b) => {
+      if (this.collisionRockCheck(b.position, 1)) {
+        this.simpleExplosion(b.position);
+        this.#enemyBullets.delete(b);
+        return;
+      }
+      if (
+        this.collisionObject2Object(b.position, this.#playerPosition, 2) &&
+        this.#playerExplosion <= 0
+      ) {
+        this.#enemyBullets.delete(b);
+        sound.play("shot", { volume: 2, speed: 0.6 });
+        this.#playerExplosion = 64;
+        this.#lifeCount = this.#lifeCount - 1;
+        console.log(`zycia: ${this.#lifeCount}`);
+      }
+    });
   }
 
   collisionTankAndUfo(bullet, sensitiveRadius) {
@@ -960,14 +980,13 @@ export class Tor {
     return this.#graphics;
   }
 
-  collisionObject2Objectk(positionA, positionB, sensitiveRadius) {
+  collisionObject2Object(positionA, positionB, sensitiveRadius) {
     positionA = new Vec3(positionA);
     positionA.y = 0;
     positionB = new Vec3(positionB);
     positionB.y = 0;
 
     if (positionA.sub(positionB).length() < sensitiveRadius) {
-      console.log("czolg zgnieciony");
       return true;
     }
     return false;
