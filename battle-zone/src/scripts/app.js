@@ -1,6 +1,7 @@
 import * as PIXI from "pixi.js";
 import { MotionBlurFilter } from "@pixi/filter-motion-blur";
 import { ZoomBlurFilter } from "@pixi/filter-zoom-blur";
+import {PixelateFilter} from "@pixi/filter-pixelate";
 import { Gracz } from "./gracz";
 import { Tor } from "./tor";
 import { Wybuch } from "./wybuch";
@@ -82,11 +83,8 @@ document.addEventListener("keyup", (e) => {
 
 document.body.appendChild(app.view);
 
-// let gracz = new Gracz(tor);
-// app.stage.addChild(gracz.graphic);
-
-// new MotionBlurFilter([3, 13], 10),
-//app.stage.filters = [zoomBlur];
+let filter = new PixelateFilter(2);
+app.stage.filters = [filter];
 
 let zyciaText;
 zyciaText = new PIXI.Text(
