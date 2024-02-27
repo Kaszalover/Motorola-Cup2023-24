@@ -3,8 +3,17 @@
 
 # Uruchomienie gier
    ## Instalacja 
-aby odpalić gre należy wpisać do terminala => npm run start
-link do strony : 	http://localhost:8080/
+ 1) Wymagany jest nodejs (projekt był tworzony na wersji 18.12.1) `https://nodejs.org/en`
+ 2) Należy sklonować repozytorium z `main` gałęzi
+ 3) Każda z gier posiada podkatalog:
+    - vector-games - Asteroids
+    - tempest - Tempest
+    - battle-zone - Battlezone
+ 4) Aby uruchomić pojedyńczą grę należy przejść do podkatalogu gry
+ 5) Należ odtworzyć konsole (linia poleceń Windows cmd lub terminal Visual Studio Code) w katalogu gry
+ 6) W lini poleceń uruchomić instalowanie pakietów komędą `npm install`
+ 7) Uruchamianie lokalnego serwera gry poprzez komędę `npm run start`
+ 8) Otwarcię gry w przeglądarcę internetowej Firefox poprzez wpisanie adresu `http://localhost:8080/` - miłej zabawy ;)
 
 ### O przrebiegu tworzenia gier (+zdj)
  - [Link do dysku z muzyką i grafiką do gier](https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda)
@@ -45,9 +54,9 @@ link do strony : 	http://localhost:8080/
 
 # Tempest
 ### Przewodnik po klawiszach
-  | **strzałka w lewo**| obrót w lewo             |
+  | **strzałka w lewo**|przejście lewo             |
   |:-------------------|:-------------------------|
-  |**strzałka w prawo**|obrót w prawo             |
+  |**strzałka w prawo**|przejście prawo             |
   |**klawisz x**       | Uruchomienie Superzappera|
   |**spacja**          |wystrzelenie pocisku      |
 
@@ -66,7 +75,8 @@ link do strony : 	http://localhost:8080/
 - [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
 - [x] Dodanie tekstów
 - [x] Podpięcie muzyki
-- [x] Dodanie dodatku: dorobienie trzech autorskich torór do gry(teraz łącznie jest ich 19!) 
+- [x] Dodanie dodatku: trzy autorskie tory (teraz łącznie jest ich 19!)
+
 
 #### !!!
 - na klawiszy x uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie. Urzycie go jest możliwe tylko raz na poziom!!!
@@ -104,6 +114,7 @@ link do strony : 	http://localhost:8080/
 - [x] Dodanie muzyki
 - [x] Dodanie punktacji
 - [x] Stworzenie radaru
+- [x] Dodanie filtra (ala retro)
 
 ### !!!
 - W tej grze kolizja została zrobiona na kołach (punkt i promien).
