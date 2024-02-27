@@ -281,7 +281,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       if (tor.isLevelEmpty) {
         transferTimer = 100;
         gameState = "avoid-spikes";
-        sound.play('levelUp', { loop: false, volume: 0.8, speed: 1, end: 2.8 });
+        sound.play('levelUp', { loop: false, volume: 0.8, speed: 1, end: 4.5 });
       }
     }
     if (gameState === "avoid-spikes") {
