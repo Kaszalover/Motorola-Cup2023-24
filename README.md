@@ -66,7 +66,8 @@ link do strony : 	http://localhost:8080/
 - [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
 - [x] Dodanie tekstów
 - [x] Podpięcie muzyki
-- [x] Dodanie dodatku: dorobienie trzech autorskich torór do gry(teraz łącznie jest ich 19!) 
+- [x] Dodanie dodatku: dorobienie trzech autorskich torór do gry(teraz łącznie jest ich 19!)
+- [ ] Dodanie filtra (ala retro)
 
 #### !!!
 - na klawiszy x uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie. Urzycie go jest możliwe tylko raz na poziom!!!
