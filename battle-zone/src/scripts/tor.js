@@ -52,6 +52,7 @@ export class Tor {
   #pyramidOne = VectorsData[7];
   #pyramidTwo = VectorsData[8];
   #bulletGeometry = VectorsData[9];
+  #gameLevel = 0;
 
   #arena = new Set();
   #playerPosition = new Vec3(0, 0, 0);
@@ -460,7 +461,7 @@ export class Tor {
       let radarRotation = new Matrix4(Matrix4.Identity);
       radarRotation.rotateY(this.#playerRotation - 180);
       radarPoint = radarPoint.mulMat(radarRotation);
-      if (radarPoint.length() < 65 && this.#lifeCount > 0 ) {
+      if (radarPoint.length() < 65 && this.#lifeCount > 0) {
         this.#radarCount++;
         if (this.#radarCount % 50 === 0) {
           sound.play("radar", { volume: 0.1, speed: 0.8 });
@@ -578,7 +579,7 @@ export class Tor {
     }
     let position = new Vec3(bullet.position);
     position.y = 0;
-    if (this.#tank.position.sub(position).length() < sensitiveRadius) {
+    if (this.#tank.position.sub(position).length() < sensitiveRadius && this.#tank.visible) {
       console.log("trafiony czolg");
       sound.play("shot", { volume: 1, speed: 0.6 });
       this.#tank.visible = false;
@@ -597,7 +598,7 @@ export class Tor {
       this.#ufo.deadCount = 1;
       return true;
     }
-    if (this.#missile.position.sub(position).length() < sensitiveRadius) {
+    if (this.#missile.position.sub(position).length() < sensitiveRadius && this.#missile.visible) {
       console.log("pocisk trafiony");
       sound.play("shot", { volume: 1, speed: 0.6 });
       this.#missile.visible = false;
@@ -694,6 +695,10 @@ export class Tor {
   }
 
   initializeTank() {
+    this.#gameLevel++;
+    if (this.#gameLevel >= 200) {
+      this.#gameLevel = 200;
+    }
     let positionFree = false;
     while (!positionFree) {
       let initRotation = Math.random() * 180 - 90 + this.#playerRotation;
@@ -708,9 +713,10 @@ export class Tor {
       this.#tank.readyToShowCount = 50;
       positionFree = !this.collisionRockCheck(position, 2);
     }
-    let isAdvancedTank = Math.random() > 0.5;
+    let isAdvancedTank = Math.random() < (this.#gameLevel / 200);
     this.#tank.geometry = isAdvancedTank ? this.#tankTwo : this.#tankOne;
     this.#tank.isAdvanced = isAdvancedTank;
+
   }
 
   initializeMissile() {
@@ -725,7 +731,7 @@ export class Tor {
     position = position.mulMat(mr).add(this.#playerPosition);
 
     this.#missile.position = position;
-    this.#missile.readyToShowCount = 1000;
+    this.#missile.readyToShowCount = 1500 - this.#gameLevel * 3;
     this.#missile.visible = true;
     //}
   }
@@ -763,8 +769,7 @@ export class Tor {
       }
       // console.log(`dx: ${direction.x} dz: ${direction.z}`);
       console.log(
-        `target: ${this.#missile.targetRotation} c: ${
-          this.#missile.rotation
+        `target: ${this.#missile.targetRotation} c: ${this.#missile.rotation
         } sc: ${this.#missile.stateCount} s: ${this.#missile.state}`
       );
     }
@@ -841,7 +846,7 @@ export class Tor {
 
     this.#tank.reloadCount--;
     if (this.#tank.reloadCount < 0) {
-      this.#tank.reloadCount = this.#tank.isAdvanced ? 150 : 300;
+      this.#tank.reloadCount = this.#tank.isAdvanced ? (210 - this.#gameLevel) : (350 - this.#gameLevel);
       this.addEnemyBullet(this.#tank.rotation, this.#tank.position);
     }
     let rotationSpeed = this.#tank.isAdvanced ? 1.2 : 0.8;
@@ -910,9 +915,6 @@ export class Tor {
       explosion.currentFrame = 0;
       if (isTank) {
         this.initializeTank();
-      }
-      if (!isTank) {
-        this.initializeMissile();
       }
       return;
     }
@@ -1009,5 +1011,8 @@ export class Tor {
     this.#reloadTime = 50;
     this.#score = 0;
     this.#enemyBullets.clear();
+    this.#gameLevel
+    this.#missile.readyToShowCount = 1500;
+    this.#missile.visible = false;
   }
 }
