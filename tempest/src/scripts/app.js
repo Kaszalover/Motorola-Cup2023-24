@@ -557,17 +557,14 @@ function tankerTransformation(opponent, opponents) {
     let f1 = new Fllipper(tor, tor.nextLeftSlot(opponent.slot), opponent.distance);
     opponents.add(f1);
     app.stage.addChild(f1.graphics);
-    console.log(`${opponent.slot} L: ${f1.slot}`);
 
     f1 = new Fllipper(tor, tor.nextRightSlot(opponent.slot), opponent.distance);
     opponents.add(f1);
     app.stage.addChild(f1.graphics);
-    console.log(`${opponent.slot} L: ${f1.slot}`);
   }
 }
 
 function levelUp() {
-  console.log(`tor nr: ${tor.trackIndex}`);
   levelNumber++;
   levelText.text = "level : " + levelNumber;
   xCount = 0;

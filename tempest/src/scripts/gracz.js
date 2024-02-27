@@ -103,7 +103,7 @@ export class Gracz {
 
   get isDeathless() {
     if (this.#deathlessCount > 0) {
-      console.log("niesmierelny");
+      //console.log("niesmierelny");
 
     }
     return this.#deathlessCount > 0;
