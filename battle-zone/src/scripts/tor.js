@@ -395,11 +395,6 @@ export class Tor {
         this.#playerPosition.z += z;
       }
 
-      if (this.readKeyPress("x")) {
-        this.initializeTank();
-        this.initializeMissile();
-      }
-
       if (this.readKeyPress(" ") && this.#reloadTime === 0) {
         sound.play("shot", { volume: 1, speed: 1 });
         this.#reloadTime = 50;
