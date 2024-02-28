@@ -46,13 +46,8 @@ let xCount = 0;
 document.addEventListener("keyup", (e) => {
   if (e.key === " " && gameState === "menu") {
     e.stopPropagation();
-    /*    
-    gracz.restart();
-    asteroidyRestart(asteroidy, app.stage);
-    */
     mainTitleText.visible = false;
     playGameText.visible = false;
-
     gameState = "play";
     tor.initializeLevelOpponents();
   }
@@ -62,7 +57,6 @@ document.addEventListener("keyup", (e) => {
     levelNumber = 1;
 
   }
-
 
   if (e.key === "x" && xCount === 0) {
     tor.opponents.forEach((o) => {
@@ -78,13 +72,9 @@ document.addEventListener("keyup", (e) => {
     });
 
   }
-
-
 });
 
 document.body.appendChild(app.view);
-
-
 
 let gwiazdy = new PIXI.Graphics();
 gwiazdy.lineStyle(2, 0xffffff, 0.5);
@@ -110,7 +100,6 @@ zyciaText.x = minWidth + zyciaText.getBounds().width - 10;
 
 let gracz = new Gracz(tor, zyciaText);
 app.stage.addChild(gracz.graphic);
-
 
 let blur = new MotionBlurFilter([3, 4], 10);
 
@@ -141,7 +130,6 @@ avoidSpikesText = new PIXI.Text(
 );
 avoidSpikesText.y = 80;
 avoidSpikesText.x = (maxWidth - avoidSpikesText.getBounds().width) / 2;
-
 
 PIXI.Assets.loadBundle("fonts").then(() => {
   scoreText = new PIXI.Text(
@@ -199,7 +187,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   levelText.visible = false;
   zyciaText.visible = false;
 
-
   app.stage.addChild(playGameText);
   app.stage.addChild(gameOverText);
   app.stage.addChild(mainTitleText);
@@ -208,10 +195,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   app.stage.addChild(avoidSpikesText);
   app.stage.addChild(levelText);
 
-
   levelText.text = "level : " + 1;
-
-
 
   app.ticker.add(() => {
     if (gameState === "menu") {
@@ -265,7 +249,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       checkCollisionAllBullets(gracz.bullets, tor.opponents, app.stage, exposionSet);
       checkCollision(gracz, tor.opponents);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
-      //
+
       if (checkCollisionPlayerOpponentsBullets(gracz, tor.opponents, app.stage, exposionSet)) {
         gracz.oneLiveDeath();
         let wybuch = new Wybuch(tor, gracz.slot, gracz.distance, true);
@@ -275,13 +259,12 @@ PIXI.Assets.loadBundle("fonts").then(() => {
 
       if (gracz.hasLives === false) {
         gameState = "over";
-        //gameOverTimeout = 100;
       }
 
       if (tor.isLevelEmpty) {
         transferTimer = 100;
         gameState = "avoid-spikes";
-        sound.play('levelUp', { loop: false, volume: 0.8, speed: 1, end: 4.5 });
+        sound.play('levelUp', { loop: false, volume: 0.8, speed: 1, end: 2.5 });
       }
     }
     if (gameState === "avoid-spikes") {
@@ -291,7 +274,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
-      //sound.play('levelUp', {volume: 1, speed: 1, end:1});
 
       if (transferTimer <= 0) {
         transferTimer = 40;
@@ -302,17 +284,16 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     }
     if (gameState === "transfer") {
       tor.move();
-      //sound.play('levelUp', { loop: false, volume: 1, speed: 1 });
       gracz.move(app.stage);
       moveExplosions(exposionSet, app.stage);
       checkCollisionBulletsNets(gracz.bullets, tor.nets);
-      if (checkCollisionPlayerNets(gracz, tor.nets,  ((transferTimer - 20)/2))) {
+      if (checkCollisionPlayerNets(gracz, tor.nets, ((transferTimer - 20) / 2))) {
         gracz.oneLiveDeath();
         let wybuch = new Wybuch(tor, gracz.slot, gracz.distance, true);
         exposionSet.add(wybuch);
         app.stage.addChild(wybuch.graphics);
       };
-      //checkCollisionPlayerNets(gracz, tor.nets);
+
       transferTimer--;
       if (transferTimer == 20) {
         gracz.clearBullets();
@@ -329,9 +310,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
     if (gameState === "over") {
       gracz.visible = false;
       gameOverText.visible = true;
-      //sound.play('crashTwo', { speed: 0.5, end: 1, volume: 2 });
-
-
 
       tor.opponents.forEach((element) => {
         element.move();
@@ -344,16 +322,7 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       });
 
       moveExplosions(exposionSet, app.stage);
-      // asteroidy.forEach((item) => {
-      //   item.move();
-      // });
-      // wybuchy.forEach((item) => {
-      //   item.move();
-      // });
 
-      // gracz.move(app.stage);
-      // ufo.move(app.stage);
-      // gameOverTimeout--;
       if (gameOverTimeout < 0) {
         gameOverText.visible = false;
         gameState = "menu";
@@ -364,9 +333,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   });
 
 });
-
-
-
 
 function moveExplosions(explosions, stage) {
   explosions.forEach((element) => {
@@ -486,38 +452,6 @@ function checkCollisionPlayerNets(player, nets, distance) {
   return isPlayerHit;
 }
 
-// function checkCollisionPlayerNets(player, nets) {
-//   nets.forEach((net) => {
-//     if (net.isEmpty) {
-//       return;
-//     }
-
-//     if (player.slot === net.slot  ) {
-//       if ((net.distance - 0.2 < player.distance) && (net.distance + 0.2 > player.distance)) {
-//         let wybuch = new Wybuch(tor, player.slot, player.distance);
-//         explosions.add(wybuch);
-//         stage.addChild(wybuch.graphics);
-//         sound.play('crash', { volume: 1000, speed: 2, end: 1.5 });
-//         isPlayerHit = true;
-
-//       }
-//     }
-//     // if (player.slot === net.slot) {
-//     //   if ((net.distance === player.distance) && (net.distance === player.distance)) {
-//     //     net.decreaseDistance();
-//     //     let wybuch = new Wybuch(tor, player.slot, player.distance);
-//     //     explosions.add(wybuch);
-//     //     stage.addChild(wybuch.graphics);
-//     //     sound.play('crash', { volume: 1000, speed: 2, end: 1.5 });
-//     //     isPlayerHit = true;
-
-//     //   }
-
-//     // }
-//   }
-//   )
-// };
-
 function checkCollision(player, opponents) {
   opponents.forEach((opponent) => {
     if (!opponent.isOnSlot) {
@@ -547,10 +481,6 @@ function checkCollision(player, opponents) {
     });
   });
 }
-
-
-
-
 
 function tankerTransformation(opponent, opponents) {
   if (opponent instanceof Tankers) {

@@ -34,7 +34,6 @@ export class Opponent {
       this.#tor.stage.removeChild(b.graphics);
     });
     this.#bullets.clear();
-
   }
 
   makeShot() {

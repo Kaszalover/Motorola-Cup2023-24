@@ -92,7 +92,6 @@ export class Fuseball extends Opponent {
       }
     }
 
-
     let p1 = this.tor.getPosition(this.#sourceSlot, this.distance, true);
     let p2 = this.tor.getPosition(this.#targetSlot, this.distance, true);
 
@@ -125,7 +124,6 @@ export class Fuseball extends Opponent {
       return this.#targetSlot;
     }
     return this.#sourceSlot;
-
   }
 
   set slot(value) {

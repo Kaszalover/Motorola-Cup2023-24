@@ -104,7 +104,6 @@ export class Gracz {
   get isDeathless() {
     if (this.#deathlessCount > 0) {
       //console.log("niesmierelny");
-
     }
     return this.#deathlessCount > 0;
   }
@@ -128,7 +127,6 @@ export class Gracz {
       return;
     }
 
-    //this.#distance += 0.05;
     if (this.#distance >= 10) {
       this.#distance = 0;
     }

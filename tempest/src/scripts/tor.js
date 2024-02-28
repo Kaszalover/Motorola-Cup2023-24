@@ -22,7 +22,6 @@ export class Tor {
   #opponents = new Set();
   #levelOpponents = new Set();
   #maxLevelOpponentsCount = 3;
-
   #currentColor = 0xffffff;
   #timerFlicking = 0;
   #levelUp;
@@ -41,13 +40,6 @@ export class Tor {
       if (e.key !== "ArrowUp") {
         return;
       }
-      // this.#trackIndex++;
-      // if (this.#trackIndex > 15) {
-      //   this.#trackIndex = 0;
-      // }
-      // console.log(`tor nr: ${this.#trackIndex}`);
-      // this.resetNets();
-
     });
   }
 
@@ -113,7 +105,6 @@ export class Tor {
     let currentTrack = this.#tracks[this.#trackIndex];
     graphics.clear();
     graphics.lineStyle(2, this.#currentColor, 0.5);
-    //graphics.lineStyle(2, 0xfeeb77, 1);
     graphics.drawCircle(0, 0, 1);
     this.#cameraRotation += 0.01;
 
@@ -136,13 +127,8 @@ export class Tor {
         this.#far -= 1.45;
         this.#levelUp--;
       }
-      /*
-      if (this.#far < -8) {
-        this.#far = 30;
-      }
-      */
     }
-    //this.#far = 1;
+
     for (let index = 0; index < currentTrack.length - 1; index++) {
       let farFront = 0.5 + this.#far;
       let farBack = 8 + this.#far;
@@ -454,9 +440,7 @@ export class Tor {
   }
 
   initTracks() {
-
     let pattern = [
-     
       //1
       [
         { x: 1370, y: 295 },
@@ -886,7 +870,6 @@ export class Tor {
         element.y = element.y / 10;
       });
     });
-
     return pattern;
   }
 }

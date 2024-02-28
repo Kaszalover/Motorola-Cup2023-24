@@ -122,7 +122,6 @@ export class Wybuch {
             return;
         } else {
             this.#wielkoscWybuchu = this.#wielkoscWybuchu - 0.5;
-
         }
 
         let position = this.#tor.getPosition(this.#currentSlot, this.#distance);
