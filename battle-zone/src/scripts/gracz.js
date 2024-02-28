@@ -11,17 +11,8 @@ export class Gracz {
   #bullets = new Set();
   #lodeTimer;
   #move = 0;
-
-  #graphicsOgen;
   #position;
-  #pokazOgien;
-  #speed;
-  #jestWybych;
-  #licznikWybuchu;
-  #czasNaladowania;
-  #reakcjaNaGaz = 0;
   #liczbaZyc = 3;
-  #mojeZycia;
   #licznikNiesmiertelnosci = 0;
 
   constructor(tor) {
@@ -105,11 +96,10 @@ export class Gracz {
   }
 
   move(stage) {
-    //this.#distance += 0.05;
     if (this.#distance >= 10) {
       this.#distance = 0;
     }
-
+    
     this.#move += 0.1;
     if (this.#move > Math.PI / 3) {
       this.#move = - Math.PI / 3;

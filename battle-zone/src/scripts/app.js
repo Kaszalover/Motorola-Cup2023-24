@@ -8,9 +8,6 @@ import { Wybuch } from "./wybuch";
 import * as math from "mathjs";
 import { sound } from '@pixi/sound';
 
-
-
-
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
     "assets/dotriceRegular.woff",
@@ -27,17 +24,12 @@ const maxHeight = 600;
 const minHeight = -50;
 const maxWidth = 800;
 const minWidth = -50;
-
-let transferTimer;
 let gameState = "menu";
-let liveCount = 3;
-let gameOverTimeout = 100;
 let exposionSet = new Set();
 let sizeTitle = 60;
 let zoomDirectionTitle = 1;
 
 sound.add('background', 'assets/background.mp3');
-// sound.add('something', 'assets/something.mp3');
 sound.play('background', { loop: true, volume: 0.6, speed: 0.7 });
 
 let radar = new PIXI.Graphics();
@@ -64,22 +56,14 @@ document.addEventListener("keyup", (e) => {
     e.stopPropagation();
     tor.initializerGame();
     sound.play('something', { volume: 0.2, speed: 0.7, start: 0.7 });
-
-
-    /*    
-    gracz.restart();
-    asteroidyRestart(asteroidy, app.stage);
-    */
     mainTitleText.visible = false;
     playGameText.visible = false;
     gameState = "play";
   }
   if (e.key === " " && gameState === "over") {
     gameState = "menu";
-
   }
-}
-);
+});
 
 document.body.appendChild(app.view);
 
@@ -97,11 +81,9 @@ zyciaText = new PIXI.Text(
 )
 zyciaText.y = 50;
 zyciaText.x = 10;
-//gracz.zyciaText = zyciaText;
 
 let tor = new Tor({ width: maxWidth, height: maxHeight }, app.stage, zyciaText);
 app.stage.addChild(tor.graphics);
-
 
 let scoreText, mainTitleText, gameOverText, playGameText;
 PIXI.Assets.loadBundle("fonts").then(() => {
@@ -165,13 +147,11 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   gameOverText.visible = false;
   mainTitleText.visible = false;
 
-
   app.stage.addChild(playGameText);
   app.stage.addChild(gameOverText);
   app.stage.addChild(mainTitleText);
   app.stage.addChild(scoreText);
   app.stage.addChild(zyciaText);
-
 
   app.ticker.add(() => {
     if (gameState === "menu") {
@@ -202,9 +182,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       zyciaText.visible = false;
       tor.hud.visible = false;
       radar.visible = false;
-      
-
-
     }
   });
 });
@@ -219,5 +196,4 @@ function updateTitleScale(text) {
   if (sizeTitle < 30) {
     zoomDirectionTitle = 1;
   }
-
 }

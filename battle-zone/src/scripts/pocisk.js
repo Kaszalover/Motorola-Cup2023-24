@@ -39,7 +39,6 @@ export class Pocisk {
     graphics.drawCircle(3, 3, 0.5);
 
     this.#graphic = graphics;
-    //this.move();
   }
 
   get exitedTrack() {

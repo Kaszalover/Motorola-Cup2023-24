@@ -17,10 +17,8 @@ export class Tor {
   #position;
   #cameraRotation = 0;
   #objectRotation = 0;
-  #highlightSlot = 1;
-  #far = 1;
   #trackIndex = 0;
-  #tracks;
+
   #stage;
   #opponents = new Set();
   #currentColor = 0xff22ff;
@@ -403,7 +401,6 @@ export class Tor {
       }
 
       if (this.readKeyPress(" ") && this.#reloadTime === 0) {
-        console.log("shot");
         sound.play("shot", { volume: 1, speed: 1 });
         this.#reloadTime = 50;
         this.#bullet.position = new Vec3(this.#playerPosition);
@@ -433,7 +430,6 @@ export class Tor {
       this.#explosionTank.position = new Vec3(this.#tank.position);
       sound.play("shot", { volume: 2, speed: 0.6 });
       this.#lifeCount = this.#lifeCount - 1;
-      console.log(`zycia: ${this.#lifeCount}`);
     }
 
     if (
@@ -451,7 +447,6 @@ export class Tor {
       sound.play("shot", { volume: 2, speed: 0.6 });
       this.#playerExplosion = 64;
       this.#lifeCount = this.#lifeCount - 1;
-      console.log(`zycia: ${this.#lifeCount}`);
     }
     this.collisionEnemyBullets();
 
@@ -568,7 +563,6 @@ export class Tor {
         sound.play("shot", { volume: 2, speed: 0.6 });
         this.#playerExplosion = 64;
         this.#lifeCount = this.#lifeCount - 1;
-        console.log(`zycia: ${this.#lifeCount}`);
       }
     });
   }
@@ -580,7 +574,6 @@ export class Tor {
     let position = new Vec3(bullet.position);
     position.y = 0;
     if (this.#tank.position.sub(position).length() < sensitiveRadius && this.#tank.visible) {
-      console.log("trafiony czolg");
       sound.play("shot", { volume: 1, speed: 0.6 });
       this.#tank.visible = false;
       this.#explosionTank.visible = true;
@@ -590,7 +583,6 @@ export class Tor {
       return true;
     }
     if (this.#ufo.position.sub(position).length() < sensitiveRadius) {
-      console.log("trafione ufo");
       sound.play("shot", { volume: 1, speed: 0.6 });
       this.simpleExplosion(this.#ufo.position);
       this.#score = this.#score + 5000;
@@ -599,7 +591,6 @@ export class Tor {
       return true;
     }
     if (this.#missile.position.sub(position).length() < sensitiveRadius && this.#missile.visible) {
-      console.log("pocisk trafiony");
       sound.play("shot", { volume: 1, speed: 0.6 });
       this.#missile.visible = false;
       this.#explosionMissile.visible = true;
@@ -648,9 +639,6 @@ export class Tor {
       }
       const colors = [0xfeeb77, 0xffffff, 0x00ffff, 0xff0f0f];
       this.#currentColor = colors[(this.#ufo.deadCount / 4) % 4];
-      // if (this.#ufo.deadCount === 30) {
-      //   this.#currentColor = 0xffffff;
-      // }
     }
     let p1 = new Vec3(
       Math.sin((this.#playerRotation / 360) * 2 * Math.PI) * -5,
@@ -720,7 +708,6 @@ export class Tor {
   }
 
   initializeMissile() {
-    //if (this.#missile.readyToShowCount <= 0) {
     let initRotation = this.#playerRotation;
     let distance = 130;
     sound.play("something", { volume: 0.4, speed: 3, start: 0.7 });
@@ -733,7 +720,6 @@ export class Tor {
     this.#missile.position = position;
     this.#missile.readyToShowCount = 1500 - this.#gameLevel * 3;
     this.#missile.visible = true;
-    //}
   }
 
   moveMissile() {
@@ -767,11 +753,6 @@ export class Tor {
 
           break;
       }
-      // console.log(`dx: ${direction.x} dz: ${direction.z}`);
-      console.log(
-        `target: ${this.#missile.targetRotation} c: ${this.#missile.rotation
-        } sc: ${this.#missile.stateCount} s: ${this.#missile.state}`
-      );
     }
 
     this.#missile.reloadCount--;
@@ -800,12 +781,7 @@ export class Tor {
         let z = Math.sin((normalizedRotation / 360) * 2 * Math.PI) * moveSpeed;
         let x = Math.cos((normalizedRotation / 360) * 2 * Math.PI) * moveSpeed;
         let newPosition = this.#missile.position.sub(new Vec3(x, 0, z));
-        //if (!this.collisionRockCheck(newPosition, 2)) {
         this.#missile.position = newPosition;
-        //} else {
-        //  this.#missile.state = "rotation";
-        //  this.#missile.targetRotation = this.#missile.targetRotation + 90;
-        //}
         break;
     }
   }
@@ -838,10 +814,6 @@ export class Tor {
 
           break;
       }
-      // console.log(`dx: ${direction.x} dz: ${direction.z}`);
-      console.log(
-        `target: ${this.#tank.targetRotation} c: ${this.#tank.rotation}`
-      );
     }
 
     this.#tank.reloadCount--;

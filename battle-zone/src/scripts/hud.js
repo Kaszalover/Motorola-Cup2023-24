@@ -1,7 +1,6 @@
 import * as PIXI from "pixi.js";
 
 export class Hud {
-
     #graphics;
     #crashCount = 0;
 

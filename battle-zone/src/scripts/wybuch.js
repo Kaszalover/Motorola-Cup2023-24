@@ -3,7 +3,6 @@ import { Tor } from "./tor";
 
 export class Wybuch {
     #graphics;
-    #energia
     #tor;
     #currentSlot;
     #distance = 10;
