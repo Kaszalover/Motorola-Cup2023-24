@@ -17,8 +17,6 @@ export class Wybuch {
         return this.#position;
     }
 
-
-
     set position(newPosition) {
         this.#position = newPosition;
     }
@@ -34,7 +32,6 @@ export class Wybuch {
             this.#graphic.clear();
             return;
         }
-
         this.#graphic.x = this.#position.x;
         this.#graphic.y = this.#position.y;
     }

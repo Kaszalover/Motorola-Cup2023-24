@@ -1,7 +1,5 @@
 import * as PIXI from "pixi.js";
 
-
-
 export class Asteroida {
   #graphic;
   #position;
@@ -35,7 +33,6 @@ export class Asteroida {
   }
 
   buildGraphicsA() {
-    // tu przenies tworzenie wektora
     //asteroida 1
     const graphics = new PIXI.Graphics();
 
@@ -58,7 +55,6 @@ export class Asteroida {
   }
 
   buildGraphicsB() {
-    // tu przenies tworzenie wektora
     //asteroida 2
     const graphics = new PIXI.Graphics();
     graphics.lineStyle(1, 0xffffff, 1);
@@ -81,7 +77,6 @@ export class Asteroida {
   }
 
   buildGraphicsC() {
-    // tu przenies tworzenie wektora
     //asteroida 3
     const graphics = new PIXI.Graphics();
     graphics.lineStyle(1, 0xffffff, 1);
@@ -103,7 +98,6 @@ export class Asteroida {
   }
 
   buildGraphicsD() {
-    // tu przenies tworzenie wektora
     //asteroida 4
     const graphics = new PIXI.Graphics();
     graphics.lineStyle(0.5, 0xffffff, 1);
@@ -165,7 +159,6 @@ export class Asteroida {
     if (this.size == 1) {
       return asteroidy;
     }
-
     this.size--;
 
     let a = new Asteroida(

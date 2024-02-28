@@ -20,9 +20,7 @@ export class Pocisk {
         const graphics = new PIXI.Graphics();
         graphics.lineStyle(2, 0xFEEB77, 1);
         graphics.drawCircle(0, 0, 1);
-
         this.#graphic = graphics;
-        //this.move();
     }
     get position() {
         return this.#position;
@@ -41,7 +39,6 @@ export class Pocisk {
         this.#position.y += this.direction.y;
         this.#energia--;
         if (this.#energia <= 0) {
-            // this.#graphic.clear();
             return;
         }
         if (this.#position.x < -50) {
@@ -57,12 +54,6 @@ export class Pocisk {
         if (this.#position.y > this.arena.height) {
             this.#position.y = -50;
         }
-
-        // if (this.direction.x > 20 || this.#position.y > 20) {
-        //     this.#graphic.clear();
-        //     this.#position.x = 1000;
-        //     this.#position.y = 1000;
-        // }
 
         this.#graphic.x = this.#position.x;
         this.#graphic.y = this.#position.y;

@@ -3,17 +3,12 @@ import * as PIXI from "pixi.js";
 export class Star {
     #graphic;
     #position;
-    #czasNaEkranie = 50
-
 
     constructor(arena) {
         this.#position = {
             x: 300,
             y: 300,
-            //x: 800 + Math.floor(Math.random() * 50), y: Math.floor(Math.random() * 800)
         };
-
-
         this.arena = arena;
         this.buildGraphics();
     }
@@ -35,7 +30,6 @@ export class Star {
         graphics.lineTo(-8, 8);
         graphics.lineTo(-30, 10);
         graphics.rotation = Math.PI;
-        // graphics.visible = false;
         this.#graphic = graphics;
         this.#graphic.visible = false;
     }
@@ -106,6 +100,4 @@ export class Star {
         return this.#graphic.visible;
     }
 
-
 }
-

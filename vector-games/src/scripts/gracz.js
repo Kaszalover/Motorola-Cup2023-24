@@ -4,7 +4,6 @@ import { sound } from '@pixi/sound';
 
 sound.add('sound', 'assets/strzal.mp3');
 
-
 export class Gracz {
   #graphic;
   #graphicsOgen;
@@ -21,7 +20,6 @@ export class Gracz {
   #mojeZycia;
   #licznikNiesmiertelnosci = 0;
 
-
   constructor(arena) {
     this.#position = {
       x: arena.width / 2,
@@ -31,11 +29,8 @@ export class Gracz {
     this.arena = arena;
     this.#graphic = new PIXI.Graphics();
     this.#graphicsOgen = new PIXI.Graphics();
-
     this.restart();
-
     let localKeyMap = this.#keyMap;
-
 
     document.addEventListener("keydown", (e) => {
       localKeyMap[e.key] = true;
@@ -168,62 +163,39 @@ export class Gracz {
     this.#graphic = newGraphics;
   }
 
-
-
   wybuch() {
     this.#jestWybych = true;
     this.#liczbaZyc--;
-    //console.log(`zycia: ${this.#liczbaZyc}`);
     this.aktualizacjaSerduszek();
 
   }
 
-  // if (liczaZyc <= 6) {
-  //   aktualizacjaSerduszek();
-  // }
   aktualizacjaSerduszek() {
     sound.play('sound', { volume: 0.6, speed: 0.5, end: 0.5 });
     if (this.#liczbaZyc === 6) {
       this.#mojeZycia.text = "MAX LIFE";
-
-
     }
     if (this.#liczbaZyc === 5) {
       this.#mojeZycia.text = "♡♡♡♡♡";
-
-
     }
     if (this.#liczbaZyc === 4) {
       this.#mojeZycia.text = "♡♡♡♡";
-
-
     }
     if (this.#liczbaZyc === 3) {
       this.#mojeZycia.text = "♡♡♡";
-
     }
-
 
     if (this.#liczbaZyc === 2) {
       this.#mojeZycia.text = "♡♡";
-
-
     }
     if (this.#liczbaZyc === 1) {
       this.#mojeZycia.text = "♡";
-
-
     }
     if (this.#liczbaZyc === 0) {
       this.#mojeZycia.text = " ";
-
-
     }
     this.#mojeZycia.x = this.arena.width - this.#mojeZycia.getBounds().width - 10;
-
   }
-
-
 
   get wybucha() {
     return this.#jestWybych;
@@ -236,12 +208,9 @@ export class Gracz {
     this.#position = newPosition;
   }
 
-
   get position() {
     return this.#position;
   }
-
-
 
   get wystrzelonePociski() {
     return this.#pociski;
@@ -293,10 +262,9 @@ export class Gracz {
         1
       );
       if (this.#licznikWybuchu > 50) {
-
         this.#graphic.clear();
-
       }
+
       if (this.#licznikWybuchu > 100) {
         this.#jestWybych = false;
         this.buildGraphics(this.#graphic);
@@ -312,15 +280,10 @@ export class Gracz {
         this.#graphicsOgen.x = this.#position.x;
         this.#graphicsOgen.y = this.#position.y;
         this.#speed = { x: 0, y: 0 };
-
       }
-
-
-
       this.chwilowoNiesmiertelny(50);
 
     } else {
-
       if (this.jestNiesmiertelny) {
         this.#licznikNiesmiertelnosci--;
         this.#graphic.visible = (this.#licznikNiesmiertelnosci % 4) < 2;
@@ -361,7 +324,6 @@ export class Gracz {
       this.#position.x += this.#speed.x;
       this.#position.y += this.#speed.y;
 
-
       if (this.#position.x < -50) {
         this.#position.x = this.arena.width;
       }
@@ -395,7 +357,6 @@ export class Gracz {
     if (!this.#pociski.has(pocisk)) {
       return;
     }
-
     stage.removeChild(pocisk.graphic);
     this.#pociski.delete(pocisk);
   }

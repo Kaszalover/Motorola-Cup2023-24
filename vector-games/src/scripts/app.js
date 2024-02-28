@@ -8,15 +8,10 @@ import { AdvancedBloomFilter } from '@pixi/filter-advanced-bloom';
 import { Container } from 'pixi.js';
 import { Star } from "./star";
 
-// const container = new Container();
-
-
-
 import { sound } from '@pixi/sound';
 sound.add('crash', 'assets/crash.mp3');
 sound.add('podklad', 'assets/podklad.mp3');
 sound.add('levelUp', 'assets/levelUp.mp3');
-
 
 PIXI.Assets.addBundle("fonts", {
   "Dotrice Regular":
@@ -34,7 +29,6 @@ let bonusZycia = 0;
 let isUfoDead = false;
 
 let filter = new AdvancedBloomFilter();
-//filter.blur = 200;
 filter.bloomScale = 1.4;
 app.stage.filters = [filter];
 
@@ -45,7 +39,6 @@ asteroidyRestart(asteroidy, app.stage);
 
 let star = new Star({ width: maxWidth, height: maxHeight });
 app.stage.addChild(star.graphic);
-
 
 document.addEventListener("keyup", (e) => {
   if (stanGry !== "menu") {
@@ -63,7 +56,6 @@ document.addEventListener("keyup", (e) => {
 });
 
 document.body.appendChild(app.view);
-
 let gracz = new Gracz({ width: maxWidth, height: maxHeight });
 app.stage.addChild(gracz.graphic);
 app.stage.addChild(gracz.graphicOgien);
@@ -83,11 +75,6 @@ gracz.zyciaText = zyciaText;
 
 let ufo = new Ufo({ width: maxWidth, height: maxHeight });
 app.stage.addChild(ufo.graphic);
-
-
-
-
-
 
 let score = 0;
 let scoreText, mainTitleText, deadlessTitleText, gameOverText, playGameText;
@@ -198,7 +185,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
       if (bonusZycia + 10000 < score) {
         bonusZycia += 10000;
         gracz.dodajZycie();
-
       }
       if (gracz.mamyZycia === false) {
         stanGry = "over";
@@ -233,8 +219,6 @@ PIXI.Assets.loadBundle("fonts").then(() => {
   });
 });
 
-
-
 function levelUp() {
   liczbaAsteroid++;
   asteroidyRestart(asteroidy, app.stage);
@@ -244,6 +228,7 @@ function levelUp() {
     star.resetart();
   }
 }
+
 function graczWybuch() {
   if (gracz.jestNiesmiertelny) {
     deadlessTitleText.visible = true;
@@ -314,7 +299,6 @@ function sprawdzKolizjePociski(stage) {
 
     }
 
-
     asteroidyKolizyjne.forEach((item) => {
       asteroidy.delete(item);
       app.stage.removeChild(item.graphic);
@@ -332,14 +316,12 @@ function ufoWybuch() {
   app.stage.addChild(w.graphic)
   wybuchy.add(w);
   ufo.wybuch();
-
 }
 
 function asteroidaWybuch(asteroid) {
   const wastWyb = new Wybuch({ x: asteroid.position.x, y: asteroid.position.y })
   app.stage.addChild(wastWyb.graphic)
   wybuchy.add(wastWyb);
-
 }
 
 function sprawdzKolizjeUfo() {
@@ -368,9 +350,7 @@ function sprawdzKolizjeUfo() {
     graczWybuch();
     isUfoDead = true;
     sound.play('crash', { volume: 0.9, speed: 2 });
-
   }
-
 
   asteroidyKolizyjne.forEach((item) => {
     asteroidy.delete(item);
@@ -383,7 +363,6 @@ function sprawdzKolizjeUfo() {
   });
 
 }
-
 
 function sprawdzKolizjeUfoPocisk(stage) {
 
@@ -406,8 +385,6 @@ function sprawdzKolizjeUfoPocisk(stage) {
       graczWybuch();
       ufo.usunPocisk(pocisk, stage);
       sound.play('crash', { volume: 0.9, speed: 2 });
-
-
     }
 
     asteroidyKolizyjne.forEach((item) => {
@@ -421,7 +398,6 @@ function sprawdzKolizjeUfoPocisk(stage) {
     });
   });
 }
-
 
 function testForAABB(bounds1, bounds2) {
   if (bounds1.width > 6) {
@@ -441,7 +417,6 @@ function testForAABB(bounds1, bounds2) {
     bounds1.x + bounds1.width > bounds2.x &&
     bounds1.y < bounds2.y + bounds2.height &&
     bounds1.y + bounds1.height > bounds2.y
-
   );
 }
 
@@ -479,5 +454,3 @@ function asteroidyRestart(asteroidsSet, stage) {
     stage.addChild(a1.graphic);
   }
 }
-
-

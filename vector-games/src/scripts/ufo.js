@@ -24,8 +24,6 @@ export class Ufo {
 
 
     buildGraphics() {
-        // tu przenies tworzenie wektora
-        //asteroida 1
         const graphics = new PIXI.Graphics();
         graphics.lineStyle(2, 0xffffff, 1);
         graphics.moveTo(27, 0);
@@ -42,7 +40,6 @@ export class Ufo {
         graphics.moveTo(0, 31);
         graphics.lineTo(76, 31);
        
-        // graphics.visible = false;
         this.#graphic = graphics;
     }
     get wystrzelonePociski() {
@@ -58,32 +55,11 @@ export class Ufo {
     }
 
     wybuch() {
-
-
         this.#graphic.visible = false;
-
         this.#czasDoUruchomieniaUfo = 500;
-        // if (this.#czasDoUruchomieniaUfo > 0) {
-        //     this.#graphic.clear();
-        //     this.#graphic.lineStyle(2, 0xfeeb77, 1);
-        //     this.graphic.moveTo(-30, 10);
-        //     this.graphic.lineTo(-10, -5);
-        //     this.graphic.lineTo(-20, -30);
-        //     this.graphic.lineTo(0, -10);
-        //     this.graphic.lineTo(20, -30);
-        //     this.graphic.lineTo(10, -5);
-        //     this.graphic.lineTo(30, 10);
-        //     this.graphic.lineTo(10, 10);
-        //     this.graphic.lineTo(0, 30);
-        //     this.graphic.lineTo(10, -10);
-        //     this.graphic.lineTo(30, 10);
-
-        // }
-
         this.#zmianaPolorzenia++;
         this.#position.x = 800 + Math.floor(Math.random() * 50) + this.#zmianaPolorzenia;
         this.#position.y = Math.floor(Math.random() * 800) + this.#zmianaPolorzenia;
-
     }
 
     get jestWidoczne() {
@@ -104,10 +80,6 @@ export class Ufo {
         this.#czasNaladowania--;
         if (this.#czasDoUruchomieniaUfo > 0) {
             this.#czasDoUruchomieniaUfo--;
-            // if (this.#czasDoUruchomieniaUfo >= 0) {
-            //     this.#graphic.clear();
-            //     this.buildGraphics();
-            // }
             return;
         }
         this.#graphic.visible = true;
@@ -166,7 +138,6 @@ export class Ufo {
         if (!this.#pociski.has(pocisk)) {
             return;
         }
-
         stage.removeChild(pocisk.graphic);
         this.#pociski.delete(pocisk);
     }
