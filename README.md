@@ -4,7 +4,7 @@
 # Uruchomienie gier
    ## Instalacja 
  1) Wymagany jest nodejs (projekt był tworzony na wersji 18.12.1) `https://nodejs.org/en`
- 2) Należy sklonować repozytorium z `main` gałęzi
+ 2) Należy sklonować repozytorium z `main` gałęzi lub pobrać zipa i go rozpakować 
  3) Każda z gier posiada podkatalog:
     - vector-games - Asteroids
     - tempest - Tempest
