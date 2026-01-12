@@ -12,7 +12,7 @@ Each game runs as a separate local application.
 
 ---
 
-## 🚀 Running the games
+##  Running the games
 
 ### Requirements
 
@@ -48,7 +48,7 @@ Each game runs as a separate local application.
 
 ---
 
-## 🎮 Games
+## Games
 
 ### **Asteroids**
 
@@ -183,7 +183,7 @@ Każda gra działa jako osobna aplikacja uruchamiana lokalnie.
 
 ---
 
-## 🚀 Uruchomienie gier
+## Uruchomienie gier
 
 ### Wymagania
 
@@ -219,7 +219,7 @@ Każda gra działa jako osobna aplikacja uruchamiana lokalnie.
 
 ---
 
-## 🎮 Gry
+## Gry
 
 ### **Asteroids**
 
