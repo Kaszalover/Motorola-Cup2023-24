@@ -1,133 +1,297 @@
 # MotorolaScienceCup2023/24
 
+Classic **vector-style arcade games** recreated in JavaScript as part of **Motorola Science Cup 2023/24**.
 
-# Uruchomienie gier
-   ## Instalacja 
- 1) Wymagany jest nodejs (projekt był tworzony na wersji 18.12.1) `https://nodejs.org/en`
- 2) Należy sklonować repozytorium z `main` gałęzi lub pobrać zipa i go rozpakować 
- 3) Każda z gier posiada podkatalog:
-    - vector-games - Asteroids
-    - tempest - Tempest
-    - battle-zone - Battlezone
- 4) Aby uruchomić pojedynczą grę należy przejść do podkatalogu gry
- 5) Należ odtworzyć konsolę (linia poleceń Windows cmd lub terminal Visual Studio Code) w katalogu gry
- 6) W linii poleceń uruchomić instalowanie pakietów komendą `npm install`
- 7) Uruchamianie lokalnego serwera gry poprzez komendę `npm run start`
- 8) Otwarcie gry w przeglądarce internetowej Firefox poprzez wpisanie adresu `http://localhost:8080/` - miłej zabawy ;)
+The repository contains **three independent games**:
 
-### O przebiegu tworzenia gier (+zdj)
- - [Link do dysku z muzyką i grafiką do gier](https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda)
-		 +zdjęcia szablonowe
- 
- - [Zdjęcia z procesu tworzenia gry](https://drive.google.com/drive/folders/1HpnXf_Mlc18I0p0auctnNKQs48KZV0QZ?usp=sharing) <= warto zajrzeć;)
+* **Asteroids**
+* **Tempest**
+* **Battlezone**
 
-# Asteroids - game
-### Przewodnik po klawiszach
-  | **strzałka w lewo**| obrót w lewo            |
-  |:-------------------|:------------------------|
-  |**strzałka w prawo**|obrót w prawo            |
-  |**strzałka w górę** | poruszanie się do przodu|
-  |**spacja**          |wystrzelenie pocisku     |
+Each game runs as a separate local application.
 
+---
 
-### Tworzenie gry:
-- [x] stworzenie garfiki(gracz, asteroidy, ufo, wybuch, pocisk)
-- [x] dodanie ruchu do gry-poruszanie statkiem za pomocą klawiszy
-- [x] dodanie funkcji losującej rodzaj i wielkość asteroidy(+wprowadzenie ruchu asteroidy)
-- [x] dodanie poruszającego się ufo
-- [x] dodanie strzelania (ufo,gracz)
-- [x] stworzenie funkcji sprawdzającej kolize na podstawie Boud boxów(+dodanie wybuchów )
-- [x] wykończenie gry => stworzenie menu, dodanie muzyki nagranej przez Olę, nałożenie filtra(blur)
-- [x]  dodanie punktacji i żyć
-- [x]  ulepszenie funkcji losującej asteroidy tak by utworzyć levele
-- [x]  Dodanie dodatku: gwiazdy, po której zestrzelenu gracz jest nieśmiertelny przez parę sekund 
+## 🚀 Running the games
 
-#### !!!
-- gracz jest nieśmiertelny zaraz po rozpoczęciu gry lub po utracię życia
-- gracz rozpoczyna z trzema życiami, lecz zdobyte punkty mogą mu dodać żyć(sześć żyć to max)
-- na statek działa bezwładność;)
-- gwiazda pojawia się raz na jakiś czas, by zdobyć chwilową nieśmiertelność trzeba ją zestrzelić 
-  
-### linki do wiadomości o Asteroids(reference):
-1)    https://www.echalk.co.uk/amusements/Games/asteroidsClassic/ateroids.html
+### Requirements
 
+* **Node.js** (project was created using version **18.12.1**)
 
-# Tempest
-### Przewodnik po klawiszach
-  | **strzałka w lewo**|przejście lewo             |
-  |:-------------------|:-------------------------|
-  |**strzałka w prawo**|przejście prawo             |
-  |**klawisz x**       | Uruchomienie Superzappera|
-  |**spacja**          |wystrzelenie pocisku      |
+  * [https://nodejs.org/en](https://nodejs.org/en)
 
-  ### Tworzenie gry:
-- [x] Stworzenie grafiki postaci(4 x przeciwnicy, gracz)
-- [x] Stworzenie 16 torów oraz **dodanie ruchu kamery by tory wyglądały jak w 3d**
-- [x] Dodanie ruchu poszczególnym przeciwnikom oraz graczowi po slotach toru
-- [x] Stworzenie funkcji strzelania, podpięcie jej do przeciwników oraz gracza
-- [x] Dopisanie kolizji poszczególnych elementów gry
-- [x] Uwzględnienie specjalnych właściwości poszczególnych przeciwników i ich ruchu
-- [x] Dodanie funkcji zmieniającej tor po usunięciu wszystkich przeciwników
-- [x] Zaimplementowanie funkcji tworzącej levele oraz zwiększającej trudność gry
-- [x] Dodanie do kolizji grafiki wybuchu, jednej odpowiadającej wybuchowi statku, a jednej wybuchowi przeciwnika
-- [x] Podpięcie klawisza "x" do Superzapper
-- [x] Zrobienie przyjść pomiędzy Levelami(a'la 3d) + dodanie "avoid spikes"
-- [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
-- [x] Dodanie tekstów
-- [x] Podpięcie muzyki
-- [x] Wymyślenie i realizacja dodatku: trzy autorskie tory (teraz łącznie jest ich 19!)
+### Installation & launch
 
+1. Clone the repository from the `main` branch or download the ZIP archive and extract it.
+2. Each game is located in a separate directory:
 
-#### !!!
-- na klawiszu "x" uruchamia się Superzapper, który niszczy wszystkich widocznych przeciwników na platformie. Użycie go jest możliwe tylko raz na jeden poziom!!!
-- kolizja jest oparta na slotach i dystansie elementów
+   * `vector-games` – Asteroids
+   * `tempest` – Tempest
+   * `battle-zone` – Battlezone
+3. Open the directory of the selected game.
+4. Open a terminal (Windows cmd / PowerShell / VS Code terminal) in the game directory.
+5. Install dependencies:
 
-  
-### linki do wiadomości o Tempest :
- 1)	https://www.mobygames.com/game/23846/tempest/screenshots/
- 2)	https://strategywiki.org/wiki/Tempest/Gameplay
- 3)	https://youtu.be/AiTgA3ZOoSo?feature=shared
- 4)	https://youtu.be/AMto2HJJSSA?si=r-r6ywOCELkQBW1G
+   ```bash
+   npm install
+   ```
+6. Run the local development server:
 
-   
-# Battlezone
+   ```bash
+   npm run start
+   ```
+7. Open the game in **Firefox**:
 
-### Przewodnik po klawiszach
-  | **strzałka w lewo**| obrót w lewo            |
-  |:-------------------|:------------------------|
-  |**strzałka w prawo**|obrót w prawo            |
-  |**strzałka w górę** | poruszanie się do przodu|
-  |**strzałka w dòl**  | poruszanie się do tyłu	 |
-  |**spacja**          |wystrzelenie pocisku     |
-	
- ### Tworzenie gry;
-- [x] Stworzenie grafiki wektorowej(3d) wszystkich elementów: czołg, super czołg, ufo, pocisk
-- [x] Stworzenie elementów otoczenia: elementów, za którymi można się kryć, tła
-- [x] Utworzenie areny oraz dodanie elementów otoczenia
-- [x] Dodanie przeciwników oraz stworznie ich ruchów
-- [x] Dodanie strzelania gracza i przeciwników(+grafika pocisku)
-- [x] Podpięcie klawiszy do ruchów gracza
-- [x] Dodanie funkcji zwiększającej trudność wraz z ilością pokonanych przeciwników
-- [x] Zrobienie kolizji wszystkich elemętów: przciwnik, garcz, pocisk, elemęty areny
-- [x] Zrobienie grafiki wybuchu x2 (do przeciwników i nieruchomych obiektów)
-- [x] Stworzenie stanów gry takich jak "menu", "gra" i "over"
-- [x] Dodanie muzyki
-- [x] Dodanie punktacji
-- [x] Stworzenie radaru
-- [x] Dodanie filtra (a'la retro)
+   ```
+   http://localhost:8080/
+   ```
 
-### !!!
-- W tej grze kolizja została zrobiona na kołach (punkt i promień).
-- Była to chyba najciekawsza gra do zrobiena z uwagi na grafikę tam wykorzystywaną
-- Niestety jest to ostatnia gra, na którą czasu trochę zabrakł,o by ją okrzątnąć, uporządkować
+---
 
-  ### linki do Battlezone :
- 1)	https://youtu.be/e5_MXGkLvpI?si=eNdpI_vtVXg7tlO4
- 2)	https://gamesnostalgia.com/game/battlezone_#download-section
- 3)	https://videogamehistory.fandom.com/wiki/Battlezone
- 4)	https://thegamehoard.com/2020/03/26/battlezone-arcade/
- 5)	https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html
- 6)	https://6502disassembly.com/va-battlezone/objects.html
+## 🎮 Games
+
+### **Asteroids**
+
+**Controls**
+
+| Key         | Action       |
+| ----------- | ------------ |
+| Left Arrow  | Rotate left  |
+| Right Arrow | Rotate right |
+| Up Arrow    | Move forward |
+| Space       | Shoot        |
+
+**Implemented features**
+
+* Vector graphics: player ship, asteroids, UFO, bullets, explosions
+* Keyboard-based ship movement with inertia
+* Randomized asteroid size and type with movement
+* UFO movement and shooting
+* Collision detection using bounding boxes
+* Menu, background music, blur filter
+* Score and lives system
+* Level system based on asteroid generation
+* Extra mechanic: star granting temporary immortality
+
+**Gameplay notes**
+
+* Player is immortal for a short time after game start and after losing a life
+* Player starts with 3 lives (maximum 6, obtainable via score)
+* Star appears periodically and grants temporary immortality after being shot
+
+**References**
+
+* [https://www.echalk.co.uk/amusements/Games/asteroidsClassic/asteroids.html](https://www.echalk.co.uk/amusements/Games/asteroidsClassic/asteroids.html)
+
+---
+
+### **Tempest**
+
+**Controls**
+
+| Key         | Action      |
+| ----------- | ----------- |
+| Left Arrow  | Move left   |
+| Right Arrow | Move right  |
+| Space       | Shoot       |
+| X           | Superzapper |
+
+**Implemented features**
+
+* Player and four enemy types graphics
+* 16 tracks with camera movement simulating 3D perspective
+* Slot-based movement system for player and enemies
+* Shooting system for player and enemies
+* Collision system based on slots and distance
+* Unique enemy behaviors
+* Track switching after clearing all enemies
+* Level system with increasing difficulty
+* Explosion animations
+* Superzapper mechanic (usable once per level)
+* Level transitions with 3D effect
+* Game states: menu, game, game over
+* Music and on-screen texts
+* Custom addition: three original tracks (total of 19)
+
+**References**
+
+* [https://www.mobygames.com/game/23846/tempest/screenshots/](https://www.mobygames.com/game/23846/tempest/screenshots/)
+* [https://strategywiki.org/wiki/Tempest/Gameplay](https://strategywiki.org/wiki/Tempest/Gameplay)
+* [https://youtu.be/AiTgA3ZOoSo](https://youtu.be/AiTgA3ZOoSo)
+* [https://youtu.be/AMto2HJJSSA](https://youtu.be/AMto2HJJSSA)
+
+---
+
+### **Battlezone**
+
+**Controls**
+
+| Key         | Action        |
+| ----------- | ------------- |
+| Left Arrow  | Rotate left   |
+| Right Arrow | Rotate right  |
+| Up Arrow    | Move forward  |
+| Down Arrow  | Move backward |
+| Space       | Shoot         |
+
+**Implemented features**
+
+* Vector-based 3D graphics: tanks, UFOs, bullets
+* Environment elements and background
+* Arena-based gameplay
+* Enemy AI and movement
+* Shooting system for player and enemies
+* Difficulty scaling based on defeated enemies
+* Collision system based on circles (point + radius)
+* Explosion animations for enemies and static objects
+* Game states: menu, game, game over
+* Score system and radar
+* Retro-style visual filter
+
+**Notes**
+
+* Most technically demanding game due to vector 3D graphics
+* Last project created – not fully polished due to time constraints
+
+**References**
+
+* [https://youtu.be/e5_MXGkLvpI](https://youtu.be/e5_MXGkLvpI)
+* [https://gamesnostalgia.com/game/battlezone](https://gamesnostalgia.com/game/battlezone)_
+* [https://videogamehistory.fandom.com/wiki/Battlezone](https://videogamehistory.fandom.com/wiki/Battlezone)
+* [https://thegamehoard.com/2020/03/26/battlezone-arcade/](https://thegamehoard.com/2020/03/26/battlezone-arcade/)
+* [https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html](https://www.retrogamedeconstructionzone.com/2020/04/battlezone-modelling-3-d-vector-baddies.html)
+* [https://6502disassembly.com/va-battlezone/objects.html](https://6502disassembly.com/va-battlezone/objects.html)
+
+---
+
+<h3 align="left">Languages and Tools:</h3>
+<p align="left"> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> </p>
+
+---
+
+## 🇵🇱 Wersja polska
+
+Klasyczne **gry arcade** stworzone w JavaScript w ramach **Motorola Science Cup 2023/24**.
+
+Repozytorium zawiera **trzy niezależne gry**:
+
+* **Asteroids**
+* **Tempest**
+* **Battlezone**
+
+Każda gra działa jako osobna aplikacja uruchamiana lokalnie.
+
+---
+
+## 🚀 Uruchomienie gier
+
+### Wymagania
+
+* **Node.js** (projekt był tworzony na wersji **18.12.1**)
+
+  * [https://nodejs.org/en](https://nodejs.org/en)
+
+### Instalacja i uruchomienie
+
+1. Sklonuj repozytorium z gałęzi `main` lub pobierz ZIP i rozpakuj projekt.
+2. Każda gra znajduje się w osobnym katalogu:
+
+   * `vector-games` – Asteroids
+   * `tempest` – Tempest
+   * `battle-zone` – Battlezone
+3. Przejdź do katalogu wybranej gry.
+4. Otwórz terminal (cmd / PowerShell / terminal VS Code) w katalogu gry.
+5. Zainstaluj zależności:
+
+   ```bash
+   npm install
+   ```
+6. Uruchom lokalny serwer:
+
+   ```bash
+   npm run start
+   ```
+7. Otwórz grę w przeglądarce **Firefox**:
+
+   ```
+   http://localhost:8080/
+   ```
+
+---
+
+## 🎮 Gry
+
+### **Asteroids**
+
+**Sterowanie**
+
+| Klawisz          | Akcja          |
+| ---------------- | -------------- |
+| Strzałka w lewo  | Obrót w lewo   |
+| Strzałka w prawo | Obrót w prawo  |
+| Strzałka w górę  | Ruch do przodu |
+| Spacja           | Strzał         |
+
+**Zrealizowane elementy**
+
+* Grafika wektorowa: statek, asteroidy, UFO, pociski, wybuchy
+* Ruch statku sterowany klawiaturą (bezwładność)
+* Losowanie wielkości i typu asteroid wraz z ruchem
+* Ruch i strzelanie UFO
+* System kolizji oparty na bounding boxach
+* Menu, muzyka, filtr blur
+* Punktacja i system żyć
+* System poziomów
+* Dodatek: gwiazda dająca chwilową nieśmiertelność
+
+---
+
+### **Tempest**
+
+**Sterowanie**
+
+| Klawisz          | Akcja        |
+| ---------------- | ------------ |
+| Strzałka w lewo  | Ruch w lewo  |
+| Strzałka w prawo | Ruch w prawo |
+| Spacja           | Strzał       |
+| X                | Superzapper  |
+
+**Zrealizowane elementy**
+
+* Grafika gracza oraz czterech typów przeciwników
+* 16 torów z ruchem kamery (efekt 3D)
+* Ruch gracza i przeciwników po slotach
+* System strzelania
+* Kolizje oparte na slotach i dystansie
+* Unikalne zachowania przeciwników
+* System poziomów i rosnącej trudności
+* Superzapper (raz na poziom)
+* Przejścia między levelami
+
+---
+
+### **Battlezone**
+
+**Sterowanie**
+
+| Klawisz          | Akcja          |
+| ---------------- | -------------- |
+| Strzałka w lewo  | Obrót w lewo   |
+| Strzałka w prawo | Obrót w prawo  |
+| Strzałka w górę  | Ruch do przodu |
+| Strzałka w dół   | Ruch do tyłu   |
+| Spacja           | Strzał         |
+
+**Zrealizowane elementy**
+
+* Grafika wektorowa 3D wszystkich obiektów
+* Arena gry i elementy otoczenia
+* Przeciwnicy i ich zachowania
+* System strzelania
+* Kolizje oparte na kołach (punkt + promień)
+* Radar, punktacja, filtr retro
+
 
 
 
