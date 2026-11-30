@@ -1,4 +1,4 @@
-# MotorolaScienceCup2023/24
+# MotorolaScienceCup2023/24 (3rd place)
 
 Classic **vector-style arcade games** recreated in JavaScript as part of **Motorola Science Cup 2023/24**.
 
@@ -46,6 +46,8 @@ Each game runs as a separate local application.
    http://localhost:8080/
    ```
 
+### More about the process 
+ * [https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda?usp=share_link](https://drive.google.com/drive/folders/1xx7LVTg1YcPu37kwsXzmjCOeuViGavda?usp=share_link)
 ---
 
 ## Games
